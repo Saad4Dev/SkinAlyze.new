@@ -2,13 +2,14 @@ import { test, expect } from "@playwright/test";
 test("unique subject-safe imagery and aligned card rows at mobile tablet and desktop", async ({
   page,
 }) => {
+  test.setTimeout(120000);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/login");
   await page.getByRole("button", { name: "Explore demo", exact: true }).click();
   await expect(
     page.getByRole("heading", { name: "Good to see you, Alex." }),
   ).toBeVisible();
-  for (const width of [320, 390, 768, 1024, 1440]) {
+  for (const width of [320, 375, 390, 430, 768, 1024, 1440, 1920]) {
     await page.setViewportSize({ width, height: 1000 });
     for (const route of [
       "/",

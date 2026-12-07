@@ -60,8 +60,7 @@ export default function DashboardPage() {
               YOUR SKIN, UNDERSTOOD
             </span>
             <h2>
-              Good skin starts
-              <br />
+              Good skin starts <br />
               with knowing yours.
             </h2>
             <p>

@@ -25,6 +25,8 @@ npm run preview
 
 Playwright tests cover desktop and mobile navigation, local persistence, routine checklists, journal upserts, product CRUD and filtering, goal progress, profile changes, recommendations, image validation, simulated reports/downloads, reset, unknown routes, and automated WCAG A/AA checks. Tests automatically start the production preview when port 3000 is free. To test an existing deployment, set `PLAYWRIGHT_BASE_URL=https://your-production-domain` before `npm test`.
 
+Launch regression checks also cover direct-link entry and refresh, sign-out/re-entry, dialog keyboard focus, damaged or blocked localStorage, crawler-visible sharing metadata, and image/card layout at 320, 375, 390, 430, 768, 1024, 1440 and 1920 pixels. These are Chromium desktop and mobile emulations, not physical-device certification.
+
 GitHub Actions runs lint, the TypeScript/production build, and both browser test projects on pushes to `main` and pull requests.
 
 ## Workflows
@@ -52,6 +54,7 @@ Sample product names are examples for demonstrating the shelf, not endorsements 
 - `src/demo/store.ts` is the standalone data model and local persistence layer.
 - `src/demo/ui.tsx` contains shared page headings, accessible native dialogs, and file exports.
 - Pages are lazy loaded; visuals are local SVG/CSS assets and the trend is a small accessible SVG.
+- Page descriptions and titles follow navigation. Canonical, Open Graph, Twitter card and structured metadata are present in the initial HTML; `public/social-share.jpg` is the original 1200 × 630 sharing image. Only the public welcome URL appears in the sitemap.
 - Existing typed API services under `src/services/` are preserved for future backend integration. Configure `VITE_API_BASE_URL` in a private environment file before wiring those services into the UI. They are deliberately not invoked by the demo. Secure server authentication, consent, authorization, validation, and image handling must be implemented before enabling a real backend; do not treat local demo sessions as server credentials.
 - `vercel.json` declares Vite build/output, SPA deep-link rewrites, and basic browser security headers.
 

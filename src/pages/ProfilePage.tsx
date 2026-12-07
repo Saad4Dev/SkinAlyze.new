@@ -1,3 +1,4 @@
+import { flushSync } from "react-dom";
 import { useState } from "react";
 import { Download, LogOut, ShieldCheck, Save, Trash2 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
@@ -42,7 +43,7 @@ export default function ProfilePage() {
       </section>
       <div className="two-col">
         <form
-          className="panel form-stack"
+          className="panel form-stack profile-form"
           onSubmit={(e) => {
             e.preventDefault();
             if (!name.trim()) return;
@@ -175,8 +176,9 @@ export default function ProfilePage() {
             <button
               className="text-link"
               onClick={() => {
-                useAuthStore.getState().logout();
-                navigate("/login");
+                // Finish the auth guard update before clearing its return route.
+                flushSync(() => useAuthStore.getState().logout());
+                navigate("/login", { replace: true, state: null });
               }}
             >
               <LogOut size={16} />

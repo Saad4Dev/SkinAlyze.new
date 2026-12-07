@@ -126,7 +126,52 @@ const initial = () => ({
 export const safeStorage = {
   getItem: (key: string) => {
     try {
-      return localStorage.getItem(key);
+      const value = localStorage.getItem(key);
+      if (value && (key === "skinalyze-demo-v1" || key === "auth-storage")) {
+        const parsed = JSON.parse(value);
+        const state = parsed?.state;
+        if (!state || typeof state !== "object" || Array.isArray(state))
+          return null;
+        if (key === "skinalyze-demo-v1") {
+          const baseline = initial();
+          for (const field of Object.keys(
+            baseline,
+          ) as (keyof typeof baseline)[]) {
+            if (state[field] === undefined) continue;
+            if (
+              Array.isArray(baseline[field])
+                ? !Array.isArray(state[field])
+                : field === "assessmentDraft"
+                  ? state[field] !== null &&
+                    (typeof state[field] !== "object" ||
+                      ![0, 1, 2].includes(state[field].step) ||
+                      typeof state[field].skinType !== "string" ||
+                      !Array.isArray(state[field].concerns))
+                  : typeof state[field] !== typeof baseline[field] ||
+                    state[field] === null
+            )
+              return null;
+          }
+          for (const group of [
+            "products",
+            "logs",
+            "goals",
+            "analyses",
+            "concerns",
+            "saved",
+          ]) {
+            if (
+              state[group]?.some((item: unknown) =>
+                group === "concerns" || group === "saved"
+                  ? typeof item !== "string"
+                  : !item || typeof item !== "object",
+              )
+            )
+              return null;
+          }
+        } else if (typeof state.isAuthenticated !== "boolean") return null;
+      }
+      return value;
     } catch {
       return null;
     }

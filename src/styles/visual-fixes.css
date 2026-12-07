@@ -359,6 +359,8 @@
   }
   .editorial-hero .hero-copy {
     width: 100%;
+    height: auto;
+    flex: none;
     padding: 26px 25px;
     display: block;
   }
@@ -463,5 +465,148 @@
   }
   .auth-story h1 br:nth-of-type(2) {
     display: block;
+  }
+}
+/* Final showcase polish: reliable focus, touch targets, and balanced short forms. */
+.icon-button {
+  min-width: 44px;
+  min-height: 44px;
+  width: 44px;
+  height: 44px;
+}
+.product-actions .icon-button {
+  width: 40px;
+  min-width: 40px;
+  min-height: 44px;
+}
+.product-actions > div {
+  flex-shrink: 0;
+}
+.text-link {
+  min-height: 40px;
+}
+.upload-label:focus-within {
+  outline: 3px solid #819968;
+  outline-offset: 4px;
+}
+.profile-form {
+  align-self: start;
+}
+.tour-trigger > span {
+  white-space: nowrap;
+  line-height: 1.4;
+}
+.modal {
+  overscroll-behavior: contain;
+}
+.modal .panel-heading {
+  align-items: center;
+}
+.modal .panel-heading > h2 {
+  flex: 1;
+  min-width: 0;
+}
+.modal .panel-heading > .icon-button {
+  flex-shrink: 0;
+}
+.loading-screen {
+  font-size: 13px;
+}
+.face-point {
+  touch-action: manipulation;
+}
+.chart-slider input {
+  min-height: 24px;
+}
+.assessment-stage:focus,
+.tour-stage:focus {
+  outline: none;
+}
+@media (max-width: 560px) {
+  .topbar .icon-button {
+    width: 44px;
+    min-width: 44px;
+  }
+  .topbar {
+    padding-left: 8px;
+  }
+  .topbar .avatar.small {
+    width: 36px;
+    height: 36px;
+  }
+  .topbar-right {
+    gap: 9px;
+  }
+  .product-actions .text-link {
+    font-size: 10px;
+  }
+  .product-actions .icon-button {
+    width: 40px;
+    min-width: 40px;
+    min-height: 44px;
+  }
+  .page-heading .subtitle {
+    max-width: 100%;
+  }
+  .filter-bar select {
+    min-height: 44px;
+  }
+  .week-calendar button {
+    min-height: 66px;
+  }
+  .goal-intentions > button,
+  .care-filters > button {
+    min-height: 44px;
+  }
+  .segmented button {
+    min-height: 40px;
+  }
+  .insight-disclosure summary {
+    min-height: 56px;
+  }
+}
+@media (max-width: 360px) {
+  .product-grid {
+    grid-template-columns: 1fr;
+  }
+  .product-visual {
+    height: 190px;
+  }
+  .product-card > h2 {
+    font-size: 22px;
+    min-height: 0;
+  }
+  .product-card .ingredients {
+    font-size: 11px;
+    min-height: 0;
+  }
+  .product-card > .eyebrow {
+    font-size: 8px;
+  }
+  .product-expanded summary {
+    font-size: 11px;
+  }
+  .product-expanded p {
+    font-size: 11px;
+  }
+  .product-actions {
+    flex-wrap: nowrap;
+  }
+  .product-actions .text-link {
+    font-size: 11px;
+  }
+  .product-status {
+    font-size: 8px;
+  }
+  .topbar .breadcrumb {
+    gap: 5px;
+    font-size: 9px;
+  }
+  .topbar-right {
+    gap: 6px;
+  }
+  .demo-pill {
+    font-size: 7px;
+    padding: 5px 6px;
   }
 }

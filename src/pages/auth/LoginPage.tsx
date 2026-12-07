@@ -3,7 +3,7 @@ import { useNavigate, Link, useLocation } from "react-router-dom";
 import { ArrowRight, Leaf, ShieldCheck } from "lucide-react";
 import { useDemo } from "../../demo/store";
 import { useAuthStore } from "../../context/authStore";
-import { Brand } from "../../components/Layout";
+import { Brand } from "../../components/Brand";
 export default function LoginPage() {
   const navigate = useNavigate();
   const location = useLocation();
@@ -18,7 +18,16 @@ export default function LoginPage() {
         { id: 1, email: "", name: personal ? name.trim() : s.name },
         "local-demo",
       );
-    navigate(personal ? "/onboarding" : "/");
+    const destination = location.state?.from;
+    const returnTo =
+      typeof destination === "string" &&
+      destination.startsWith("/") &&
+      !destination.startsWith("//") &&
+      !destination.startsWith("/login") &&
+      !destination.startsWith("/register")
+        ? destination
+        : "/";
+    navigate(personal ? "/onboarding" : returnTo, { replace: true });
   }
   return (
     <main className="auth-page">

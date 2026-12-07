@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect, Component, ReactNode } from "react";
 import { Routes, Route, Navigate, useLocation, Link } from "react-router-dom";
+import { updatePageMetadata } from "./demo/metadata";
 import { useAuthStore } from "./context/authStore";
 import Layout from "./components/Layout";
 const Login = lazy(() => import("./pages/auth/LoginPage"));
@@ -42,10 +43,15 @@ class ErrorBoundary extends Component<
   }
 }
 function Protected() {
+  const location = useLocation();
   return useAuthStore((s) => s.isAuthenticated) ? (
     <Layout />
   ) : (
-    <Navigate to="/login" replace />
+    <Navigate
+      to="/login"
+      replace
+      state={{ from: location.pathname + location.search + location.hash }}
+    />
   );
 }
 function App() {
@@ -68,12 +74,13 @@ function App() {
         } as Record<string, string>
       )[location.pathname] || "Your workspace";
     document.title = `${name} · SkinAlyze`;
+    updatePageMetadata(location.pathname);
   }, [location.pathname]);
   return (
     <ErrorBoundary>
       <Suspense
         fallback={
-          <div className="loading-screen">
+          <div className="loading-screen" role="status">
             <span className="spinner" />
             Preparing your skin space…
           </div>

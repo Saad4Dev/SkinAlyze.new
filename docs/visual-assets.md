@@ -1,5 +1,15 @@
 # Original SkinAlyze editorial assets
 
+## Launch sharing card
+
+- Asset: `public/social-share.jpg`, 1200 × 630 JPEG, approximately 160 KB.
+- Generated with the built-in imagegen tool, then resized and compressed for social crawlers. The card is referenced in Open Graph and Twitter metadata; it is not loaded as an in-app photograph.
+- The image identifies the product as an interactive demo and uses original unbranded skincare imagery.
+
+Final prompt:
+
+> Use case: ads-marketing. Asset type: final Open Graph social-sharing card for SkinAlyze website, wide 1200 by 630 aspect ratio approximately 1.905:1. Premium editorial skincare meets modern health-tech. Left 58 percent warm ivory, right 42 percent elegant unbranded frosted sage skincare bottle and cream ceramic moisturiser jar on travertine, olive leaf, gentle morning sunlight and soft shadows, all products fully inside frame. Refined forest green typography, large beautifully set wordmark EXACTLY 'SkinAlyze' near upper left, elegant large serif headline EXACTLY 'Your skin. Your story.' in two lines in left central area, smaller clear sans-serif supporting text EXACTLY 'A thoughtful space for your skincare ritual.' under headline, small tasteful pill EXACTLY 'Interactive demo' below. Bottom left EXACTLY 'skinalyzenew.vercel.app'. Spacious polished Swiss editorial layout, exceptional legibility at thumbnail size. No extra text, no watermark, no fake statistics, no medical claims, no face. Entire composition feels calm, luxurious, professional, warm ivory and muted sage colour palette.
+
 
 ## Card imagery refinement
 

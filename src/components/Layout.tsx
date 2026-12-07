@@ -12,10 +12,10 @@ import {
   Menu,
   X,
   ArrowUpRight,
-  Leaf,
   ShieldCheck,
   Compass,
 } from "lucide-react";
+import { Brand } from "./Brand";
 import Walkthrough from "./Walkthrough";
 import { Reveal } from "../demo/motion";
 import { useDemo } from "../demo/store";
@@ -28,16 +28,6 @@ const navigation = [
   { to: "/goals", label: "Skin goals", icon: Target },
   { to: "/recommendations", label: "For you", icon: Sparkles },
 ];
-export function Brand() {
-  return (
-    <Link to="/" className="brand">
-      <span className="brand-mark">
-        <Leaf size={22} />
-      </span>
-      Skin<span>Alyze</span>
-    </Link>
-  );
-}
 export default function Layout() {
   const [tour, setTour] = useState(false);
   const [open, setOpen] = useState(false);
@@ -121,9 +111,6 @@ export default function Layout() {
             >
               <Icon size={19} />
               {label}
-              {to === "/recommendations" && (
-                <span className="nav-new">NEW</span>
-              )}
             </NavLink>
           ))}
         </nav>
