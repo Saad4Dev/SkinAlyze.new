@@ -22,6 +22,9 @@ const descriptions: Record<string, string> = {
 export function updatePageMetadata(path: string) {
   const description = descriptions[path] || descriptions["/profile"];
   document
+    .querySelector('link[rel="canonical"]')
+    ?.setAttribute("href", `https://skinalyzenew.vercel.app${path}`);
+  document
     .querySelector('meta[name="description"]')
     ?.setAttribute("content", description);
 }

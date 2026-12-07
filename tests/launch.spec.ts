@@ -41,6 +41,10 @@ test("direct links return to the requested demo page and refresh works", async (
     "content",
     /photos stay on your device/,
   );
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
+    "href",
+    "https://skinalyzenew.vercel.app/analysis",
+  );
 });
 test("keyboard navigation and dialogs remain usable on narrow screens", async ({
   page,
