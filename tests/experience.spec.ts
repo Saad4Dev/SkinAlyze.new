@@ -188,6 +188,7 @@ test("ritual completion and reduced-motion visuals remain usable", async ({
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.reload();
   const steps = page.locator(".routine-panel .routine-step");
+  await expect(steps).toHaveCount(4);
   for (const step of await steps.all()) await step.click();
   await expect(page.getByRole("status")).toContainText(
     "Your moment of care, complete",
