@@ -9,6 +9,8 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { Link } from "react-router-dom";
+import FacialStudio from "../components/FacialStudio";
+import { AnimatedNumber } from "../demo/motion";
 import { useDemo } from "../demo/store";
 import { PageHeading, DemoNotice, downloadFile } from "../demo/ui";
 export default function AnalysisPage() {
@@ -16,20 +18,27 @@ export default function AnalysisPage() {
   const [image, setImage] = useState("");
   const [sample, setSample] = useState(false);
   const [phase, setPhase] = useState<"ready" | "running" | "done">("ready");
+  const [scanProgress, setScanProgress] = useState(0);
   const [error, setError] = useState("");
   const [dragging, setDragging] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout>>();
   const url = useRef("");
-  useEffect(
-    () => () => {
+  const decodeVersion = useRef(0);
+  const alive = useRef(true);
+  useEffect(() => {
+    alive.current = true;
+    const decoding = decodeVersion;
+    return () => {
+      alive.current = false;
+      decoding.current++;
       clearTimeout(timer.current);
       if (url.current) URL.revokeObjectURL(url.current);
-    },
-    [],
-  );
+    };
+  }, []);
   async function select(file?: File) {
     setError("");
     if (!file) return;
+    const version = ++decodeVersion.current;
     if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
       setError("Choose a JPG, PNG, or WebP image.");
       return;
@@ -41,6 +50,10 @@ export default function AnalysisPage() {
     const next = URL.createObjectURL(file);
     const img = new Image();
     img.onload = () => {
+      if (!alive.current || version !== decodeVersion.current) {
+        URL.revokeObjectURL(next);
+        return;
+      }
       if (url.current) URL.revokeObjectURL(url.current);
       url.current = next;
       setImage(next);
@@ -49,16 +62,38 @@ export default function AnalysisPage() {
     };
     img.onerror = () => {
       URL.revokeObjectURL(next);
-      setError("This image could not be opened. Try another photo.");
+      if (alive.current && version === decodeVersion.current)
+        setError("This image could not be opened. Try another photo.");
     };
     img.src = next;
   }
+  useEffect(() => {
+    if (phase !== "running") return;
+    const start = performance.now();
+    const interval = setInterval(
+      () =>
+        setScanProgress(
+          Math.min(99, Math.round((performance.now() - start) / 46)),
+        ),
+      90,
+    );
+    return () => clearInterval(interval);
+  }, [phase]);
+  const scanStages = [
+    "Setting the scene",
+    "Mapping the sample",
+    "Preparing care insights",
+    "Finishing your report",
+  ];
+  const stageIndex = Math.min(3, Math.floor(scanProgress / 25));
   function run() {
+    setScanProgress(0);
     setPhase("running");
     timer.current = setTimeout(() => {
       s.addAnalysis();
+      setScanProgress(100);
       setPhase("done");
-    }, 2200);
+    }, 4600);
   }
   const report = () =>
     downloadFile(
@@ -159,6 +194,12 @@ export default function AnalysisPage() {
               className="text-link"
               disabled={phase === "running"}
               onClick={() => {
+                decodeVersion.current++;
+                if (url.current) {
+                  URL.revokeObjectURL(url.current);
+                  url.current = "";
+                }
+                setError("");
                 setSample(true);
                 setImage("");
                 setPhase("ready");
@@ -172,7 +213,10 @@ export default function AnalysisPage() {
             Photos stay in memory on your device. Nothing is uploaded.
           </p>
         </section>
-        <section className="panel analysis-result" aria-live="polite">
+        <section
+          className="panel analysis-result"
+          aria-live={phase === "done" ? "polite" : "off"}
+        >
           {phase === "done" ? (
             <>
               <span className="tag">
@@ -185,7 +229,8 @@ export default function AnalysisPage() {
                 evaluated.
               </p>
               <div className="result-score">
-                84<small>/100 sample score</small>
+                <AnimatedNumber value={84} />
+                <small>/100 sample score</small>
               </div>
               {[
                 ["Hydration", 78],
@@ -210,10 +255,8 @@ export default function AnalysisPage() {
             </>
           ) : (
             <>
-              <div
-                className={`scan-orb ${phase === "running" ? "scanning" : ""}`}
-              >
-                <ScanFace size={62} />
+              <div className="analysis-face-preview">
+                <FacialStudio compact scanning={phase === "running"} />
               </div>
               <p className="eyebrow">
                 {phase === "running"
@@ -222,7 +265,7 @@ export default function AnalysisPage() {
               </p>
               <h2>
                 {phase === "running"
-                  ? "A moment for your skin."
+                  ? scanStages[stageIndex]
                   : "Get to know your glow."}
               </h2>
               <p>
@@ -230,6 +273,46 @@ export default function AnalysisPage() {
                   ? "Loading a fixed sample report. No photo processing takes place."
                   : "Upload a photo or explore with a sample profile to see an illustrative report, care suggestions, and your next steps."}
               </p>
+              {phase === "running" && (
+                <div className="scan-stages">
+                  <div className="scan-progress-label">
+                    <span>SIMULATED SCAN</span>
+                    <strong>{scanProgress}%</strong>
+                  </div>
+                  <progress
+                    aria-label="Simulated scan progress"
+                    max={100}
+                    value={scanProgress}
+                  />
+                  <ol>
+                    {scanStages.map((stage, i) => (
+                      <li
+                        key={stage}
+                        className={
+                          i < stageIndex
+                            ? "complete"
+                            : i === stageIndex
+                              ? "current"
+                              : ""
+                        }
+                      >
+                        <span>{i < stageIndex ? "✓" : `0${i + 1}`}</span>
+                        {stage}
+                      </li>
+                    ))}
+                  </ol>
+                  <button
+                    className="text-link"
+                    onClick={() => {
+                      clearTimeout(timer.current);
+                      setPhase("ready");
+                      setScanProgress(0);
+                    }}
+                  >
+                    Cancel simulated scan
+                  </button>
+                </div>
+              )}
               <div className="tags">
                 <span>Hydration</span>
                 <span>Texture</span>
@@ -239,6 +322,37 @@ export default function AnalysisPage() {
           )}
         </section>
       </div>
+      <section className="face-map-section">
+        <div className="face-map-intro">
+          <p className="eyebrow">EXPLORE THE DETAILS</p>
+          <h2>
+            Every face has a story.
+            <br />
+            Get to know the map.
+          </h2>
+          <p>
+            Tap a marker to explore a sample skin concern. The portrait and
+            scores are illustrative — these points are not detected from your
+            photo.
+          </p>
+          <div className="map-legend">
+            <span>
+              <i />
+              Hydration
+            </span>
+            <span>
+              <i />
+              Texture
+            </span>
+            <span>
+              <i />
+              Balance
+            </span>
+          </div>
+          <small>Works with mouse, touch, and keyboard.</small>
+        </div>
+        <FacialStudio />
+      </section>
       <section className="panel">
         <h3>Before you begin</h3>
         <div className="three-col tips">

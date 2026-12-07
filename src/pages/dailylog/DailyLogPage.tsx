@@ -28,6 +28,53 @@ export default function DailyLogPage() {
         title="How are you feeling today?"
         description="Connect the little things in your day to the way your skin feels."
       />
+      <section className="journal-week">
+        <div>
+          <p className="eyebrow">A WEEK OF LITTLE MOMENTS</p>
+          <h2>Your daily pause.</h2>
+          <p>Choose a day to reflect or revisit.</p>
+        </div>
+        <div
+          className="week-calendar"
+          role="group"
+          aria-label="Recent journal dates"
+        >
+          {Array.from({ length: 7 }, (_, i) => {
+            const date = new Date();
+            date.setDate(date.getDate() - 6 + i);
+            const key = [
+              date.getFullYear(),
+              String(date.getMonth() + 1).padStart(2, "0"),
+              String(date.getDate()).padStart(2, "0"),
+            ].join("-");
+            return (
+              <button
+                key={key}
+                aria-label={`Journal for ${key}`}
+                aria-pressed={form.date === key}
+                className={form.date === key ? "selected" : ""}
+                onClick={() => {
+                  setForm(
+                    s.logs.find((x) => x.date === key) || {
+                      ...blank,
+                      date: key,
+                    },
+                  );
+                  setSaved(false);
+                }}
+              >
+                <small>
+                  {date.toLocaleDateString("en", { weekday: "short" })}
+                </small>
+                <strong>{date.getDate()}</strong>
+                <i
+                  className={s.logs.some((x) => x.date === key) ? "logged" : ""}
+                />
+              </button>
+            );
+          })}
+        </div>
+      </section>
       <div className="two-col journal-layout">
         <form
           className="panel form-stack"

@@ -1,10 +1,16 @@
 import { useState } from "react";
 import { Bookmark, Check, Sun, Moon, Sparkles, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
+import { usePreference } from "../../demo/preferences";
 import { useDemo } from "../../demo/store";
 import { DemoNotice, PageHeading } from "../../demo/ui";
 export default function RecommendationsPage() {
   const s = useDemo();
+  const [filter, setFilter] = usePreference(
+    "care-filter",
+    ["All", "Hydration", "Daily protection", "Gentle cleanse"],
+    "All",
+  );
   const [question, setQuestion] = useState("");
   const [answer, setAnswer] = useState("");
   function ask() {
@@ -22,8 +28,12 @@ export default function RecommendationsPage() {
     );
   }
 
-  const [week, setWeek] = useState(1);
-  const [period, setPeriod] = useState("Morning");
+  const [week, setWeek] = usePreference("care-week", [1, 2, 3, 4], 1);
+  const [period, setPeriod] = usePreference(
+    "care-period",
+    ["Morning", "Evening"],
+    "Morning",
+  );
   const plans = [
     {
       title: "Start with the essentials",
@@ -68,6 +78,35 @@ export default function RecommendationsPage() {
       title: "Let your routine breathe",
       category: "LESS, BUT BETTER",
       text: "More products do not always mean better results. Start simply, patch test, and stop if irritation occurs.",
+    },
+  ];
+  const productIdeas = [
+    {
+      id: "idea-cream",
+      name: "Barrier comfort cream",
+      type: "Moisturizer",
+      focus: "Hydration",
+      ingredients: "Glycerin, ceramides",
+      note: "A fragrance-free cream concept for a simple moisturising step. Choose a texture that feels comfortable on your skin.",
+      position: "30%",
+    },
+    {
+      id: "idea-spf",
+      name: "Everyday sun fluid",
+      type: "Sunscreen",
+      focus: "Daily protection",
+      ingredients: "Broad spectrum UV filters",
+      note: "A daytime sunscreen concept. Choose SPF 30+ and use and reapply according to the product label.",
+      position: "70%",
+    },
+    {
+      id: "idea-cleanse",
+      name: "Soft reset cleanser",
+      type: "Cleanser",
+      focus: "Gentle cleanse",
+      ingredients: "Gentle cleansing agents, glycerin",
+      note: "A mild cleanser concept to keep your routine uncomplicated. Follow the product label and avoid over-cleansing.",
+      position: "50%",
     },
   ];
   return (
@@ -127,10 +166,15 @@ export default function RecommendationsPage() {
             <span className="tag">{s.skinType}</span>
           </div>
           <p>{plans[week - 1].focus}</p>
-          <div className="segmented">
+          <div
+            className="segmented"
+            role="group"
+            aria-label="Routine time of day"
+          >
             {["Morning", "Evening"].map((p) => (
               <button
                 key={p}
+                aria-pressed={period === p}
                 className={period === p ? "selected" : ""}
                 onClick={() => setPeriod(p)}
               >
@@ -174,6 +218,94 @@ export default function RecommendationsPage() {
           </Link>
         </section>
       </div>
+      <section className="recommendation-shelf">
+        <div className="section-title">
+          <div>
+            <p className="eyebrow">THE EVERYDAY EDIT</p>
+            <h2>A few thoughtful essentials.</h2>
+          </div>
+          <span className="muted">Illustrative product concepts</span>
+        </div>
+        <div
+          className="care-filters"
+          role="group"
+          aria-label="Filter care essentials"
+        >
+          {["All", "Hydration", "Daily protection", "Gentle cleanse"].map(
+            (f) => (
+              <button
+                key={f}
+                aria-pressed={filter === f}
+                className={filter === f ? "selected" : ""}
+                onClick={() => setFilter(f)}
+              >
+                {f}
+              </button>
+            ),
+          )}
+        </div>
+        <div className="three-col care-products">
+          {productIdeas
+            .filter((p) => filter === "All" || p.focus === filter)
+            .map((p) => (
+              <article key={p.id} className="panel care-product">
+                <div className="care-product-image">
+                  <img
+                    src="/images/skincare-still-life.webp"
+                    alt={`Unbranded editorial skincare still life for ${p.type.toLowerCase()} inspiration`}
+                    width="900"
+                    height="600"
+                    loading="lazy"
+                    style={{ objectPosition: p.position }}
+                  />
+                  <span>{p.focus}</span>
+                </div>
+                <p className="eyebrow">
+                  {p.type.toUpperCase()} · SAMPLE CONCEPT
+                </p>
+                <h3>{p.name}</h3>
+                <details>
+                  <summary>
+                    Why this essential? <span>+</span>
+                  </summary>
+                  <p>{p.note}</p>
+                  <p>
+                    <strong>Ingredient inspiration:</strong> {p.ingredients}.
+                    This is a demo concept, not a product formulation or
+                    prescription.
+                  </p>
+                </details>
+                <button
+                  className="button secondary"
+                  disabled={s.products.some((x) => x.id === p.id)}
+                  onClick={() =>
+                    s.saveProduct({
+                      id: p.id,
+                      name: p.name,
+                      brand: "Demo concept",
+                      category: p.type,
+                      ingredients: p.ingredients,
+                      active: true,
+                      notes: p.note,
+                    })
+                  }
+                >
+                  {s.products.some((x) => x.id === p.id) ? (
+                    <>
+                      <Check size={15} />
+                      On your shelf
+                    </>
+                  ) : (
+                    <>
+                      Add to my shelf
+                      <ArrowRight size={15} />
+                    </>
+                  )}
+                </button>
+              </article>
+            ))}
+        </div>
+      </section>
       <section className="panel advisor-panel">
         <div>
           <p className="eyebrow">YOUR DEMO CARE GUIDE</p>
@@ -219,7 +351,21 @@ export default function RecommendationsPage() {
         {cards.map((c, i) => (
           <article className="panel advice-card" key={c.id}>
             <div className={`advice-art tone-${i}`}>
-              <span>{["❋", "☀", "✧"][i]}</span>
+              <img
+                src={
+                  i === 0
+                    ? "/images/skin-portrait.webp"
+                    : "/images/skincare-still-life.webp"
+                }
+                alt={
+                  i === 0
+                    ? "Illustrative skincare portrait"
+                    : "Original skincare editorial still life"
+                }
+                width="900"
+                height="600"
+                loading="lazy"
+              />
             </div>
             <p className="eyebrow">{c.category}</p>
             <h2>{c.title}</h2>

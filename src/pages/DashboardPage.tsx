@@ -17,11 +17,20 @@ import {
 } from "lucide-react";
 import { useDemo, today, logScore } from "../demo/store";
 import { PageHeading, DemoNotice, SectionLink } from "../demo/ui";
+import FacialStudio from "../components/FacialStudio";
+import Assessment from "../components/Assessment";
+import { AnimatedNumber } from "../demo/motion";
+import { usePreference } from "../demo/preferences";
 import Trend from "../demo/Trend";
 export default function DashboardPage() {
   const s = useDemo();
-  const [period, setPeriod] = useState("Morning");
-  const [range, setRange] = useState(14);
+  const [assessment, setAssessment] = useState(false);
+  const [period, setPeriod] = usePreference(
+    "ritual-period",
+    ["Morning", "Evening"],
+    "Morning",
+  );
+  const [range, setRange] = usePreference("overview-period", [7, 14], 14);
   const checked = s.routineDate === today() ? s.routine : {};
   const products = s.products.filter(
     (x) => x.active && (period === "Morning" || x.category !== "Sunscreen"),
@@ -42,8 +51,9 @@ export default function DashboardPage() {
           </Link>
         }
       />
+      {assessment && <Assessment onClose={() => setAssessment(false)} />}
       <div className="dashboard-grid">
-        <section className="hero-card">
+        <section className="hero-card editorial-hero">
           <div className="hero-copy">
             <span className="tag">
               <Sparkles size={13} />
@@ -67,12 +77,9 @@ export default function DashboardPage() {
               nature.
             </small>
           </div>
-          <img
-            src="/skin-ritual.svg"
-            alt="Botanical skincare bottles on an ivory stone pedestal"
-            width="620"
-            height="390"
-          />
+          <div className="hero-portrait">
+            <FacialStudio compact />
+          </div>
         </section>
         <section className="score-card">
           <div className="panel-heading">
@@ -85,10 +92,12 @@ export default function DashboardPage() {
           >
             <div>
               <strong>
-                {score}
+                <AnimatedNumber value={score} />
                 <small>/100</small>
               </strong>
-              <span>Sample skin score</span>
+              <span>
+                {s.logs.length ? "Journal-based score" : "Sample skin score"}
+              </span>
             </div>
           </div>
           <div className="score-caption">
@@ -189,7 +198,9 @@ export default function DashboardPage() {
             check-ins.
           </p>
         </section>
-        <section className="panel routine-panel">
+        <section
+          className={`panel routine-panel ${done === products.length && products.length ? "ritual-complete" : ""}`}
+        >
           <div className="panel-heading">
             <div>
               <p className="eyebrow">A MOMENT FOR YOURSELF</p>
@@ -199,16 +210,33 @@ export default function DashboardPage() {
               {done}/{products.length}
             </span>
           </div>
-          <div className="segmented">
+          <div
+            className="segmented"
+            role="group"
+            aria-label="Routine time of day"
+          >
             {["Morning", "Evening"].map((p) => (
               <button
                 key={p}
+                aria-pressed={period === p}
                 onClick={() => setPeriod(p)}
                 className={period === p ? "selected" : ""}
               >
                 {p === "Morning" ? <Sun size={15} /> : <Moon size={15} />} {p}
               </button>
             ))}
+          </div>
+          <div className="ritual-progress">
+            <progress
+              aria-label={`${period} ritual completion`}
+              max={Math.max(products.length, 1)}
+              value={done}
+            />
+            <span role="status">
+              {done === products.length && products.length
+                ? "Your moment of care, complete. ✧"
+                : `${products.length - done} little steps to your daily reset`}
+            </span>
           </div>
           <div className="routine-list">
             {products.length ? (
@@ -236,6 +264,26 @@ export default function DashboardPage() {
           <SectionLink to="/products">Manage your products</SectionLink>
         </section>
       </div>
+      <section className="assessment-invitation">
+        <div className="invitation-art">
+          <Sparkles size={28} />
+        </div>
+        <div>
+          <p className="eyebrow">A MORE PERSONAL STARTING POINT</p>
+          <h2>Let’s get to know your skin.</h2>
+          <p>
+            A three-step reflection to shape your care edit. No photo or account
+            needed.
+          </p>
+        </div>
+        <button
+          className="button secondary"
+          onClick={() => setAssessment(true)}
+        >
+          {s.assessmentDraft ? "Continue assessment" : "Find my skin profile"}
+          <ArrowRight size={16} />
+        </button>
+      </section>
       <div className="two-col bottom-grid">
         <section className="insight-card">
           <div className="insight-icon">

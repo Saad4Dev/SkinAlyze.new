@@ -93,13 +93,22 @@ export default function ProductsPage() {
             <p className="ingredients">
               {p.ingredients || "No ingredients added yet"}
             </p>
-            {(p.frequency || p.startedDate) && (
-              <p className="product-detail">
-                {p.frequency}
-                {p.startedDate && ` · Since ${p.startedDate}`}
+            <details className="product-expanded">
+              <summary>
+                Details & usage <span>+</span>
+              </summary>
+              <p>
+                <strong>Frequency:</strong>{" "}
+                {p.frequency || "Not set — follow the product label"}
               </p>
-            )}
-            {p.notes && <p className="product-detail">{p.notes}</p>}
+              <p>
+                <strong>Started:</strong> {p.startedDate || "Not recorded"}
+              </p>
+              <p>
+                {p.notes ||
+                  "Add your own observations, texture preferences, or reminders when editing this product."}
+              </p>
+            </details>
             <div className="product-actions">
               <button
                 className="text-link"
@@ -221,6 +230,7 @@ export default function ProductsPage() {
             <label>
               Your notes
               <textarea
+                aria-label="Your notes"
                 maxLength={1000}
                 value={edit.notes || ""}
                 onChange={(e) => setEdit({ ...edit, notes: e.target.value })}

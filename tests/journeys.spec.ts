@@ -59,7 +59,9 @@ test("routine, journal, and goals persist", async ({ page }) => {
     "A gentle routine today",
   );
   await page.goto("/analytics");
-  await expect(page.getByText("92/100", { exact: true })).toBeVisible();
+  await expect(
+    page.locator(".analytics-stats").getByText("92/100", { exact: true }),
+  ).toBeVisible();
   const download = page.waitForEvent("download");
   await page.getByRole("button", { name: "Export journal" }).click();
   expect((await download).suggestedFilename()).toBe("SkinAlyze-journal.csv");
@@ -198,21 +200,17 @@ test("empty states, reset, duplicate dates, invalid photos, and scripted guide",
   page,
 }) => {
   await page.goto("/analysis");
-  await page
-    .getByLabel("Upload skin photo")
-    .setInputFiles({
-      name: "large.png",
-      mimeType: "image/png",
-      buffer: Buffer.alloc(9 * 1024 * 1024),
-    });
+  await page.getByLabel("Upload skin photo").setInputFiles({
+    name: "large.png",
+    mimeType: "image/png",
+    buffer: Buffer.alloc(9 * 1024 * 1024),
+  });
   await expect(page.getByRole("alert")).toContainText("too large");
-  await page
-    .getByLabel("Upload skin photo")
-    .setInputFiles({
-      name: "invalid.png",
-      mimeType: "image/png",
-      buffer: Buffer.from("not an image"),
-    });
+  await page.getByLabel("Upload skin photo").setInputFiles({
+    name: "invalid.png",
+    mimeType: "image/png",
+    buffer: Buffer.from("not an image"),
+  });
   await expect(page.getByRole("alert")).toContainText("could not be opened");
   await page.getByRole("button", { name: "Use sample profile" }).click();
   await page.getByRole("button", { name: "Run simulated analysis" }).click();

@@ -14,7 +14,10 @@ import {
   ArrowUpRight,
   Leaf,
   ShieldCheck,
+  Compass,
 } from "lucide-react";
+import Walkthrough from "./Walkthrough";
+import { Reveal } from "../demo/motion";
 import { useDemo } from "../demo/store";
 const navigation = [
   { to: "/", label: "Overview", icon: LayoutDashboard },
@@ -32,11 +35,11 @@ export function Brand() {
         <Leaf size={22} />
       </span>
       Skin<span>Alyze</span>
-      <sup>®</sup>
     </Link>
   );
 }
 export default function Layout() {
+  const [tour, setTour] = useState(false);
   const [open, setOpen] = useState(false);
   const [mobile, setMobile] = useState(
     () => window.matchMedia("(max-width:760px)").matches,
@@ -67,6 +70,7 @@ export default function Layout() {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
+      {tour && <Walkthrough onClose={() => setTour(false)} />}
       <aside
         id="workspace-navigation"
         ref={(element) => {
@@ -124,6 +128,16 @@ export default function Layout() {
           ))}
         </nav>
         <div className="sidebar-bottom">
+          <button
+            className="nav-item tour-trigger"
+            onClick={() => {
+              setOpen(false);
+              setTour(true);
+            }}
+          >
+            <Compass size={19} />
+            Guided demo tour<span>4 min</span>
+          </button>
           <div className="care-note">
             <Sparkles size={20} />
             <strong>A little care. A lot of glow.</strong>
@@ -194,7 +208,9 @@ export default function Layout() {
           </div>
         </header>
         <main id="main" key={location.pathname}>
-          <Outlet />
+          <Reveal>
+            <Outlet />
+          </Reveal>
         </main>
         <footer>
           <span>Made for your skin. Designed for your wellbeing.</span>

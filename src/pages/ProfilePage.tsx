@@ -3,9 +3,11 @@ import { Download, LogOut, ShieldCheck, Save, Trash2 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useDemo } from "../demo/store";
 import { useAuthStore } from "../context/authStore";
+import Assessment from "../components/Assessment";
 import { Modal, PageHeading, downloadFile } from "../demo/ui";
 export default function ProfilePage() {
   const s = useDemo();
+  const [assessment, setAssessment] = useState(false);
   const [name, setName] = useState(s.name);
   const [skinType, setSkinType] = useState(s.skinType);
   const [concerns, setConcerns] = useState(s.concerns);
@@ -19,6 +21,25 @@ export default function ProfilePage() {
         title="A profile as unique as you."
         description="A few thoughtful details make the demo feel more personal."
       />
+      {assessment && <Assessment onClose={() => setAssessment(false)} />}
+      <section className="profile-passport">
+        <div className="passport-monogram">
+          {s.name.charAt(0).toUpperCase()}
+        </div>
+        <div>
+          <p className="eyebrow">YOUR SKIN PASSPORT</p>
+          <h2>
+            {s.skinType} · {s.concerns[0] || "Everyday care"}
+          </h2>
+          <p>Thoughtfully personal. Entirely yours.</p>
+        </div>
+        <button
+          className="button secondary"
+          onClick={() => setAssessment(true)}
+        >
+          {s.assessmentDraft ? "Continue assessment" : "Take skin assessment"}
+        </button>
+      </section>
       <div className="two-col">
         <form
           className="panel form-stack"

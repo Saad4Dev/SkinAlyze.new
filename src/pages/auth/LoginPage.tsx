@@ -41,7 +41,10 @@ export default function LoginPage() {
             build your ritual, and feel good in your skin.
           </p>
         </div>
-        <img src="/skin-ritual.svg" alt="Botanical skincare essentials" />
+        <img
+          src="/images/skincare-still-life.webp"
+          alt="Original editorial still life of skincare essentials in warm morning light"
+        />
         <small>SKINCARE, WITH A LITTLE MORE SELF-CARE.</small>
       </section>
       <section className="auth-form">

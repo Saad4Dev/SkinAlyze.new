@@ -1,11 +1,11 @@
-import { useState } from "react";
+import { usePreference } from "../../demo/preferences";
 import { Download, CalendarDays, ScanFace, TrendingUp } from "lucide-react";
 import { useDemo, logScore } from "../../demo/store";
 import { PageHeading, DemoNotice, downloadFile } from "../../demo/ui";
 import Trend from "../../demo/Trend";
 export default function AnalyticsPage() {
   const s = useDemo();
-  const [period, setPeriod] = useState(14);
+  const [period, setPeriod] = usePreference("analytics-period", [7, 14], 14);
   const average = s.logs.length
     ? Math.round(
         s.logs.reduce((a, l) => a + logScore(l.condition), 0) / s.logs.length,
@@ -93,6 +93,39 @@ export default function AnalyticsPage() {
           Sensitive 65, Breakout 55. These are illustrative, not clinical
           measures.
         </p>
+      </section>
+      <section className="insight-accordion">
+        <div className="section-title">
+          <div>
+            <p className="eyebrow">BEYOND THE NUMBERS</p>
+            <h2>Little patterns worth noticing.</h2>
+          </div>
+        </div>
+        {[
+          {
+            title: "What does my skin score mean?",
+            text: "The demo converts journal feelings into illustrative values: Clear 92, Balanced 80, Sensitive 65, and Breakout 55. The trend combines those check-ins with a clearly marked sample baseline. It is not a health measurement.",
+          },
+          {
+            title: "How do sleep and hydration connect?",
+            text: s.logs.length
+              ? `Across ${s.logs.length} saved check-in(s), your journal holds your own observations. Compare days in the chart and look for changes that feel meaningful to you. We do not infer medical causation from your entries.`
+              : "Start with a few check-ins to build your own history. Sleep and water averages will appear here as you log. There is no personalised correlation analysis or health prediction in this demo.",
+          },
+          {
+            title: "What should I try next?",
+            text: "Choose one manageable habit, keep your routine simple, and note how you feel. If a concern persists or changes unexpectedly, speak with a qualified professional.",
+          },
+        ].map((item, i) => (
+          <details key={item.title} className="insight-disclosure">
+            <summary>
+              <span>0{i + 1}</span>
+              {item.title}
+              <b>+</b>
+            </summary>
+            <p>{item.text}</p>
+          </details>
+        ))}
       </section>
       <div className="two-col">
         <section className="panel">

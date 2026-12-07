@@ -37,7 +37,16 @@ export interface Analysis {
   date: string;
   score: number;
 }
+export interface AssessmentDraft {
+  step: number;
+  skinType: string;
+  concerns: string[];
+}
 interface DemoState {
+  preferences: Record<string, string | number>;
+  setPreference: (key: string, value: string | number) => void;
+  assessmentDraft: AssessmentDraft | null;
+  setAssessmentDraft: (draft: AssessmentDraft | null) => void;
   name: string;
   email: string;
   skinType: string;
@@ -63,6 +72,8 @@ interface DemoState {
   reset: () => void;
 }
 const initial = () => ({
+  preferences: {} as Record<string, string | number>,
+  assessmentDraft: null as AssessmentDraft | null,
   name: "Alex",
   email: "",
   skinType: "Combination",
@@ -139,6 +150,9 @@ export const useDemo = create<DemoState>()(
   persist(
     (set) => ({
       ...initial(),
+      setPreference: (key, value) =>
+        set((s) => ({ preferences: { ...s.preferences, [key]: value } })),
+      setAssessmentDraft: (assessmentDraft) => set({ assessmentDraft }),
       setProfile: (p) => set(p),
       saveProduct: (p) =>
         set((s) => ({

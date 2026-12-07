@@ -29,9 +29,30 @@ export default function GoalsPage() {
           </button>
         }
       />
+      <div className="goal-intentions">
+        <span className="eyebrow">BORROW A LITTLE INSPIRATION</span>
+        {[
+          "Make space for evening care",
+          "Remember morning SPF",
+          "Write a daily skin check-in",
+        ].map((name) => (
+          <button
+            key={name}
+            onClick={() =>
+              setEdit({ id: crypto.randomUUID(), name, current: 0, target: 7 })
+            }
+          >
+            <Plus size={13} />
+            {name}
+          </button>
+        ))}
+      </div>
       <div className="three-col">
         {s.goals.map((g) => (
-          <section className="panel goal-card" key={g.id}>
+          <section
+            className={`panel goal-card ${g.current >= g.target ? "goal-achieved" : ""}`}
+            key={g.id}
+          >
             <div className="panel-heading">
               <span className="stat-icon sage">
                 {g.current >= g.target ? <Check /> : <Target />}

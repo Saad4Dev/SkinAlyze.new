@@ -61,3 +61,19 @@ Sample product names are examples for demonstrating the shelf, not endorsements 
 - Existing Vercel project: https://vercel.com/saad4devs-projects/skinalyze.new
 
 The attached source history and the destination's initial README history are retained. The former upstream is no longer the push remote. Obfuscated executable additions in the supplied `init`, Vite/Tailwind configuration, and oversized ignore file were removed; dev/build now invoke standard tooling directly.
+
+## Editorial experience refinement
+
+The second improvement pass preserves the standalone data model and adds:
+
+- Original, locally hosted WebP skincare portrait and still-life imagery; see [asset provenance and prompts](docs/visual-assets.md).
+- A mouse-responsive facial explorer with touch/keyboard-accessible hydration, texture, and balance markers. The full map explains each sample region.
+- Four animated simulated scanning stages, progress, cancellation, and animated result scores. No image model or upload service is used.
+- A resumable three-step skin questionnaire. Drafts persist locally and completion updates the existing skin profile and recommendations.
+- A four-stop guided tour navigating the real dashboard, journal, product shelf, and analysis workflow.
+- Interactive trend exploration by pointer or range slider, expandable analytics explanations, and morning/evening ritual completion feedback.
+- Filterable illustrative product concepts with expandable information and an add-to-shelf action; expanded usage notes on existing products.
+- A recent-date journal picker, goal inspirations, profile passport, and individually styled page sections.
+- Transform-based visual motion and intersection-triggered entry transitions, with static equivalents for reduced-motion preferences.
+
+Additional Playwright journeys cover the new controls, assessment recovery, cancellation, recommendation-to-shelf integration, tour navigation, reduced motion, and open-dialog accessibility.
