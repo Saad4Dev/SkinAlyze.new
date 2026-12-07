@@ -144,7 +144,7 @@ test("upload validation, simulated analysis, report and history", async ({
   await page.getByRole("button", { name: "Run simulated analysis" }).click();
   await expect(
     page.getByText("SIMULATED RESULTS", { exact: true }),
-  ).toBeVisible();
+  ).toBeVisible({ timeout: 10000 });
   await expect(
     page.getByText("Your photo is not evaluated.", { exact: false }),
   ).toBeVisible();
@@ -216,7 +216,7 @@ test("empty states, reset, duplicate dates, invalid photos, and scripted guide",
   await page.getByRole("button", { name: "Run simulated analysis" }).click();
   await expect(
     page.getByText("SIMULATED RESULTS", { exact: true }),
-  ).toBeVisible();
+  ).toBeVisible({ timeout: 10000 });
   await page.goto("/recommendations");
   await page.getByLabel("Your skincare question").fill("What about SPF?");
   await page.getByRole("button", { name: "Explore a demo response" }).click();

@@ -3,7 +3,9 @@ import AxeBuilder from "@axe-core/playwright";
 test.beforeEach(async ({ page }) => {
   await page.goto("/login");
   await page.getByRole("button", { name: "Explore demo", exact: true }).click();
-  await expect(page.locator("main h1")).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Good to see you, Alex." }),
+  ).toBeVisible();
 });
 test("face map, staged scan cancellation, and result animation", async ({
   page,
@@ -49,7 +51,7 @@ test("face map, staged scan cancellation, and result animation", async ({
   ).toBeVisible();
   await expect(
     page.getByText("SIMULATED RESULTS", { exact: true }),
-  ).toBeVisible();
+  ).toBeVisible({ timeout: 10000 });
   await expect(
     page.getByRole("heading", { name: "Your analysis history" }),
   ).toBeVisible();

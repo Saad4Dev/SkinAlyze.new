@@ -21,7 +21,7 @@ export default function LoginPage() {
     navigate(personal ? "/onboarding" : "/");
   }
   return (
-    <div className="auth-page">
+    <main className="auth-page">
       <section className="auth-story">
         <Brand />
         <div>
@@ -43,6 +43,9 @@ export default function LoginPage() {
         </div>
         <img
           src="/images/skincare-still-life.webp"
+          width="1200"
+          height="800"
+          fetchPriority="high"
           alt="Original editorial still life of skincare essentials in warm morning light"
         />
         <small>SKINCARE, WITH A LITTLE MORE SELF-CARE.</small>
@@ -104,6 +107,6 @@ export default function LoginPage() {
           </div>
         </div>
       </section>
-    </div>
+    </main>
   );
 }

@@ -3381,3 +3381,10 @@ p {
   padding-top: 8px;
   align-self: flex-start;
 }
+
+main.auth-page {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  animation: none;
+}
