@@ -441,3 +441,7 @@
     top: 15px;
   }
 }
+.auth-story > img {
+  object-fit: contain;
+  object-position: center bottom;
+}
