@@ -1,3 +1,53 @@
+/* Coordinated chart entrance and a single smoothly travelling selection marker. */
+.trend .trend-line {
+  animation: drawLine 1.25s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+.trend-area {
+  animation: trendAreaReveal 1.25s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+.trend-data-point {
+  animation: trendPointReveal 0.35s ease-out var(--point-delay) both;
+}
+.trend-cursor,
+.trend-guide {
+  transition: transform 0.28s cubic-bezier(0.22, 0.61, 0.36, 1);
+  animation: trendPointReveal 0.6s ease-out 0.35s both;
+  pointer-events: none;
+}
+.chart-point-label {
+  animation: trendLabelReveal 0.2s ease-out;
+}
+.chart-inspector strong {
+  font-variant-numeric: tabular-nums;
+}
+@keyframes trendAreaReveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0;
+  }
+  to {
+    clip-path: inset(0);
+    opacity: 1;
+  }
+}
+@keyframes trendPointReveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes trendLabelReveal {
+  from {
+    opacity: 0.35;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 /* Consistent subject-safe media frames, independent of card order or filtering. */
 .care-products {
   align-items: stretch;

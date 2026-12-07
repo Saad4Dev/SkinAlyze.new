@@ -182,9 +182,6 @@ export default function Layout() {
             </strong>
           </div>
           <div className="topbar-right">
-            <span className="demo-pill">
-              <i /> Interactive demo
-            </span>
             <Link
               to="/profile"
               className="avatar small"

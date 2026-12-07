@@ -104,11 +104,29 @@ test("chart exploration, expandable insights, and recommendation shelf", async (
   page,
 }) => {
   await page.goto("/analytics");
+  await expect(page.locator(".topbar .demo-pill")).toHaveCount(0);
+  const previousMarker = await page
+    .locator(".trend-cursor")
+    .getAttribute("style");
   await page
     .getByRole("slider", { name: "Explore chart data points" })
     .fill("0");
   await expect(page.locator(".chart-inspector")).toContainText("Sample 1");
   await expect(page.locator(".chart-inspector")).toContainText("62/100");
+  expect(await page.locator(".trend-cursor").getAttribute("style")).not.toBe(
+    previousMarker,
+  );
+  await expect(page.locator(".trend-area")).toHaveCSS(
+    "animation-name",
+    "trendAreaReveal",
+  );
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(page.locator(".trend-area")).toHaveCSS("animation-name", "none");
+  await expect(page.locator(".trend-cursor")).toHaveCSS(
+    "transition-duration",
+    "0s",
+  );
+  await page.emulateMedia({ reducedMotion: "no-preference" });
   await page
     .getByText("What does my skin score mean?", { exact: false })
     .click();

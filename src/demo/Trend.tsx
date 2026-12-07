@@ -1,4 +1,5 @@
-import { useId, useState } from "react";
+import { CSSProperties, useId, useState } from "react";
+import { AnimatedNumber } from "./motion";
 import { seedScores, useDemo, logScore } from "./store";
 export default function Trend({ period = 14 }: { period?: number }) {
   const { logs } = useDemo();
@@ -19,15 +20,15 @@ export default function Trend({ period = 14 }: { period?: number }) {
         source: `Journal · ${x.condition}`,
       })),
   ].slice(-period);
-  const current =
-    pointsData[
-      Math.min(selected ?? pointsData.length - 1, pointsData.length - 1)
-    ];
+  const activeIndex = Math.min(
+    selected ?? pointsData.length - 1,
+    pointsData.length - 1,
+  );
+  const current = pointsData[activeIndex];
+  const x = (i: number) => 32 + (i * 636) / Math.max(1, pointsData.length - 1);
+  const y = (score: number) => 175 - (score - 40) * 2.1;
   const points = pointsData
-    .map(
-      ({ score }, i) =>
-        `${32 + (i * 636) / Math.max(1, pointsData.length - 1)},${175 - (score - 40) * 2.1}`,
-    )
+    .map(({ score }, i) => `${x(i)},${y(score)}`)
     .join(" ");
   return (
     <div className="trend">
@@ -57,36 +58,67 @@ export default function Trend({ period = 14 }: { period?: number }) {
             </text>
           </g>
         ))}
-        <polygon points={`32,185 ${points} 668,185`} fill={`url(#${id})`} />
-        <polyline
-          className="trend-line"
-          pathLength="1"
-          points={points}
-          fill="none"
-          stroke="#5f8861"
-          strokeWidth="3"
-          strokeLinejoin="round"
-          strokeLinecap="round"
-        />
-        {pointsData.map(({ score }, i) => (
-          <g key={i}>
-            <circle
-              cx={32 + (i * 636) / Math.max(1, pointsData.length - 1)}
-              cy={175 - (score - 40) * 2.1}
-              r={i === (selected ?? pointsData.length - 1) ? 6 : 3}
-              fill="#5f8861"
-            />
-            <circle
-              className="chart-hit"
-              cx={32 + (i * 636) / Math.max(1, pointsData.length - 1)}
-              cy={175 - (score - 40) * 2.1}
-              r="15"
-              fill="transparent"
-              onMouseEnter={() => setSelected(i)}
-              onClick={() => setSelected(i)}
-            />
-          </g>
-        ))}
+        <g key={points} className="trend-plot">
+          <polygon
+            className="trend-area"
+            points={`32,185 ${points} 668,185`}
+            fill={`url(#${id})`}
+          />
+          <polyline
+            className="trend-line"
+            pathLength="1"
+            points={points}
+            fill="none"
+            stroke="#5f8861"
+            strokeWidth="3"
+            strokeLinejoin="round"
+            strokeLinecap="round"
+          />
+          {pointsData.map(({ score }, i) => (
+            <g
+              key={i}
+              className="trend-data-point"
+              style={{ "--point-delay": `${180 + i * 32}ms` } as CSSProperties}
+            >
+              <circle cx={x(i)} cy={y(score)} r="3" fill="#5f8861" />
+              <circle
+                className="chart-hit"
+                cx={x(i)}
+                cy={y(score)}
+                r="15"
+                fill="transparent"
+                onMouseEnter={() => setSelected(i)}
+                onClick={() => setSelected(i)}
+              />
+            </g>
+          ))}
+        </g>
+        <g
+          className="trend-guide"
+          style={{ transform: `translateX(${x(activeIndex)}px)` }}
+          aria-hidden="true"
+        >
+          <line
+            x1="0"
+            x2="0"
+            y1="49"
+            y2="185"
+            stroke="#5f8861"
+            strokeOpacity=".22"
+            strokeDasharray="3 5"
+          />
+        </g>
+        <g
+          className="trend-cursor"
+          style={{
+            transform: `translate(${x(activeIndex)}px, ${y(current.score)}px)`,
+          }}
+          pointerEvents="none"
+          aria-hidden="true"
+        >
+          <circle r="12" fill="#5f8861" fillOpacity=".12" />
+          <circle r="6" fill="#5f8861" stroke="#fffdf6" strokeWidth="3" />
+        </g>
         <text x="32" y="207" fill="#5c6d53" fontSize="11">
           Earlier
         </text>
@@ -95,12 +127,12 @@ export default function Trend({ period = 14 }: { period?: number }) {
         </text>
       </svg>
       <div className="chart-inspector">
-        <span>
+        <span key={current.label} className="chart-point-label">
           <i />
           {current.label} · {current.source}
         </span>
         <strong>
-          {current.score}
+          <AnimatedNumber value={current.score} fromPrevious />
           <small>/100</small>
         </strong>
       </div>

@@ -1,21 +1,33 @@
 import { useEffect, useRef, useState, ReactNode } from "react";
-export function AnimatedNumber({ value }: { value: number }) {
+export function AnimatedNumber({
+  value,
+  fromPrevious = false,
+}: {
+  value: number;
+  fromPrevious?: boolean;
+}) {
   const [number, setNumber] = useState(value);
+  const displayed = useRef(value);
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion:reduce)").matches) {
       setNumber(value);
+      displayed.current = value;
       return;
     }
     let frame: number;
     const start = performance.now();
+    const from = fromPrevious ? displayed.current : 0;
     const tick = (now: number) => {
       const p = Math.min(1, (now - start) / 850);
-      setNumber(Math.round(value * (1 - Math.pow(1 - p, 3))));
+      displayed.current = Math.round(
+        from + (value - from) * (1 - Math.pow(1 - p, 3)),
+      );
+      setNumber(displayed.current);
       if (p < 1) frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [value]);
+  }, [value, fromPrevious]);
   return (
     <span>
       <span className="sr-only">{value}</span>
