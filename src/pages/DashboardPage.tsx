@@ -1,194 +1,269 @@
-import { TrendingUp, Calendar, Package, Target, Droplet, Moon } from 'lucide-react';
-import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar } from 'recharts';
-
+import { useState, CSSProperties } from "react";
+import { Link } from "react-router-dom";
+import {
+  ArrowUpRight,
+  ArrowRight,
+  ScanFace,
+  Sparkles,
+  Sun,
+  Moon,
+  Check,
+  Droplets,
+  Flame,
+  TrendingUp,
+  Leaf,
+  Plus,
+  CalendarDays,
+} from "lucide-react";
+import { useDemo, today, logScore } from "../demo/store";
+import { PageHeading, DemoNotice, SectionLink } from "../demo/ui";
+import Trend from "../demo/Trend";
 export default function DashboardPage() {
-    // Mock data for demonstration
-    const stats = [
-        {
-            name: 'Current Streak',
-            value: '12 days',
-            icon: Calendar,
-            color: 'bg-blue-500',
-            change: '+3 from last week',
-        },
-        {
-            name: 'Skin Score',
-            value: '85/100',
-            icon: TrendingUp,
-            color: 'bg-green-500',
-            change: '+5 points',
-        },
-        {
-            name: 'Active Products',
-            value: '8',
-            icon: Package,
-            color: 'bg-purple-500',
-            change: '2 new this month',
-        },
-        {
-            name: 'Goals Progress',
-            value: '75%',
-            icon: Target,
-            color: 'bg-orange-500',
-            change: '3/4 completed',
-        },
-    ];
-
-    // Mock weekly skin score data
-    const skinScoreData = [
-        { day: 'Mon', score: 75 },
-        { day: 'Tue', score: 80 },
-        { day: 'Wed', score: 78 },
-        { day: 'Thu', score: 85 },
-        { day: 'Fri', score: 88 },
-        { day: 'Sat', score: 85 },
-        { day: 'Sun', score: 90 },
-    ];
-
-    // Mock lifestyle data
-    const lifestyleData = [
-        { day: 'Mon', water: 6, sleep: 7 },
-        { day: 'Tue', water: 8, sleep: 8 },
-        { day: 'Wed', water: 7, sleep: 6 },
-        { day: 'Thu', water: 9, sleep: 7.5 },
-        { day: 'Fri', water: 8, sleep: 8 },
-        { day: 'Sat', water: 10, sleep: 9 },
-        { day: 'Sun', water: 8, sleep: 8 },
-    ];
-
-    const recentInsights = [
-        {
-            title: 'Great progress!',
-            description: 'Your skin score improved by 15% this week',
-            type: 'success',
-        },
-        {
-            title: 'Sleep correlation',
-            description: 'Better sleep (8+ hours) linked to clearer skin days',
-            type: 'info',
-        },
-        {
-            title: 'Hydration reminder',
-            description: 'Water intake below target for 3 days',
-            type: 'warning',
-        },
-    ];
-
-    return (
-        <div className="space-y-6">
-            {/* Header */}
+  const s = useDemo();
+  const [period, setPeriod] = useState("Morning");
+  const [range, setRange] = useState(14);
+  const checked = s.routineDate === today() ? s.routine : {};
+  const products = s.products.filter(
+    (x) => x.active && (period === "Morning" || x.category !== "Sunscreen"),
+  );
+  const done = products.filter((x) => checked[period + x.id]).length;
+  const score = s.logs.length ? logScore(s.logs[0].condition) : 84;
+  return (
+    <>
+      <PageHeading
+        eyebrow="YOUR DAILY DOSE OF SELF-CARE"
+        title={`Good to see you, ${s.name.split(" ")[0]}.`}
+        description="A little consistency today. Healthier-looking skin tomorrow."
+        action={
+          <Link className="button primary" to="/analysis">
+            <ScanFace size={17} />
+            New skin analysis
+            <ArrowUpRight size={16} />
+          </Link>
+        }
+      />
+      <div className="dashboard-grid">
+        <section className="hero-card">
+          <div className="hero-copy">
+            <span className="tag">
+              <Sparkles size={13} />
+              YOUR SKIN, UNDERSTOOD
+            </span>
+            <h2>
+              Good skin starts
+              <br />
+              with knowing yours.
+            </h2>
+            <p>
+              Discover your skin’s story and build a routine that feels like
+              you.
+            </p>
+            <Link to="/analysis" className="button dark">
+              Explore your skin
+              <ArrowRight size={17} />
+            </Link>
+            <small>
+              <span className="tiny-dot" /> Private by design. Personal by
+              nature.
+            </small>
+          </div>
+          <img
+            src="/skin-ritual.svg"
+            alt="Botanical skincare bottles on an ivory stone pedestal"
+            width="620"
+            height="390"
+          />
+        </section>
+        <section className="score-card">
+          <div className="panel-heading">
+            <span>YOUR SKIN AT A GLANCE</span>
+            <Leaf size={18} />
+          </div>
+          <div
+            className="score-ring"
+            style={{ "--score": `${score}%` } as CSSProperties}
+          >
             <div>
-                <h1 className="text-3xl font-bold text-gray-900 mb-2">Dashboard</h1>
-                <p className="text-gray-600">Welcome back! Here's your skincare overview</p>
+              <strong>
+                {score}
+                <small>/100</small>
+              </strong>
+              <span>Sample skin score</span>
             </div>
-
-            {/* Stats Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-                {stats.map((stat) => {
-                    const Icon = stat.icon;
-                    return (
-                        <div key={stat.name} className="bg-white rounded-lg shadow p-6">
-                            <div className="flex items-center justify-between mb-4">
-                                <div className={`${stat.color} p-3 rounded-lg`}>
-                                    <Icon className="h-6 w-6 text-white" />
-                                </div>
-                            </div>
-                            <div>
-                                <p className="text-gray-600 text-sm">{stat.name}</p>
-                                <p className="text-3xl font-bold text-gray-900 mt-1">{stat.value}</p>
-                                <p className="text-sm text-gray-500 mt-2">{stat.change}</p>
-                            </div>
-                        </div>
-                    );
-                })}
-            </div>
-
-            {/* Charts Row */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                {/* Skin Score Trend */}
-                <div className="bg-white rounded-lg shadow p-6">
-                    <h3 className="text-lg font-semibold text-gray-900 mb-4">Weekly Skin Score</h3>
-                    <ResponsiveContainer width="100%" height={250}>
-                        <LineChart data={skinScoreData}>
-                            <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
-                            <XAxis dataKey="day" stroke="#6b7280" />
-                            <YAxis stroke="#6b7280" domain={[0, 100]} />
-                            <Tooltip
-                                contentStyle={{ backgroundColor: '#fff', border: '1px solid #e5e7eb', borderRadius: '8px' }}
-                            />
-                            <Line
-                                type="monotone"
-                                dataKey="score"
-                                stroke="#0ea5e9"
-                                strokeWidth={3}
-                                dot={{ fill: '#0ea5e9', strokeWidth: 2, r: 5 }}
-                                activeDot={{ r: 7 }}
-                            />
-                        </LineChart>
-                    </ResponsiveContainer>
-                </div>
-
-                {/* Lifestyle Factors */}
-                <div className="bg-white rounded-lg shadow p-6">
-                    <h3 className="text-lg font-semibold text-gray-900 mb-4">Lifestyle Factors</h3>
-                    <ResponsiveContainer width="100%" height={250}>
-                        <BarChart data={lifestyleData}>
-                            <CartesianGrid strokeDasharray="3 3" stroke="#f0f0f0" />
-                            <XAxis dataKey="day" stroke="#6b7280" />
-                            <YAxis stroke="#6b7280" />
-                            <Tooltip
-                                contentStyle={{ backgroundColor: '#fff', border: '1px solid #e5e7eb', borderRadius: '8px' }}
-                            />
-                            <Bar dataKey="water" fill="#3b82f6" radius={[8, 8, 0, 0]} />
-                            <Bar dataKey="sleep" fill="#8b5cf6" radius={[8, 8, 0, 0]} />
-                        </BarChart>
-                    </ResponsiveContainer>
-                    <div className="flex justify-center space-x-6 mt-4">
-                        <div className="flex items-center">
-                            <Droplet className="h-4 w-4 text-blue-500 mr-2" />
-                            <span className="text-sm text-gray-600">Water (glasses)</span>
-                        </div>
-                        <div className="flex items-center">
-                            <Moon className="h-4 w-4 text-purple-500 mr-2" />
-                            <span className="text-sm text-gray-600">Sleep (hours)</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            {/* Recent Insights */}
-            <div className="bg-white rounded-lg shadow p-6">
-                <h3 className="text-lg font-semibold text-gray-900 mb-4">Recent Insights</h3>
-                <div className="space-y-3">
-                    {recentInsights.map((insight, index) => (
-                        <div
-                            key={index}
-                            className={`p-4 rounded-lg border-l-4 ${
-                                insight.type === 'success'
-                                    ? 'bg-green-50 border-green-500'
-                                    : insight.type === 'warning'
-                                        ? 'bg-yellow-50 border-yellow-500'
-                                        : 'bg-blue-50 border-blue-500'
-                            }`}
-                        >
-                            <p className="font-medium text-gray-900">{insight.title}</p>
-                            <p className="text-sm text-gray-600 mt-1">{insight.description}</p>
-                        </div>
-                    ))}
-                </div>
-            </div>
-
-            {/* Quick Actions */}
-            <div className="bg-gradient-to-r from-primary-500 to-primary-600 rounded-lg shadow-lg p-6 text-white">
-                <h3 className="text-xl font-semibold mb-2">Ready to log today?</h3>
-                <p className="text-primary-100 mb-4">Track your skin condition and lifestyle factors</p>
-                <button
-                    onClick={() => window.location.href = '/daily-log'}
-                    className="bg-white text-primary-600 px-6 py-3 rounded-lg font-semibold hover:bg-primary-50 transition-colors"
-                >
-                    Create Daily Log
-                </button>
-            </div>
+          </div>
+          <div className="score-caption">
+            <span className="tag">Looking balanced</span>
+            <p>Small steps. A beautiful journey.</p>
+          </div>
+          <SectionLink to="/analytics">See your insights</SectionLink>
+        </section>
+      </div>
+      <div className="stats-row">
+        <div>
+          <span className="stat-icon peach">
+            <Flame />
+          </span>
+          <div>
+            <small>Journal entries</small>
+            <strong>
+              {s.logs.length}
+              <em>days tracked</em>
+            </strong>
+            <span>Your real demo activity</span>
+          </div>
         </div>
-    );
+        <div>
+          <span className="stat-icon sage">
+            <Check />
+          </span>
+          <div>
+            <small>Morning routine</small>
+            <strong>
+              {
+                s.products.filter((x) => x.active && checked["Morning" + x.id])
+                  .length
+              }
+              <em>/ {s.products.filter((x) => x.active).length} steps</em>
+            </strong>
+            <span>Make a little time for you</span>
+          </div>
+        </div>
+        <div>
+          <span className="stat-icon lilac">
+            <TrendingUp />
+          </span>
+          <div>
+            <small>Skin goals</small>
+            <strong>
+              {s.goals.filter((x) => x.current >= x.target).length}
+              <em>/ {s.goals.length} complete</em>
+            </strong>
+            <span>Progress at your own pace</span>
+          </div>
+        </div>
+        <div>
+          <span className="stat-icon blue">
+            <Droplets />
+          </span>
+          <div>
+            <small>Today’s hydration</small>
+            <strong>
+              {s.logs.find((x) => x.date === today())?.water || 0}
+              <em>glasses</em>
+            </strong>
+            <Link className="text-link" to="/daily-log">
+              Add a check-in <Plus size={12} />
+            </Link>
+          </div>
+        </div>
+      </div>
+      <div className="two-col">
+        <section className="panel">
+          <div className="panel-heading">
+            <div>
+              <p className="eyebrow">THE BIGGER PICTURE</p>
+              <h2>Your skin journey</h2>
+            </div>
+            <select
+              aria-label="Chart period"
+              value={range}
+              onChange={(e) => setRange(+e.target.value)}
+            >
+              <option value={14}>Last 14 points</option>
+              <option value={7}>Last 7 points</option>
+            </select>
+          </div>
+          <div className="chart-summary">
+            <strong>
+              {score}
+              <small>/100</small>
+            </strong>
+            <span>
+              <i />
+              Illustrative score + journal check-ins
+            </span>
+          </div>
+          <Trend period={range} />
+          <p className="chart-footnote">
+            Sample history helps you explore. New journal entries add your
+            check-ins.
+          </p>
+        </section>
+        <section className="panel routine-panel">
+          <div className="panel-heading">
+            <div>
+              <p className="eyebrow">A MOMENT FOR YOURSELF</p>
+              <h2>Your daily ritual</h2>
+            </div>
+            <span className="muted">
+              {done}/{products.length}
+            </span>
+          </div>
+          <div className="segmented">
+            {["Morning", "Evening"].map((p) => (
+              <button
+                key={p}
+                onClick={() => setPeriod(p)}
+                className={period === p ? "selected" : ""}
+              >
+                {p === "Morning" ? <Sun size={15} /> : <Moon size={15} />} {p}
+              </button>
+            ))}
+          </div>
+          <div className="routine-list">
+            {products.length ? (
+              products.map((p, i) => (
+                <button
+                  key={p.id}
+                  className={`routine-step ${checked[period + p.id] ? "done" : ""}`}
+                  onClick={() => s.toggleRoutine(period + p.id)}
+                  aria-pressed={!!checked[period + p.id]}
+                >
+                  <span className="step-number">0{i + 1}</span>
+                  <span>
+                    <strong>{p.category}</strong>
+                    <small>{p.name}</small>
+                  </span>
+                  <span className="checkbox">
+                    {checked[period + p.id] && <Check size={13} />}
+                  </span>
+                </button>
+              ))
+            ) : (
+              <p>Add an active product to start your ritual.</p>
+            )}
+          </div>
+          <SectionLink to="/products">Manage your products</SectionLink>
+        </section>
+      </div>
+      <div className="two-col bottom-grid">
+        <section className="insight-card">
+          <div className="insight-icon">
+            <Sparkles size={22} />
+          </div>
+          <div>
+            <p className="eyebrow">A LITTLE INSIGHT, JUST FOR YOU</p>
+            <h3>Consistency is your best ingredient.</h3>
+            <p>
+              Get a simple, thoughtful routine inspired by your skin profile.
+            </p>
+            <SectionLink to="/recommendations">
+              Explore your recommendations
+            </SectionLink>
+          </div>
+        </section>
+        <Link to="/daily-log" className="journal-card">
+          <CalendarDays size={25} />
+          <div>
+            <h3>How is your skin feeling?</h3>
+            <p>A one-minute check-in can go a long way.</p>
+          </div>
+          <span className="round-arrow">
+            <ArrowUpRight size={20} />
+          </span>
+        </Link>
+      </div>
+      <DemoNotice />
+    </>
+  );
 }

@@ -1,100 +1,106 @@
-import { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
-import { useAuthStore } from '../../context/authStore';
-
+import { useState } from "react";
+import { useNavigate, Link, useLocation } from "react-router-dom";
+import { ArrowRight, Leaf, ShieldCheck } from "lucide-react";
+import { useDemo } from "../../demo/store";
+import { useAuthStore } from "../../context/authStore";
+import { Brand } from "../../components/Layout";
 export default function LoginPage() {
   const navigate = useNavigate();
-  const { login } = useAuthStore();
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [error, setError] = useState('');
-  const [isLoading, setIsLoading] = useState(false);
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setError('');
-    setIsLoading(true);
-
-    try {
-      // TODO: Replace with actual API call
-      // const response = await authService.login({ email, password });
-      // login(response.user, response.token);
-      
-      // Temporary mock login
-      login({ id: 1, email, name: email.split('@')[0] }, 'mock-token');
-      navigate('/');
-    } catch (err) {
-      setError('Invalid email or password');
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
+  const location = useLocation();
+  const s = useDemo();
+  const [name, setName] = useState("");
+  const register = location.pathname === "/register";
+  function enter(personal = false) {
+    if (personal) s.setProfile({ name: name.trim() || s.name });
+    useAuthStore
+      .getState()
+      .login(
+        { id: 1, email: "", name: personal ? name.trim() : s.name },
+        "local-demo",
+      );
+    navigate(personal ? "/onboarding" : "/");
+  }
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-primary-50 to-primary-100">
-      <div className="w-full max-w-md">
-        <div className="bg-white rounded-lg shadow-xl p-8">
-          <div className="text-center mb-8">
-            <h1 className="text-3xl font-bold text-gray-900">SkinAlyze</h1>
-            <p className="text-gray-600 mt-2">Track your skincare journey</p>
-          </div>
-
-          <form onSubmit={handleSubmit} className="space-y-6">
-            {error && (
-              <div className="bg-red-50 text-red-700 p-3 rounded-md text-sm">
-                {error}
-              </div>
-            )}
-
-            <div>
-              <label htmlFor="email" className="block text-sm font-medium text-gray-700">
-                Email
-              </label>
+    <div className="auth-page">
+      <section className="auth-story">
+        <Brand />
+        <div>
+          <span className="tag">
+            <Leaf size={14} />A LITTLE CARE GOES A LONG WAY
+          </span>
+          <h1>
+            Your skin.
+            <br />
+            Your story.
+            <br />
+            <em>Your kind of care.</em>
+          </h1>
+          <p>
+            A thoughtful space to understand your habits,
+            <br />
+            build your ritual, and feel good in your skin.
+          </p>
+        </div>
+        <img src="/skin-ritual.svg" alt="Botanical skincare essentials" />
+        <small>SKINCARE, WITH A LITTLE MORE SELF-CARE.</small>
+      </section>
+      <section className="auth-form">
+        <div className="auth-form-inner">
+          <p className="eyebrow">WELCOME TO SKINALYZE</p>
+          <h2>
+            {register
+              ? "Make space for yourself."
+              : "Good skin habits start here."}
+          </h2>
+          <p className="subtitle">
+            Explore your personal skincare workspace. A complete interactive
+            demo, ready when you are.
+          </p>
+          <button className="button primary full-width" onClick={() => enter()}>
+            Explore demo
+            <ArrowRight size={18} />
+          </button>
+          <div className="divider">OR MAKE IT PERSONAL</div>
+          <form
+            className="form-stack"
+            onSubmit={(e) => {
+              e.preventDefault();
+              enter(true);
+            }}
+          >
+            <label>
+              What should we call you?
               <input
-                id="email"
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
                 required
-                className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary-500 focus:border-primary-500"
-                placeholder="you@example.com"
+                maxLength={60}
+                pattern={".*\\S.*"}
+                title="Enter at least one non-space character"
+                value={name}
+                placeholder="Your first name"
+                onChange={(e) => setName(e.target.value)}
               />
-            </div>
-
-            <div>
-              <label htmlFor="password" className="block text-sm font-medium text-gray-700">
-                Password
-              </label>
-              <input
-                id="password"
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-                className="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-primary-500 focus:border-primary-500"
-                placeholder="••••••••"
-              />
-            </div>
-
-            <button
-              type="submit"
-              disabled={isLoading}
-              className="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-primary-600 hover:bg-primary-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              {isLoading ? 'Signing in...' : 'Sign in'}
+            </label>
+            <button type="submit" className="button secondary full-width">
+              Create local demo profile
+              <ArrowRight size={17} />
             </button>
           </form>
-
-          <div className="mt-6 text-center">
-            <p className="text-sm text-gray-600">
-              Don't have an account?{' '}
-              <Link to="/register" className="font-medium text-primary-600 hover:text-primary-500">
-                Register here
-              </Link>
-            </p>
+          <p className="privacy-note">
+            <ShieldCheck size={17} />
+            No password. No account required. Your data stays on this device.
+          </p>
+          <p className="auth-bottom">
+            {register ? "Already explored?" : "New to thoughtful skincare?"}{" "}
+            <Link to={register ? "/login" : "/register"}>
+              {register ? "Enter your workspace" : "Start your journey"}
+            </Link>
+          </p>
+          <div className="demo-disclaimer">
+            Demo experience · Analyses and recommendations are simulated and are
+            not medical advice.
           </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 }

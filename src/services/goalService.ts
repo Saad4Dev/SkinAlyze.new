@@ -1,7 +1,12 @@
-import apiClient from './apiClient';
+import apiClient from "./apiClient";
 
-export type GoalType = 'SUNSCREEN_CONSISTENCY' | 'REDUCE_BREAKOUTS' | 'WATER_INTAKE' | 'SLEEP_HOURS' | 'CUSTOM';
-export type GoalStatus = 'ACTIVE' | 'COMPLETED' | 'ABANDONED';
+export type GoalType =
+  | "SUNSCREEN_CONSISTENCY"
+  | "REDUCE_BREAKOUTS"
+  | "WATER_INTAKE"
+  | "SLEEP_HOURS"
+  | "CUSTOM";
+export type GoalStatus = "ACTIVE" | "COMPLETED" | "ABANDONED";
 
 export interface GoalRequest {
   goalType: GoalType;
@@ -32,7 +37,7 @@ export interface GoalProgress {
 
 export const goalService = {
   getAll: async (): Promise<Goal[]> => {
-    const response = await apiClient.get('/goals');
+    const response = await apiClient.get("/goals");
     return response.data;
   },
 
@@ -42,7 +47,7 @@ export const goalService = {
   },
 
   create: async (goalData: GoalRequest): Promise<Goal> => {
-    const response = await apiClient.post('/goals', goalData);
+    const response = await apiClient.post("/goals", goalData);
     return response.data;
   },
 
@@ -61,7 +66,9 @@ export const goalService = {
   },
 
   updateProgress: async (id: number, increment: number): Promise<Goal> => {
-    const response = await apiClient.post(`/goals/${id}/progress`, { increment });
+    const response = await apiClient.post(`/goals/${id}/progress`, {
+      increment,
+    });
     return response.data;
   },
 };

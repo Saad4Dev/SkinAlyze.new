@@ -6,7 +6,13 @@ interface SelectInputProps {
   icon?: string;
 }
 
-export default function SelectInput({ label, value, onChange, options, icon }: SelectInputProps) {
+export default function SelectInput({
+  label,
+  value,
+  onChange,
+  options,
+  icon,
+}: SelectInputProps) {
   return (
     <div className="space-y-2">
       <label className="block text-sm font-medium text-gray-700">

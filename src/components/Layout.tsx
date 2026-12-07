@@ -1,83 +1,208 @@
-import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
-import { Home, Calendar, Package, TrendingUp, Target, Sparkles, LogOut } from 'lucide-react';
-import { useAuthStore } from '../context/authStore';
-
+import { useState, useEffect, useRef } from "react";
+import { NavLink, Outlet, Link, useLocation } from "react-router-dom";
+import {
+  LayoutDashboard,
+  ScanFace,
+  CalendarDays,
+  FlaskConical,
+  BarChart3,
+  Target,
+  Sparkles,
+  Settings,
+  Menu,
+  X,
+  ArrowUpRight,
+  Leaf,
+  ShieldCheck,
+} from "lucide-react";
+import { useDemo } from "../demo/store";
+const navigation = [
+  { to: "/", label: "Overview", icon: LayoutDashboard },
+  { to: "/analysis", label: "Skin analysis", icon: ScanFace },
+  { to: "/daily-log", label: "Daily journal", icon: CalendarDays },
+  { to: "/products", label: "My products", icon: FlaskConical },
+  { to: "/analytics", label: "Insights & progress", icon: BarChart3 },
+  { to: "/goals", label: "Skin goals", icon: Target },
+  { to: "/recommendations", label: "For you", icon: Sparkles },
+];
+export function Brand() {
+  return (
+    <Link to="/" className="brand">
+      <span className="brand-mark">
+        <Leaf size={22} />
+      </span>
+      Skin<span>Alyze</span>
+      <sup>®</sup>
+    </Link>
+  );
+}
 export default function Layout() {
-    const location = useLocation();
-    const navigate = useNavigate();
-    const { user, logout } = useAuthStore();
-
-    const handleLogout = () => {
-        logout();
-        navigate('/login');
+  const [open, setOpen] = useState(false);
+  const [mobile, setMobile] = useState(
+    () => window.matchMedia("(max-width:760px)").matches,
+  );
+  const sidebar = useRef<HTMLElement | null>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    const media = window.matchMedia("(max-width:760px)");
+    const update = () => setMobile(media.matches);
+    media.addEventListener("change", update);
+    return () => media.removeEventListener("change", update);
+  }, []);
+  useEffect(() => {
+    if (!open || !mobile) return;
+    const previous = document.activeElement as HTMLElement;
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    closeButton.current?.focus();
+    return () => {
+      document.body.style.overflow = overflow;
+      previous?.focus();
     };
-
-    const navigation = [
-        { name: 'Dashboard', href: '/', icon: Home },
-        { name: 'Daily Log', href: '/daily-log', icon: Calendar },
-        { name: 'Products', href: '/products', icon: Package },
-        { name: 'Analytics', href: '/analytics', icon: TrendingUp },
-        { name: 'Goals', href: '/goals', icon: Target },
-        { name: 'AI Recommendations', href: '/recommendations', icon: Sparkles },
-    ];
-
-    return (
-        <div className="min-h-screen bg-gray-50">
-            {/* Sidebar */}
-            <div className="fixed inset-y-0 left-0 z-50 w-64 bg-white shadow-lg">
-                <div className="flex h-full flex-col">
-                    {/* Logo */}
-                    <div className="flex h-16 items-center px-6 border-b">
-                        <h1 className="text-2xl font-bold text-primary-600">SkinAlyze</h1>
-                    </div>
-
-                    {/* Navigation */}
-                    <nav className="flex-1 space-y-1 px-3 py-4">
-                        {navigation.map((item) => {
-                            const Icon = item.icon;
-                            const isActive = location.pathname === item.href;
-                            return (
-                                <Link
-                                    key={item.name}
-                                    to={item.href}
-                                    className={`flex items-center px-3 py-2 text-sm font-medium rounded-md transition-colors ${
-                                        isActive
-                                            ? 'bg-primary-50 text-primary-700'
-                                            : 'text-gray-700 hover:bg-gray-100'
-                                    }`}
-                                >
-                                    <Icon className="mr-3 h-5 w-5" />
-                                    {item.name}
-                                </Link>
-                            );
-                        })}
-                    </nav>
-
-                    {/* User section */}
-                    <div className="border-t p-4">
-                        <div className="flex items-center">
-                            <div className="flex-1">
-                                <p className="text-sm font-medium text-gray-700">{user?.name || user?.email}</p>
-                                <p className="text-xs text-gray-500">Account</p>
-                            </div>
-                            <button
-                                onClick={handleLogout}
-                                className="p-2 text-gray-400 hover:text-gray-600 transition-colors"
-                                title="Logout"
-                            >
-                                <LogOut className="h-5 w-5" />
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            {/* Main content */}
-            <div className="pl-64">
-                <main className="py-6 px-8">
-                    <Outlet />
-                </main>
-            </div>
+  }, [open, mobile]);
+  const { name } = useDemo();
+  const location = useLocation();
+  return (
+    <div className="app-shell">
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
+      <aside
+        id="workspace-navigation"
+        ref={(element) => {
+          sidebar.current = element;
+          if (element) element.inert = mobile && !open;
+        }}
+        className={`sidebar ${open ? "open" : ""}`}
+        onKeyDown={(e) => {
+          if (e.key === "Escape") setOpen(false);
+          if (e.key === "Tab" && open && mobile) {
+            const nodes =
+              sidebar.current?.querySelectorAll<HTMLElement>("a[href],button");
+            if (!nodes?.length) return;
+            const first = nodes[0],
+              last = nodes[nodes.length - 1];
+            if (e.shiftKey && document.activeElement === first) {
+              e.preventDefault();
+              last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+              e.preventDefault();
+              first.focus();
+            }
+          }
+        }}
+      >
+        <div className="sidebar-brand">
+          <Brand />
+          <button
+            className="icon-button mobile-only"
+            aria-label="Close navigation"
+            ref={closeButton}
+            onClick={() => setOpen(false)}
+          >
+            <X />
+          </button>
         </div>
-    );
+        <p className="nav-label">YOUR SKIN SPACE</p>
+        <nav aria-label="Main navigation">
+          {navigation.map(({ to, label, icon: Icon }) => (
+            <NavLink
+              end={to === "/"}
+              key={to}
+              to={to}
+              onClick={() => setOpen(false)}
+              className={({ isActive }) =>
+                `nav-item ${isActive ? "active" : ""}`
+              }
+            >
+              <Icon size={19} />
+              {label}
+              {to === "/recommendations" && (
+                <span className="nav-new">NEW</span>
+              )}
+            </NavLink>
+          ))}
+        </nav>
+        <div className="sidebar-bottom">
+          <div className="care-note">
+            <Sparkles size={20} />
+            <strong>A little care. A lot of glow.</strong>
+            <p>Your healthiest habits start with one small step.</p>
+            <Link to="/recommendations" onClick={() => setOpen(false)}>
+              Find your routine <ArrowUpRight size={15} />
+            </Link>
+          </div>
+          <NavLink
+            className="nav-item"
+            to="/profile"
+            onClick={() => setOpen(false)}
+          >
+            <Settings size={19} />
+            Settings & profile
+          </NavLink>
+          <Link
+            to="/profile"
+            className="user-card"
+            onClick={() => setOpen(false)}
+          >
+            <span className="avatar">{name.slice(0, 1).toUpperCase()}</span>
+            <span>
+              <strong>{name}</strong>
+              <small>Personal demo workspace</small>
+            </span>
+            <ArrowUpRight size={16} />
+          </Link>
+        </div>
+      </aside>
+      {open && (
+        <button
+          className="nav-backdrop"
+          aria-label="Close navigation"
+          onClick={() => setOpen(false)}
+        />
+      )}
+      <div className="workspace">
+        <header className="topbar">
+          <div className="breadcrumb">
+            <button
+              className="icon-button mobile-only"
+              aria-label="Open navigation"
+              aria-expanded={open}
+              aria-controls="workspace-navigation"
+              onClick={() => setOpen(true)}
+            >
+              <Menu />
+            </button>
+            <span>My workspace</span>
+            <span className="slash">/</span>
+            <strong>
+              {navigation.find((x) => x.to === location.pathname)?.label ||
+                "My profile"}
+            </strong>
+          </div>
+          <div className="topbar-right">
+            <span className="demo-pill">
+              <i /> Interactive demo
+            </span>
+            <Link
+              to="/profile"
+              className="avatar small"
+              aria-label="Open profile"
+            >
+              {name.slice(0, 1).toUpperCase()}
+            </Link>
+          </div>
+        </header>
+        <main id="main" key={location.pathname}>
+          <Outlet />
+        </main>
+        <footer>
+          <span>Made for your skin. Designed for your wellbeing.</span>
+          <span>
+            <ShieldCheck size={13} /> Your demo data stays on this device
+          </span>
+        </footer>
+      </div>
+    </div>
+  );
 }

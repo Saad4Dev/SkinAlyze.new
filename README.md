@@ -1,138 +1,63 @@
-# SkinAlyze Frontend
+# SkinAlyze
 
-React + TypeScript frontend for SkinAlyze - A skincare and lifestyle tracking application.
+A premium, responsive skincare workspace built from the newly attached React/TypeScript frontend. The default application is a complete, backend-independent demo.
 
-## Tech Stack
+## Run locally
 
-- **React 18** with TypeScript
-- **Vite** - Build tool
-- **React Router** - Routing
-- **Tailwind CSS** - Styling
-- **Zustand** - State management
-- **TanStack Query** - Data fetching
-- **Axios** - HTTP client
-- **React Hook Form + Zod** - Form handling
-- **Recharts** - Data visualization
-- **Lucide React** - Icons
+Use Node.js 24+ and npm.
 
-## Prerequisites
-
-- Node.js 18+ 
-- npm or yarn
-
-## Installation
-
-```bash
-cd frontend
-npm install
-```
-
-## Running the Application
-
-### Development Mode
-```bash
+```sh
+npm ci
 npm run dev
 ```
 
-The application will start on `http://localhost:3000`
+The development server runs at http://localhost:3000. Choose **Explore demo**, or create a named local profile. No password, API key, or backend is required.
 
-### Build for Production
-```bash
+## Production & validation
+
+```sh
+npm run lint
 npm run build
-```
-
-### Preview Production Build
-```bash
+npx playwright install chromium
+npm test
 npm run preview
 ```
 
-## Project Structure
+Playwright tests cover desktop and mobile navigation, local persistence, routine checklists, journal upserts, product CRUD and filtering, goal progress, profile changes, recommendations, image validation, simulated reports/downloads, reset, unknown routes, and automated WCAG A/AA checks. Tests automatically start the production preview when port 3000 is free. To test an existing deployment, set `PLAYWRIGHT_BASE_URL=https://your-production-domain` before `npm test`.
 
-```
-frontend/
-├── public/                # Static assets
-├── src/
-│   ├── components/        # Reusable components
-│   │   └── Layout.tsx    # Main layout with navigation
-│   ├── pages/            # Page components
-│   │   ├── auth/         # Authentication pages
-│   │   ├── onboarding/   # Onboarding flow
-│   │   ├── dailylog/     # Daily logging
-│   │   ├── products/     # Product management
-│   │   ├── analytics/    # Analytics & insights
-│   │   └── goals/        # Goals tracking
-│   ├── services/         # API services
-│   │   └── apiClient.ts  # Axios configuration
-│   ├── context/          # State management
-│   │   └── authStore.ts  # Authentication store
-│   ├── hooks/            # Custom React hooks
-│   ├── types/            # TypeScript types
-│   ├── utils/            # Utility functions
-│   ├── styles/           # Global styles
-│   ├── App.tsx           # Main app component
-│   └── main.tsx          # Entry point
-├── index.html
-├── package.json
-├── tsconfig.json
-├── vite.config.ts
-└── tailwind.config.js
-```
+GitHub Actions runs lint, the TypeScript/production build, and both browser test projects on pushes to `main` and pull requests.
 
-## Environment Variables
+## Workflows
 
-Create a `.env` file in the frontend directory:
+- **Overview:** actual demo activity, illustrative skin-score baseline, trend chart, morning/evening product checklists, and quick actions. Checklists reset on a new local calendar day.
+- **Skin analysis:** JPG/PNG/WebP selection and drag/drop, 8 MB limit, decoding validation, sample profile, simulated loading, fixed sample report, analysis history, and downloadable report.
+- **Daily journal:** editable date-based entries with skin condition, water, sleep, stress, diet, and personal notes. Saving the same date updates the entry.
+- **Product shelf:** add, edit, search, filter, pause/reactivate, and remove products; retain brands, ingredients, start dates, usage frequency, and notes.
+- **Insights:** illustrative score chart augmented by journal values, actual tracked-day counts, lifestyle averages, and CSV export.
+- **Goals:** custom goals, incremental progress, undo, completion state, and confirmed removal.
+- **For you:** four-week morning/evening routine templates, skin-type variations, saved care notes, and scripted educational responses.
+- **Profile:** name, skin type, concerns, JSON export, confirmed reset, and local session logout.
 
-```env
-VITE_API_BASE_URL=http://localhost:8080/api/v1
-```
+## Demo boundaries & privacy
 
-## Features
+All scores, reports, and recommendations are illustrative. No AI model evaluates photos. The sample analysis always uses the same scores; the journal chart maps self-reported conditions to example values. This product does not diagnose or assess medical conditions.
 
-- **Authentication**: Login/Register with JWT
-- **Onboarding**: Setup profile and baseline routine
-- **Daily Logging**: Quick skin condition and lifestyle tracking
-- **Product Library**: Manage skincare products
-- **Analytics**: Visualize patterns and correlations
-- **Goals**: Set and track skincare goals
+Photos stay in browser memory, are never uploaded, and disappear when the page is refreshed. Only report dates/sample scores are saved. Journal, profile, product, goal, and routine data are stored in this browser's localStorage. Anyone sharing the browser can access that data; this is not secure account authentication or encrypted medical storage. No real passwords, payments, external tracking, remote fonts, or external image services are used. When browser storage is restricted, the session remains usable in memory but changes cannot survive a reload.
 
-## Development Guidelines
+Sample product names are examples for demonstrating the shelf, not endorsements or a medical prescription. Consult a qualified professional about persistent or concerning skin changes.
 
-- Use TypeScript for type safety
-- Follow React hooks best practices
-- Use Tailwind CSS for styling
-- Keep components small and focused
-- Use TanStack Query for API calls
-- Implement proper error handling
+## Architecture & backend reconnection
 
-## API Integration
+- React 18, TypeScript, React Router, Zustand persistence, Vite, Tailwind, and Lucide icons.
+- `src/demo/store.ts` is the standalone data model and local persistence layer.
+- `src/demo/ui.tsx` contains shared page headings, accessible native dialogs, and file exports.
+- Pages are lazy loaded; visuals are local SVG/CSS assets and the trend is a small accessible SVG.
+- Existing typed API services under `src/services/` are preserved for future backend integration. Configure `VITE_API_BASE_URL` in a private environment file before wiring those services into the UI. They are deliberately not invoked by the demo. Secure server authentication, consent, authorization, validation, and image handling must be implemented before enabling a real backend; do not treat local demo sessions as server credentials.
+- `vercel.json` declares Vite build/output, SPA deep-link rewrites, and basic browser security headers.
 
-The frontend connects to the backend API at `http://localhost:8080/api/v1` by default. All API calls go through the configured Axios instance in `services/apiClient.ts`.
+## Official destinations
 
-## State Management
+- GitHub: https://github.com/Saad4Dev/SkinAlyze.new
+- Existing Vercel project: https://vercel.com/saad4devs-projects/skinalyze.new
 
-- **Authentication State**: Zustand store with persistence
-- **Server State**: TanStack Query for caching and synchronization
-- **Form State**: React Hook Form with Zod validation
-
-## Styling
-
-Using Tailwind CSS with custom configuration:
-- Custom color palette
-- Responsive design
-- Dark mode ready (can be enabled)
-- Custom animations
-
-## Next Steps
-
-1. Implement authentication API integration
-2. Build onboarding flow
-3. Create daily log form
-4. Implement product CRUD
-5. Build analytics dashboard
-6. Add goal tracking features
-7. Implement comprehensive testing
-
-## License
-
-Proprietary - All rights reserved
-# SkinAlyze-Frontend
+The attached source history and the destination's initial README history are retained. The former upstream is no longer the push remote. Obfuscated executable additions in the supplied `init`, Vite/Tailwind configuration, and oversized ignore file were removed; dev/build now invoke standard tooling directly.

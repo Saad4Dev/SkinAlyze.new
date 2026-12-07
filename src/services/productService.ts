@@ -1,4 +1,4 @@
-import apiClient from './apiClient';
+import apiClient from "./apiClient";
 
 export interface ProductRequest {
   name: string;
@@ -27,7 +27,7 @@ export interface Product {
 
 export const productService = {
   getAll: async (): Promise<Product[]> => {
-    const response = await apiClient.get('/products');
+    const response = await apiClient.get("/products");
     return response.data;
   },
 
@@ -37,7 +37,7 @@ export const productService = {
   },
 
   create: async (productData: ProductRequest): Promise<Product> => {
-    const response = await apiClient.post('/products', productData);
+    const response = await apiClient.post("/products", productData);
     return response.data;
   },
 

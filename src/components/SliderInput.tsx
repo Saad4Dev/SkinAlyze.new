@@ -16,8 +16,8 @@ export default function SliderInput({
   min,
   max,
   step,
-  unit = '',
-  icon = '',
+  unit = "",
+  icon = "",
 }: SliderInputProps) {
   return (
     <div className="space-y-2">
@@ -40,8 +40,12 @@ export default function SliderInput({
         className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-primary-600"
       />
       <div className="flex justify-between text-xs text-gray-500">
-        <span>{min} {unit}</span>
-        <span>{max} {unit}</span>
+        <span>
+          {min} {unit}
+        </span>
+        <span>
+          {max} {unit}
+        </span>
       </div>
     </div>
   );

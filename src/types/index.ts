@@ -50,9 +50,9 @@ export interface Product {
 }
 
 // Daily Log Types
-export type SkinCondition = 'CLEAR' | 'OKAY' | 'BREAKOUT' | 'SENSITIVE';
-export type DietQuality = 'EXCELLENT' | 'GOOD' | 'OKAY' | 'POOR';
-export type StressLevel = 'LOW' | 'MEDIUM' | 'HIGH';
+export type SkinCondition = "CLEAR" | "OKAY" | "BREAKOUT" | "SENSITIVE";
+export type DietQuality = "EXCELLENT" | "GOOD" | "OKAY" | "POOR";
+export type StressLevel = "LOW" | "MEDIUM" | "HIGH";
 
 export interface DailyLog {
   id: number;
@@ -78,8 +78,13 @@ export interface RoutineLog {
 }
 
 // Goal Types
-export type GoalType = 'SUNSCREEN_CONSISTENCY' | 'REDUCE_BREAKOUTS' | 'WATER_INTAKE' | 'SLEEP_HOURS' | 'CUSTOM';
-export type GoalStatus = 'ACTIVE' | 'COMPLETED' | 'ABANDONED';
+export type GoalType =
+  | "SUNSCREEN_CONSISTENCY"
+  | "REDUCE_BREAKOUTS"
+  | "WATER_INTAKE"
+  | "SLEEP_HOURS"
+  | "CUSTOM";
+export type GoalStatus = "ACTIVE" | "COMPLETED" | "ABANDONED";
 
 export interface Goal {
   id: number;
