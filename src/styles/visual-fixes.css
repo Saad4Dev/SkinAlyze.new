@@ -1,0 +1,443 @@
+/* Consistent subject-safe media frames, independent of card order or filtering. */
+.care-products {
+  align-items: stretch;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.care-products > .care-product,
+.care-products > .care-product:last-child {
+  display: flex;
+  flex-direction: column;
+  grid-column: auto;
+  gap: 0;
+  min-width: 0;
+}
+.care-product-image,
+.care-products > .care-product:last-child .care-product-image {
+  aspect-ratio: 3/2;
+  height: auto;
+  min-height: 0;
+  flex: none;
+  width: 100%;
+  margin: 0 0 20px;
+  border-radius: 10px;
+  background: #f1efe6;
+}
+.care-product-image > img,
+.care-product:nth-child(2) .care-product-image > img,
+.care-product:nth-child(3) .care-product-image > img,
+.care-product:hover .care-product-image > img {
+  position: static;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  object-position: center;
+  transform: none;
+  transform-origin: center;
+}
+.care-product-image > span {
+  left: 10px;
+  bottom: 10px;
+  max-width: calc(100% - 20px);
+}
+.care-product h3,
+.care-products > .care-product:last-child h3 {
+  margin: 12px 7px 15px;
+  min-height: 2.5em;
+  line-height: 1.25;
+}
+.care-product > details,
+.care-products > .care-product:last-child details {
+  margin: 0 7px 20px;
+}
+.care-product > .button,
+.care-products > .care-product:last-child > .button {
+  margin: auto 7px 0;
+  min-height: 44px;
+}
+.care-editorials {
+  align-items: stretch;
+}
+.care-editorials > .advice-card,
+.care-editorials > .advice-card:last-child {
+  grid-column: auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.advice-art {
+  width: 100%;
+  aspect-ratio: 3/2;
+  height: auto;
+  min-height: 0;
+  flex: none;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f1efe6;
+  margin-bottom: 20px;
+}
+.advice-art > img,
+.advice-card:first-child .advice-art > img,
+.advice-card:hover .advice-art > img {
+  position: static;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  transform: none;
+}
+.advice-card h2 {
+  min-height: 2.6em;
+  line-height: 1.3;
+  margin-top: 12px;
+}
+.advice-card > p:not(.eyebrow) {
+  min-height: 0;
+  line-height: 1.85;
+}
+.advice-card .text-link {
+  margin-top: auto;
+  min-height: 44px;
+  align-self: flex-start;
+}
+/* The sample portrait keeps one coordinate system for both image and markers. */
+.hero-portrait {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, #aeb99a, #788568);
+}
+.hero-portrait .facial-studio.compact {
+  height: auto;
+  width: 100%;
+  overflow: visible;
+}
+.hero-portrait .compact .face-canvas,
+.face-map-section .face-canvas,
+.analysis-face-preview .compact .face-canvas {
+  aspect-ratio: 4/5;
+  height: auto;
+  width: 100%;
+}
+.face-canvas > img,
+.hero-portrait .face-canvas > img {
+  object-fit: contain;
+  object-position: center;
+  transform: none;
+  will-change: auto;
+}
+.face-mesh {
+  transform: none;
+}
+.analysis-result .analysis-face-preview {
+  height: auto;
+  width: 200px;
+  border-radius: 18px;
+  flex: none;
+}
+.face-point > b {
+  pointer-events: none;
+}
+.face-point:nth-of-type(1) > b {
+  left: auto;
+  right: 31px;
+  top: 2px;
+}
+.face-point:nth-of-type(3) > b {
+  left: 31px;
+  right: auto;
+  top: 15px;
+}
+.hero-portrait .face-point > b {
+  display: none;
+}
+.hero-portrait .compact-readout {
+  left: 12px;
+  right: 12px;
+  bottom: 39px;
+}
+.region-detail {
+  min-height: 190px;
+}
+/* Intrinsic grid tracks and long user-generated content should never distort a row. */
+.panel,
+.soft-panel,
+.two-col > *,
+.three-col > *,
+.product-grid > * {
+  min-width: 0;
+}
+.product-card h2 {
+  overflow-wrap: anywhere;
+}
+.product-actions {
+  gap: 5px;
+}
+.goal-card h2 {
+  min-height: 2.8em;
+}
+.goal-card .goal-actions {
+  margin-top: auto;
+  padding-top: 24px;
+}
+.goal-card {
+  display: flex;
+  flex-direction: column;
+}
+.goal-card .panel-heading {
+  width: 100%;
+}
+.profile-passport > div,
+.assessment-invitation > div {
+  min-width: 0;
+}
+@media (max-width: 1100px) {
+  .care-products,
+  .care-editorials {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .care-products > .care-product:last-child,
+  .care-editorials > .advice-card:last-child {
+    grid-column: auto;
+  }
+  .care-product h3 {
+    font-size: 23px;
+  }
+  .hero-portrait .compact-readout > small {
+    font-size: 7px;
+  }
+  .face-point > b {
+    font-size: 7px;
+    padding: 5px;
+  }
+}
+@media (max-width: 760px) {
+  .care-products,
+  .care-editorials {
+    gap: 18px;
+  }
+  .care-product h3,
+  .care-products > .care-product:last-child h3 {
+    font-size: 23px;
+  }
+  .care-product > .eyebrow {
+    font-size: 8px;
+  }
+  .care-product > details summary {
+    font-size: 11px;
+  }
+  .care-product > .button {
+    font-size: 11px;
+    padding: 10px;
+  }
+  .face-map-section .facial-studio {
+    max-width: 340px;
+  }
+}
+@media (max-width: 560px) {
+  .care-products,
+  .care-editorials {
+    grid-template-columns: 1fr;
+  }
+  .care-product h3,
+  .care-products > .care-product:last-child h3,
+  .advice-card h2 {
+    min-height: 0;
+    font-size: 27px;
+  }
+  .care-product-image,
+  .care-products > .care-product:last-child .care-product-image {
+    height: auto;
+    min-height: 0;
+    margin-bottom: 20px;
+  }
+  .advice-art {
+    height: auto;
+  }
+  .care-product > .button,
+  .care-products > .care-product:last-child > .button {
+    margin: 0 7px;
+    min-height: 44px;
+  }
+  .hero-portrait {
+    width: 43%;
+  }
+  .hero-portrait .face-canvas > img {
+    transform: none;
+    object-fit: contain;
+  }
+  .hero-portrait .face-topline {
+    font-size: 5px;
+    letter-spacing: 0.3px;
+    top: 10px;
+  }
+  .hero-portrait .face-caption {
+    font-size: 5px;
+    bottom: 9px;
+    line-height: 1.5;
+  }
+  .hero-portrait .compact-readout {
+    left: 7px;
+    right: 7px;
+    bottom: 28px;
+    padding: 6px;
+  }
+  .hero-portrait .compact-readout > strong {
+    font-size: 6px;
+  }
+  .hero-portrait .compact-readout > small {
+    font-size: 5px;
+  }
+  .hero-portrait .frame-corner {
+    width: 13px;
+    height: 13px;
+  }
+  .face-map-section .face-canvas {
+    height: auto;
+    aspect-ratio: 4/5;
+  }
+  .analysis-result .analysis-face-preview {
+    height: auto;
+    width: 190px;
+    border-radius: 16px;
+  }
+  .region-detail {
+    min-height: 190px;
+  }
+  .goal-card h2 {
+    min-height: 0;
+  }
+  .product-actions .icon-button {
+    width: 30px;
+    min-height: 36px;
+  }
+}
+@media (min-width: 561px) and (max-width: 980px) {
+  .journal-layout {
+    grid-template-columns: 1fr;
+  }
+  .three-col:has(> .goal-card) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .three-col > .goal-card,
+  .three-col > .goal-card:last-child {
+    grid-column: auto;
+  }
+  .goal-actions {
+    flex-wrap: wrap;
+  }
+  .goal-actions .button {
+    font-size: 10px;
+    padding: 10px;
+  }
+  .face-map-section {
+    grid-template-columns: 1fr;
+  }
+  .face-map-section .facial-studio {
+    justify-self: center;
+    max-width: 340px;
+  }
+  .face-map-intro > p:not(.eyebrow) {
+    max-width: none;
+  }
+  .face-map-intro h2 {
+    font-size: 31px;
+  }
+}
+@media (min-width: 1200px) {
+  .care-product h3,
+  .care-products > .care-product:last-child h3 {
+    min-height: 0;
+  }
+}
+@media (max-width: 560px) {
+  .editorial-hero {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .editorial-hero .hero-copy {
+    width: 100%;
+    padding: 26px 25px;
+    display: block;
+  }
+  .editorial-hero .hero-copy h2 {
+    font-size: 32px;
+    line-height: 1.12;
+    margin: 18px 0 13px;
+    max-width: 290px;
+  }
+  .editorial-hero .hero-copy h2 br {
+    display: none;
+  }
+  .editorial-hero .hero-copy p {
+    font-size: 11px;
+    max-width: 280px;
+  }
+  .editorial-hero .hero-copy .tag {
+    font-size: 7px;
+  }
+  .editorial-hero .hero-copy > .button {
+    font-size: 10px;
+    margin-top: 19px;
+  }
+  .editorial-hero .hero-copy > small {
+    display: none;
+  }
+  .hero-portrait {
+    position: relative;
+    width: 100%;
+    height: auto;
+    padding: 0;
+    background: #9ca98a;
+  }
+  .hero-portrait .facial-studio.compact {
+    width: 100%;
+    max-width: none;
+  }
+  .hero-portrait .compact .face-canvas {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4/5;
+  }
+  .hero-portrait .face-topline {
+    top: 18px;
+    left: 19px;
+    right: 19px;
+    font-size: 8px;
+  }
+  .hero-portrait .face-topline > span:last-child {
+    display: block;
+  }
+  .hero-portrait .face-caption {
+    font-size: 7px;
+    bottom: 14px;
+  }
+  .hero-portrait .compact-readout {
+    left: 18px;
+    right: 18px;
+    bottom: 38px;
+    padding: 10px 12px;
+  }
+  .hero-portrait .compact-readout > strong {
+    font-size: 10px;
+  }
+  .hero-portrait .compact-readout > small {
+    font-size: 8px;
+  }
+  .hero-portrait .face-point > b {
+    display: flex;
+    font-size: 8px;
+  }
+  .hero-portrait .face-point:nth-of-type(1) > b {
+    left: auto;
+    right: 31px;
+    top: 2px;
+  }
+  .hero-portrait .face-point:nth-of-type(3) > b {
+    left: 31px;
+    right: auto;
+    top: 15px;
+  }
+}

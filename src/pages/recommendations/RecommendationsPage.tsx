@@ -88,7 +88,8 @@ export default function RecommendationsPage() {
       focus: "Hydration",
       ingredients: "Glycerin, ceramides",
       note: "A fragrance-free cream concept for a simple moisturising step. Choose a texture that feels comfortable on your skin.",
-      position: "30%",
+      image: "barrier-cream",
+      alt: "Ivory moisturiser jar and lid, fully visible on pale travertine",
     },
     {
       id: "idea-spf",
@@ -97,7 +98,8 @@ export default function RecommendationsPage() {
       focus: "Daily protection",
       ingredients: "Broad spectrum UV filters",
       note: "A daytime sunscreen concept. Choose SPF 30+ and use and reapply according to the product label.",
-      position: "70%",
+      image: "sun-fluid",
+      alt: "Unbranded sunscreen bottle in soft sunlight",
     },
     {
       id: "idea-cleanse",
@@ -106,7 +108,8 @@ export default function RecommendationsPage() {
       focus: "Gentle cleanse",
       ingredients: "Gentle cleansing agents, glycerin",
       note: "A mild cleanser concept to keep your routine uncomplicated. Follow the product label and avoid over-cleansing.",
-      position: "50%",
+      image: "gentle-cleanser",
+      alt: "Frosted sage cleanser pump bottle with water droplets",
     },
   ];
   return (
@@ -251,12 +254,12 @@ export default function RecommendationsPage() {
               <article key={p.id} className="panel care-product">
                 <div className="care-product-image">
                   <img
-                    src="/images/skincare-still-life.webp"
-                    alt={`Unbranded editorial skincare still life for ${p.type.toLowerCase()} inspiration`}
+                    src={`/images/${p.image}.webp`}
+                    alt={p.alt}
                     width="900"
                     height="600"
                     loading="lazy"
-                    style={{ objectPosition: p.position }}
+                    decoding="async"
                   />
                   <span>{p.focus}</span>
                 </div>
@@ -347,21 +350,20 @@ export default function RecommendationsPage() {
         <h2>Consider this your care edit.</h2>
         <span className="muted">{s.saved.length} saved for later</span>
       </div>
-      <div className="three-col">
+      <div className="three-col care-editorials">
         {cards.map((c, i) => (
           <article className="panel advice-card" key={c.id}>
             <div className={`advice-art tone-${i}`}>
               <img
-                src={
-                  i === 0
-                    ? "/images/skin-portrait.webp"
-                    : "/images/skincare-still-life.webp"
-                }
+                src={`/images/${["barrier-care", "sun-care", "simple-ritual"][i]}.webp`}
                 alt={
-                  i === 0
-                    ? "Illustrative skincare portrait"
-                    : "Original skincare editorial still life"
+                  [
+                    "Moisturiser ribbon on an ivory dish with a sage leaf",
+                    "Ivory sun hat and olive branch in soft sunlight",
+                    "Cotton washcloth and ceramic water bowl for a gentle ritual",
+                  ][i]
                 }
+                decoding="async"
                 width="900"
                 height="600"
                 loading="lazy"

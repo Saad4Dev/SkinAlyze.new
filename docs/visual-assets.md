@@ -1,5 +1,20 @@
 # Original SkinAlyze editorial assets
 
+
+## Card imagery refinement
+
+Six original images generated with the built-in imagegen tool, each compressed to a 900 × 600 WebP and used only for its matching card. The original welcome still life stays on the welcome screen. The sample face remains consistent between the hero and analysis map because those controls refer to the same illustrative profile.
+
+Shared prompt: “Use case: product-mockup. Asset type: unique premium skincare website card photograph. [Subject]. Photorealistic luxury skincare editorial, warm ivory and muted sage palette, soft morning daylight, refined gentle shadows, tactile natural materials. Wide landscape 3:2 composition. Keep the ENTIRE main subject centered inside the central 65 percent of the frame, plenty of breathing room on every side, all bottle caps, bases, lids and edges fully visible. No people, no text, no branding, no logos, no watermark. One cohesive carefully composed scene, no collage.”
+
+- `public/images/barrier-cream.webp` — Subject: a single open low ivory ceramic moisturiser jar with a small swirl of white cream and its lid beside it, on pale travertine.
+- `public/images/sun-fluid.webp` — Subject: a single slender pale sand sunscreen bottle with rounded shoulders and a small cap, standing on a warm cream stone surface, soft curved sunlight shadow.
+- `public/images/gentle-cleanser.webp` — Subject: a single frosted pale sage pump cleanser bottle with translucent gel, a few water droplets on a light stone surface.
+- `public/images/barrier-care.webp` — Subject: a tactile macro editorial still life of a smooth white moisturiser ribbon on an ivory ceramic dish beside a soft sage leaf, no packaging.
+- `public/images/sun-care.webp` — Subject: an elegant folded ivory linen sun hat beside a single small olive branch, soft sunlit travertine background, restful sun protection editorial.
+- `public/images/simple-ritual.webp` — Subject: a neatly rolled ivory cotton washcloth, a small shallow ceramic bowl of clear water and one botanical leaf on pale sage stone, thoughtful evening ritual.
+
+
 Created with the built-in imagegen tool for the December 2026 visual refinement. No external image service, third-party photo library, or real patient image is loaded at runtime. The originals remain in the local generated-images library; production uses compressed WebP derivatives in this repository.
 
 ## Portrait
