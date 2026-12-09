@@ -159,6 +159,7 @@ export default function ProfilePage() {
                       logs: s.logs,
                       goals: s.goals,
                       analyses: s.analyses,
+                      routineHistory: s.routineHistory,
                       saved: s.saved,
                     },
                     null,
@@ -196,8 +197,8 @@ export default function ProfilePage() {
       {reset && (
         <Modal title="Start fresh?" onClose={() => setReset(false)}>
           <p>
-            This clears your journal, goals, reports, and preferences and
-            restores the sample shelf on this device.
+            This clears your journal, goals, reports, routine history and
+            preferences and restores the sample shelf on this device.
           </p>
           <div className="dialog-actions">
             <button

@@ -195,3 +195,29 @@ test("legacy default profile migrates without losing saved preferences", async (
     .poll(() => page.evaluate(() => document.scrollingElement?.scrollTop))
     .toBe(0);
 });
+
+test("public feature preview explores metrics and opens the workspace", async ({
+  page,
+}) => {
+  await page.goto("/login");
+  const preview = page.getByRole("group", { name: "Sample skin metric" });
+  await preview.getByRole("button", { name: "Pigmentation" }).click();
+  await expect(
+    preview.getByRole("button", { name: "Pigmentation" }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await expect(
+    page.getByText("Pigmentation · 87/100 sample score"),
+  ).toBeVisible();
+  await page
+    .getByText("Where are my photos and entries stored?", { exact: true })
+    .click();
+  await expect(
+    page.getByText("Photos stay on your device and are cleared", {
+      exact: false,
+    }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Open preview workspace" }).click();
+  await expect(
+    page.getByRole("heading", { name: "Good to see you, Saad." }),
+  ).toBeVisible();
+});

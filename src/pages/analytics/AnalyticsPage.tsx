@@ -1,3 +1,5 @@
+import ActivitySummary from "../../components/ActivitySummary";
+import { Link } from "react-router-dom";
 import { usePreference } from "../../demo/preferences";
 import { Download, CalendarDays, ScanFace, TrendingUp } from "lucide-react";
 import { useDemo, logScore } from "../../demo/store";
@@ -95,6 +97,33 @@ export default function AnalyticsPage() {
         <p className="chart-footnote">
           Illustrative scores from sample insights and journal check-ins.
         </p>
+      </section>
+      <ActivitySummary />
+      <section className="panel report-history">
+        <div className="panel-heading">
+          <h2>Analysis history</h2>
+          <Link to="/analysis" className="text-link">
+            Open skin analysis
+          </Link>
+        </div>
+        {s.analyses.length ? (
+          s.analyses.slice(0, 5).map((report) => (
+            <div className="history-row" key={report.id}>
+              <span>
+                <ScanFace size={16} /> Simulated analysis
+              </span>
+              <time dateTime={report.date}>
+                {new Date(report.date).toLocaleDateString()}
+              </time>
+              <strong>{report.score}/100</strong>
+            </div>
+          ))
+        ) : (
+          <p className="muted">
+            Your sample reports will appear here after you run a simulated
+            analysis.
+          </p>
+        )}
       </section>
       <section className="insight-accordion">
         <div className="section-title">

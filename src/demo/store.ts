@@ -1,3 +1,4 @@
+import { SAMPLE_SCORE } from "./skinInsights";
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
 export const today = () =>
@@ -57,6 +58,7 @@ interface DemoState {
   analyses: Analysis[];
   routine: Record<string, boolean>;
   routineDate: string;
+  routineHistory: Record<string, number>;
   saved: string[];
   setProfile: (
     p: Partial<Pick<DemoState, "name" | "email" | "skinType" | "concerns">>,
@@ -131,6 +133,7 @@ const initial = () => ({
   analyses: [] as Analysis[],
   routine: {},
   routineDate: today(),
+  routineHistory: {} as Record<string, number>,
   saved: [] as string[],
 });
 // Storage can be unavailable in private/restricted browsers. Keep the session usable.
@@ -238,19 +241,23 @@ export const useDemo = create<DemoState>()(
             {
               id: crypto.randomUUID(),
               date: new Date().toISOString(),
-              score: 84,
+              score: SAMPLE_SCORE,
             },
             ...s.analyses,
           ],
         })),
       toggleRoutine: (id) =>
-        set((s) => ({
-          routineDate: today(),
-          routine: {
-            ...(s.routineDate === today() ? s.routine : {}),
-            [id]: !(s.routineDate === today() && s.routine[id]),
-          },
-        })),
+        set((s) => {
+          const date = today();
+          const routine = s.routineDate === date ? s.routine : {};
+          const nextRoutine = { ...routine, [id]: !routine[id] };
+          const completed = Object.values(nextRoutine).filter(Boolean).length;
+          return {
+            routineDate: date,
+            routine: nextRoutine,
+            routineHistory: { ...s.routineHistory, [date]: completed },
+          };
+        }),
       toggleSaved: (id) =>
         set((s) => ({
           saved: s.saved.includes(id)

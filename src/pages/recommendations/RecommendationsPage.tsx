@@ -88,6 +88,9 @@ export default function RecommendationsPage() {
       focus: "Hydration",
       ingredients: "Glycerin, ceramides",
       note: "A fragrance-free cream concept for a simple moisturising step. Choose a texture that feels comfortable on your skin.",
+      benefit:
+        "Glycerin helps bind water. Ceramides are lipids found in the skin barrier.",
+      usage: "Apply after cleansing, while skin is still slightly damp.",
       image: "barrier-cream",
       alt: "Ivory moisturiser jar and lid, fully visible on pale travertine",
     },
@@ -98,6 +101,10 @@ export default function RecommendationsPage() {
       focus: "Daily protection",
       ingredients: "Broad spectrum UV filters",
       note: "A daytime sunscreen concept. Choose SPF 30+ and use and reapply according to the product label.",
+      benefit:
+        "Broad-spectrum filters protect against both UVA and UVB exposure.",
+      usage:
+        "Apply as the final morning skincare step and follow the label for amount and reapplication.",
       image: "sun-fluid",
       alt: "Unbranded sunscreen bottle in soft sunlight",
     },
@@ -108,6 +115,10 @@ export default function RecommendationsPage() {
       focus: "Gentle cleanse",
       ingredients: "Gentle cleansing agents, glycerin",
       note: "A mild cleanser concept to keep your routine uncomplicated. Follow the product label and avoid over-cleansing.",
+      benefit:
+        "Cleansing agents lift surface oil and residue so they can be rinsed away.",
+      usage:
+        "Massage gently with lukewarm water and rinse. Follow with moisturiser.",
       image: "gentle-cleanser",
       alt: "Frosted sage cleanser pump bottle with water droplets",
     },
@@ -192,9 +203,11 @@ export default function RecommendationsPage() {
                 <small>
                   {
                     [
-                      "Use products according to their labels",
-                      "Choose a texture that feels comfortable",
-                      "Reapply as directed, especially outdoors",
+                      period === "Morning"
+                        ? "Begin with water or a gentle cleanser."
+                        : "Wash away sunscreen, makeup and the day’s residue.",
+                      "Apply after cleansing, while skin is slightly damp.",
+                      "Finish with sunscreen. Follow the label for reapplication.",
                     ][i]
                   }
                 </small>
@@ -272,7 +285,11 @@ export default function RecommendationsPage() {
                   </summary>
                   <p>{p.note}</p>
                   <p>
-                    <strong>Ingredient inspiration:</strong> {p.ingredients}.
+                    <strong>Ingredient inspiration:</strong> {p.ingredients}.{" "}
+                    {p.benefit}
+                  </p>
+                  <p>
+                    <strong>How to use:</strong> {p.usage}
                   </p>
                 </details>
                 <button
@@ -305,6 +322,53 @@ export default function RecommendationsPage() {
               </article>
             ))}
         </div>
+      </section>
+      <section className="panel skin-type-guide">
+        <div className="section-title">
+          <div>
+            <p className="eyebrow">THE PROFILE GUIDE</p>
+            <h2>Get to know your skin type</h2>
+          </div>
+        </div>
+        <div className="skin-type-grid">
+          {[
+            [
+              "Dry",
+              "Often feels tight or looks flaky. Note whether a richer moisturiser feels comfortable.",
+            ],
+            [
+              "Oily",
+              "May look shiny across much of the face. Explore lightweight textures labelled non-comedogenic.",
+            ],
+            [
+              "Combination",
+              "Often feels drier on the cheeks and shinier through the centre of the face.",
+            ],
+            [
+              "Sensitive",
+              "May sting or feel uncomfortable with some products. Note which products you tolerate.",
+            ],
+            [
+              "Normal",
+              "Often feels comfortable across most areas. Keep the routine simple and note seasonal changes.",
+            ],
+          ].map(([type, note]) => (
+            <details className="insight-disclosure" key={type}>
+              <summary>
+                {type}
+                {type === s.skinType && <small>Your profile</small>}
+              </summary>
+              <p>{note}</p>
+            </details>
+          ))}
+        </div>
+        <a
+          className="text-link"
+          href="https://www.aad.org/public/everyday-care/skin-care-basics/care/skin-care-budget"
+        >
+          Skincare basics from the American Academy of Dermatology{" "}
+          <ArrowRight size={14} />
+        </a>
       </section>
       <section className="panel advisor-panel">
         <div>

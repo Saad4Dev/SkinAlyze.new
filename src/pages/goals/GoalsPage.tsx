@@ -73,7 +73,7 @@ export default function GoalsPage() {
           </button>
         ))}
       </div>
-      <div className="three-col">
+      <div className="three-col goal-grid">
         {s.goals.map((g) => (
           <section
             className={`panel goal-card ${g.current >= g.target ? "goal-achieved" : ""}`}

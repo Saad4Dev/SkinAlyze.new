@@ -196,17 +196,16 @@ export default function DailyLogPage() {
         </form>
         <div>
           <section className="soft-panel">
-            <p className="eyebrow">MAKE SPACE FOR YOURSELF</p>
-            <h2>
-              Progress is a practice,
-              <br />
-              not a perfect score.
-            </h2>
+            <p className="eyebrow">JOURNAL GUIDE</p>
+            <h2>Make your notes useful later</h2>
             <p>
-              Your journal is a place to notice patterns, celebrate little wins,
-              and be kind to your skin.
+              Include where a change showed up, when you first noticed it and
+              what changed in your routine that day.
             </p>
-            <div className="journal-art">✧</div>
+            <p>
+              <strong>Example:</strong> “Cheeks felt tight after cleansing.
+              Tried a different cleanser this morning.”
+            </p>
           </section>
           <section className="panel">
             <h2>Recent check-ins</h2>

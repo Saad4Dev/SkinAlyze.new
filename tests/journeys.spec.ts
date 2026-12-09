@@ -64,6 +64,15 @@ test("routine, journal, and goals persist", async ({ page }) => {
   await expect(
     page.locator(".analytics-stats .large-number [aria-hidden=true]").first(),
   ).toHaveText("92");
+  const activity = page.getByRole("group", { name: "Activity period" });
+  await expect(
+    page.getByRole("progressbar", { name: "Days with routine activity" }),
+  ).toHaveAttribute("aria-valuenow", "1");
+  await activity.getByRole("button", { name: "30 days" }).click();
+  await page.reload();
+  await expect(
+    activity.getByRole("button", { name: "30 days" }),
+  ).toHaveAttribute("aria-pressed", "true");
   const download = page.waitForEvent("download");
   await page.getByRole("button", { name: "Export journal" }).click();
   expect((await download).suggestedFilename()).toBe("SkinAlyze-journal.csv");
@@ -162,6 +171,13 @@ test("upload validation, simulated analysis, report and history", async ({
   ).toBeVisible({ timeout: 10000 });
   await expect(
     page.getByText("Your photo is not evaluated.", { exact: false }),
+  ).toBeVisible();
+  const redness = page
+    .locator(".analysis-result .skin-metric")
+    .filter({ hasText: "Redness" });
+  await redness.locator("summary").click();
+  await expect(
+    redness.getByText(/appear differently across skin tones/),
   ).toBeVisible();
   const download = page.waitForEvent("download");
   await page.getByRole("button", { name: "Download sample report" }).click();

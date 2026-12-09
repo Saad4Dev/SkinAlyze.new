@@ -1,3 +1,5 @@
+import { SkinMetricCard } from "../components/SkinMetricCard";
+import { skinMetrics, profileFocus, SAMPLE_SCORE } from "../demo/skinInsights";
 import { useState, CSSProperties } from "react";
 import { Link } from "react-router-dom";
 import {
@@ -41,7 +43,9 @@ export default function DashboardPage() {
     (x) => x.active && (period === "Morning" || x.category !== "Sunscreen"),
   );
   const done = products.filter((x) => checked[period + x.id]).length;
-  const score = s.logs.length ? logScore(s.logs[0].condition) : 84;
+  const score = s.logs.length ? logScore(s.logs[0].condition) : SAMPLE_SCORE;
+  const recent = s.analyses[0];
+  const focus = profileFocus(s.concerns);
   const displayedScore = useAnimatedValue(score);
   return (
     <>
@@ -276,6 +280,44 @@ export default function DashboardPage() {
             )}
           </div>
           <SectionLink to="/products">Manage your products</SectionLink>
+        </section>
+      </div>
+      <div className="two-col overview-detail-grid">
+        <section className="panel">
+          <div className="panel-heading">
+            <div>
+              <p className="eyebrow">SAMPLE INSIGHTS</p>
+              <h2>Inside the skin report</h2>
+            </div>
+            <ScanFace size={20} />
+          </div>
+          <p className="muted">
+            {recent
+              ? `Last simulated analysis · ${new Date(recent.date).toLocaleDateString()} · ${recent.score}/100`
+              : "Illustrative scores from the sample profile."}
+          </p>
+          <div className="skin-metric-grid">
+            {skinMetrics.map((metric) => (
+              <SkinMetricCard key={metric.label} metric={metric} />
+            ))}
+          </div>
+          <SectionLink to="/analysis">
+            {recent ? "View analysis history" : "Explore sample analysis"}
+          </SectionLink>
+        </section>
+        <section className="soft-panel overview-focus">
+          <p className="eyebrow">TODAY’S FOCUS · {s.skinType.toUpperCase()}</p>
+          <h2>{focus.label}</h2>
+          <p>{focus.next}</p>
+          <div className="overview-quick-links">
+            <SectionLink to="/daily-log">Record a skin check-in</SectionLink>
+            <SectionLink to="/recommendations">Open your care plan</SectionLink>
+          </div>
+          {s.logs.length >= 2 && (
+            <p className="muted">
+              Last two check-ins: {s.logs[1].condition} → {s.logs[0].condition}.
+            </p>
+          )}
         </section>
       </div>
       <section className="assessment-invitation">

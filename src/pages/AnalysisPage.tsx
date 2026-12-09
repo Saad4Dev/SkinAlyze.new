@@ -9,33 +9,15 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { Link } from "react-router-dom";
+import { SkinMetricCard } from "../components/SkinMetricCard";
+import { skinMetrics, profileFocus, SAMPLE_SCORE } from "../demo/skinInsights";
 import FacialStudio from "../components/FacialStudio";
-import { AnimatedNumber, ScoreNumber, useAnimatedValue } from "../demo/motion";
+import { AnimatedNumber } from "../demo/motion";
 import { useDemo } from "../demo/store";
 import { PageHeading, DemoNotice, downloadFile } from "../demo/ui";
-function ResultMetric({ label, value }: { label: string; value: number }) {
-  const displayed = useAnimatedValue(value);
-  return (
-    <div className="metric">
-      <div>
-        <span>{label}</span>
-        <strong>
-          <ScoreNumber value={value} displayed={displayed} />
-          /100
-        </strong>
-      </div>
-      <progress
-        aria-label={label + " sample score"}
-        aria-valuenow={value}
-        max={100}
-        value={displayed}
-      />
-    </div>
-  );
-}
-
 export default function AnalysisPage() {
   const s = useDemo();
+  const focus = profileFocus(s.concerns);
   const [image, setImage] = useState("");
   const [sample, setSample] = useState(false);
   const [phase, setPhase] = useState<"ready" | "running" | "done">("ready");
@@ -127,7 +109,7 @@ export default function AnalysisPage() {
   const report = () =>
     downloadFile(
       "SkinAlyze-demo-report.txt",
-      `SkinAlyze — SIMULATED SKIN REPORT\n${new Date().toLocaleString()}\nProfile: ${s.skinType}\nSample score: 84/100\nHydration: 78/100\nTexture: 86/100\nBalance: 88/100\nIllustrative scores only. Your photo was not evaluated. This report is not a medical assessment.\nYour photo was not uploaded or saved.\nFor personal skin concerns, consult a qualified dermatologist.`,
+      `SkinAlyze — SIMULATED SKIN REPORT\n${new Date().toLocaleString()}\nProfile: ${s.skinType}\nSample score: ${SAMPLE_SCORE}/100\n${skinMetrics.map(({ label, score }) => `${label}: ${score}/100`).join("\n")}\nIllustrative scores only. Your photo was not evaluated. This report is not a medical assessment.\nYour photo was not uploaded or saved.\nFor personal skin concerns, consult a qualified dermatologist.`,
     );
   return (
     <>
@@ -253,20 +235,22 @@ export default function AnalysisPage() {
               <h2>A fresh perspective on your routine.</h2>
               <p>Illustrative scores only. Your photo is not evaluated.</p>
               <div className="result-score">
-                <AnimatedNumber value={84} />
+                <AnimatedNumber value={SAMPLE_SCORE} />
                 <small>/100 sample score</small>
               </div>
-              {[
-                ["Hydration", 78],
-                ["Texture", 86],
-                ["Balance", 88],
-              ].map(([label, value]) => (
-                <ResultMetric
-                  key={label}
-                  label={String(label)}
-                  value={Number(value)}
-                />
-              ))}
+              <p className="muted">
+                Each value is an illustrative point on a 100-point scale. Open a
+                metric to learn what it describes.
+              </p>
+              <div className="skin-metric-grid">
+                {skinMetrics.map((metric) => (
+                  <SkinMetricCard key={metric.label} metric={metric} />
+                ))}
+              </div>
+              <aside className="report-next">
+                <strong>Your next step · {focus.label}</strong>
+                <p>{focus.next}</p>
+              </aside>
               <button className="button secondary" onClick={report}>
                 <Download size={16} />
                 Download sample report
@@ -299,7 +283,7 @@ export default function AnalysisPage() {
               <p>
                 {phase === "running"
                   ? "Your sample report is taking shape."
-                  : "Choose a photo or try the sample profile to explore a preview report."}
+                  : "Try a sample report covering six visible skin characteristics."}
               </p>
               {phase === "running" && (
                 <div className="scan-stages">
@@ -343,9 +327,9 @@ export default function AnalysisPage() {
                 </div>
               )}
               <div className="tags">
-                <span>Hydration</span>
-                <span>Texture</span>
-                <span>Balance</span>
+                {skinMetrics.map(({ label }) => (
+                  <span key={label}>{label}</span>
+                ))}
               </div>
             </>
           )}

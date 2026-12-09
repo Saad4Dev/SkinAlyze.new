@@ -54,3 +54,9 @@ Prompt:
 Generated with built-in imagegen for the welcome screen. The same image is available as responsive 480 × 320 and 960 × 640 WebP files in `public/images/welcome-portrait-480.webp` and `public/images/welcome-portrait-960.webp`. The portrait depicts a fictional person and is visually separate from the sample analysis report.
 
 > Use case: photorealistic-natural. One editorial skincare photograph for a wide landing-page image, 3:2 landscape. A fictional middle-aged East Asian woman with naturally warm light-medium skin, subtle freckles and visible fine lines, eyes open, gently resting fingertips against her cheek as part of a skincare ritual. Calm expression, soft side-lit morning daylight, muted sage and warm limestone studio, refined ivory top. Frame full hairline, face, chin and hand within the central 75 percent with generous breathing room, portrait at center, chest-up. Realistic pores and texture, restrained natural makeup, minimal high-end beauty editorial, no text, no overlays, no brand, no medical cues or before/after.
+
+## Report explorer editorial portrait
+
+Generated with the built-in imagegen tool, compressed to an 840 × 560 WebP in `public/images/insight-portrait.webp`. This fictional portrait accompanies the interactive landing preview.
+
+> Photorealistic original skincare editorial for a compact website feature card, 3:2 landscape. Fictional adult Black man with deep brown skin, short tightly curled hair and natural pores and faint freckles, looking slightly towards soft daylight beside a muted sage plaster wall. Full head, ears and chin clearly framed, plenty of room above and on both sides, chest-up, simple warm ivory collar. Candid and composed, natural skin texture, professional beauty lighting, warm limestone accents, restrained Scandinavian skincare magazine aesthetic. No text, products, charts, interface, medical cues, marks or before and after.
