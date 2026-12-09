@@ -1,48 +1,24 @@
 import { useRef, useState, useId } from "react";
 import { ArrowUpRight, ScanFace } from "lucide-react";
-const regions = [
-  {
-    id: "hydration",
-    label: "Hydration",
-    x: 34,
-    y: 55,
-    score: 78,
-    caption: "A little extra comfort",
-    description:
-      "This sample cheek marker introduces the hydration part of a report. Explore a gentle moisturising step and note how your skin feels.",
-  },
-  {
-    id: "texture",
-    label: "Texture",
-    x: 51,
-    y: 32,
-    score: 86,
-    caption: "Embrace your natural texture",
-    description:
-      "Pores and texture are a natural part of skin. Use your journal to notice how your skin feels as your routine changes.",
-  },
-  {
-    id: "balance",
-    label: "Balance",
-    x: 65,
-    y: 54,
-    score: 88,
-    caption: "Keep your ritual gentle",
-    description:
-      "Explore how your T-zone and cheeks feel at different points in your routine.",
-  },
-];
+import { faceRegions, type FaceRegionId } from "../demo/faceRegions";
 export default function FacialStudio({
   compact = false,
   scanning = false,
+  selection,
 }: {
   compact?: boolean;
   scanning?: boolean;
+  selection?: {
+    region: FaceRegionId;
+    onChange: (region: FaceRegionId) => void;
+  };
 }) {
-  const [selected, setSelected] = useState("hydration");
+  const [localRegion, setLocalRegion] = useState<FaceRegionId>("hydration");
+  const selected = selection?.region ?? localRegion;
+  const selectRegion = selection?.onChange ?? setLocalRegion;
   const root = useRef<HTMLDivElement>(null);
   const id = useId();
-  const region = regions.find((x) => x.id === selected)!;
+  const region = faceRegions.find((x) => x.id === selected)!;
   return (
     <div
       ref={root}
@@ -117,14 +93,14 @@ export default function FacialStudio({
         <span className="frame-corner tr" />
         <span className="frame-corner bl" />
         <span className="frame-corner br" />
-        {regions.map((r) => (
+        {faceRegions.map((r) => (
           <button
             key={r.id}
             className={`face-point ${selected === r.id ? "selected" : ""}`}
             style={{ left: `${r.x}%`, top: `${r.y}%` }}
             aria-label={`Explore ${r.label.toLowerCase()} marker`}
             aria-pressed={selected === r.id}
-            onClick={() => setSelected(r.id)}
+            onClick={() => selectRegion(r.id)}
           >
             <span />
             <b>
@@ -147,7 +123,7 @@ export default function FacialStudio({
         </div>
       </div>
       {!compact && (
-        <div className="region-detail" key={region.id} aria-live="polite">
+        <div className="region-detail" aria-live="polite" aria-atomic="true">
           <div>
             <p className="eyebrow">
               {region.label.toUpperCase()} · SAMPLE INDICATOR
@@ -158,7 +134,9 @@ export default function FacialStudio({
             {region.score}
             <small>/100</small>
           </strong>
-          <p>{region.description}</p>
+          <p key={region.id} className="map-insight-change">
+            {region.description}
+          </p>
         </div>
       )}
     </div>

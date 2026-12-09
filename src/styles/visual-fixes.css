@@ -1095,3 +1095,187 @@ main.auth-landing {
     grid-template-columns: 1fr;
   }
 }
+
+/* The zone guide and portrait start together and share one selected marker. */
+#face-map {
+  scroll-margin-top: 20px;
+  grid-template-columns: minmax(0, 1.45fr) minmax(270px, 1fr);
+  grid-template-rows: auto 1fr;
+  row-gap: 0;
+  align-items: start;
+}
+#face-map .face-map-intro {
+  align-self: start;
+}
+#face-map h2 {
+  max-width: 650px;
+  font-size: clamp(27px, 3.1vw, 43px);
+  margin: 10px 0;
+  text-wrap: balance;
+}
+#face-map .face-map-intro > p:not(.eyebrow) {
+  max-width: 60ch;
+  line-height: 1.6;
+}
+#face-map .facial-studio {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  justify-self: stretch;
+  max-width: 400px;
+  margin-inline: auto;
+}
+.face-zone-list {
+  display: grid;
+  gap: 8px;
+  margin: 17px 0;
+}
+.face-zone-option {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  width: 100%;
+  min-height: 60px;
+  text-align: left;
+  color: #345339;
+  background: #fbfcf7;
+  border: 1px solid #d9e4d2;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.face-zone-option[aria-pressed="true"] {
+  border-color: #7c9974;
+  background: #e7efdc;
+  box-shadow: inset 3px 0 #64815e;
+}
+.face-zone-icon {
+  display: grid;
+  place-items: center;
+  width: 33px;
+  height: 33px;
+  border-radius: 9px;
+  background: #e5ecdc;
+}
+.face-zone-copy {
+  display: grid;
+  gap: 3px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.face-zone-copy strong {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  font-size: 13px;
+}
+.face-zone-copy small,
+.face-zone-score small {
+  font-size: 10px;
+  font-weight: 400;
+}
+.face-zone-score {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.face-zone-score strong {
+  font-size: 18px;
+}
+.face-map-fieldnote {
+  display: grid;
+  grid-template-columns: minmax(105px, 0.72fr) minmax(0, 1.28fr);
+  align-items: center;
+  gap: 13px;
+  padding: 10px;
+  border-radius: 12px;
+  border: 1px solid #d9e4d2;
+  background: #fbfcf7;
+}
+.face-map-fieldnote img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+  border-radius: 8px;
+}
+.face-map-fieldnote p:not(.eyebrow),
+.analysis-preview-guide p {
+  font-size: 12px;
+  line-height: 1.55;
+  color: #4e6749;
+}
+.face-map-fieldnote .text-link {
+  padding-inline: 0;
+  min-height: 38px;
+}
+.analysis-preview-guide {
+  display: grid;
+  gap: 9px;
+  width: min(100%, 390px);
+  text-align: left;
+  background: #edf3e7;
+  border: 1px solid #dce6d5;
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+.analysis-preview-guide .text-link {
+  justify-self: start;
+}
+@media (hover: hover) {
+  .face-zone-option:hover {
+    border-color: #7c9974;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .face-zone-option {
+    transition:
+      background-color 160ms ease,
+      border-color 160ms ease;
+  }
+  .map-insight-change {
+    animation: trendLabelReveal 220ms ease-out both;
+  }
+}
+@media (max-width: 980px) {
+  #face-map {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+  }
+  #face-map .facial-studio {
+    width: min(100%, 365px);
+    grid-column: auto;
+    grid-row: auto;
+  }
+}
+@media (max-width: 420px) {
+  .face-zone-option {
+    gap: 8px;
+    padding-inline: 9px;
+  }
+  .face-zone-copy {
+    font-size: 11px;
+  }
+  .face-map-fieldnote {
+    grid-template-columns: 88px minmax(0, 1fr);
+    gap: 10px;
+  }
+}
+
+@media (max-width: 980px) {
+  #face-map {
+    gap: 12px;
+  }
+  #face-map .face-map-intro {
+    display: contents;
+  }
+  #face-map h2 {
+    margin: 0;
+  }
+  #face-map .face-zone-list {
+    margin: 2px 0;
+  }
+  #face-map .face-map-fieldnote {
+    margin-top: 3px;
+  }
+}

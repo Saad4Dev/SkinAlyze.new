@@ -11,6 +11,7 @@ import {
 import { Link } from "react-router-dom";
 import { SkinMetricCard } from "../components/SkinMetricCard";
 import { skinMetrics, profileFocus, SAMPLE_SCORE } from "../demo/skinInsights";
+import FacialMap from "../components/FacialMap";
 import FacialStudio from "../components/FacialStudio";
 import { AnimatedNumber } from "../demo/motion";
 import { useDemo } from "../demo/store";
@@ -326,6 +327,23 @@ export default function AnalysisPage() {
                   </button>
                 </div>
               )}
+              {phase === "ready" && (
+                <div className="analysis-preview-guide">
+                  <p>
+                    <strong>Choose a starting point.</strong> Select your own
+                    photo or open the sample profile to see how the report is
+                    presented.
+                  </p>
+                  <p>
+                    <strong>Explore the results.</strong> Each score opens an
+                    explanation and a practical observation to try in your
+                    journal.
+                  </p>
+                  <a className="text-link" href="#face-map">
+                    Explore the facial map <ArrowRight size={15} />
+                  </a>
+                </div>
+              )}
               <div className="tags">
                 {skinMetrics.map(({ label }) => (
                   <span key={label}>{label}</span>
@@ -335,35 +353,7 @@ export default function AnalysisPage() {
           )}
         </section>
       </div>
-      <section className="face-map-section">
-        <div className="face-map-intro">
-          <p className="eyebrow">EXPLORE THE DETAILS</p>
-          <h2>
-            Every face has a story.
-            <br />
-            Get to know the map.
-          </h2>
-          <p>
-            Select a marker to explore sample insights on hydration, texture and
-            balance.
-          </p>
-          <div className="map-legend">
-            <span>
-              <i />
-              Hydration
-            </span>
-            <span>
-              <i />
-              Texture
-            </span>
-            <span>
-              <i />
-              Balance
-            </span>
-          </div>
-        </div>
-        <FacialStudio />
-      </section>
+      <FacialMap />
       {s.analyses.length > 0 && (
         <section className="panel">
           <h2>Your analysis history</h2>

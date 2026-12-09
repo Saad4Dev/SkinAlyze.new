@@ -14,6 +14,14 @@ test("face map, staged scan cancellation, and result animation", async ({
 }) => {
   await page.goto("/analysis");
   const map = page.locator(".face-map-section");
+  const zones = map.getByRole("group", { name: "Face map zones" });
+  await zones.getByRole("button", { name: /Balance/ }).click();
+  await expect(
+    map.getByRole("button", { name: "Explore balance marker" }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await expect(
+    map.getByText(/Compare how your forehead, nose and cheeks/),
+  ).toBeVisible();
   await map.getByRole("button", { name: "Explore texture marker" }).click();
   await expect(
     map.getByRole("heading", { name: "Embrace your natural texture" }),
@@ -21,6 +29,10 @@ test("face map, staged scan cancellation, and result animation", async ({
   await expect(
     map.getByRole("button", { name: "Explore texture marker" }),
   ).toHaveAttribute("aria-pressed", "true");
+  await expect(zones.getByRole("button", { name: /Texture/ })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
   await map.getByRole("button", { name: "Explore balance marker" }).focus();
   await page.keyboard.press("Enter");
   await expect(
