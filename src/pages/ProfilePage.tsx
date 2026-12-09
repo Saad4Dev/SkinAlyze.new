@@ -27,7 +27,7 @@ export default function ProfilePage() {
       <PageHeading
         eyebrow="YOUR SPACE, YOUR WAY"
         title="A profile as unique as you."
-        description="A few thoughtful details make the demo feel more personal."
+        description="Set your skincare preferences and manage your personal workspace."
       />
       {assessment && <Assessment onClose={() => setAssessment(false)} />}
       <section className="profile-passport">
@@ -136,14 +136,10 @@ export default function ProfilePage() {
               Personal control.
             </h2>
             <p>
-              Your journal, preferences, and demo activity stay in this browser.
-              Uploaded images stay only in memory. No passwords or payment
-              details are needed.
+              Your journal and preferences are saved in this browser. Photos are
+              cleared when you leave the analysis page.
             </p>
-            <p>
-              This is a local demo account, not a secure online account. Anyone
-              using this browser may see its saved data.
-            </p>
+            <p>Anyone using this browser can access saved entries.</p>
           </section>
           <section className="panel form-stack">
             <h2>Your data & session</h2>
@@ -173,11 +169,11 @@ export default function ProfilePage() {
               }
             >
               <Download size={16} />
-              Export my demo data
+              Export my data
             </button>
             <button className="button secondary" onClick={() => setReset(true)}>
               <Trash2 size={16} />
-              Reset demo data
+              Reset workspace
             </button>
             <button
               className="text-link"
@@ -188,7 +184,7 @@ export default function ProfilePage() {
               }}
             >
               <LogOut size={16} />
-              Leave demo workspace
+              Leave workspace
             </button>
             <small className="muted">
               Leaving keeps your local activity for your next visit. Reset
@@ -223,7 +219,7 @@ export default function ProfilePage() {
                 setReset(false);
               }}
             >
-              Reset demo
+              Clear workspace data
             </button>
           </div>
         </Modal>

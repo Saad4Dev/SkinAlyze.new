@@ -135,7 +135,7 @@ export default function Layout() {
             }}
           >
             <Compass size={19} />
-            Guided demo tour<span>4 min</span>
+            Guided tour
           </button>
           <div className="care-note">
             <Sparkles size={20} />
@@ -161,7 +161,7 @@ export default function Layout() {
             <span className="avatar">{profileInitials(name)}</span>
             <span>
               <strong>{name}</strong>
-              <small>Personal demo workspace</small>
+              <small>Preview Workspace</small>
             </span>
             <ArrowUpRight size={16} />
           </Link>
@@ -211,7 +211,7 @@ export default function Layout() {
         <footer>
           <span>Made for your skin. Designed for your wellbeing.</span>
           <span>
-            <ShieldCheck size={13} /> Your demo data stays on this device
+            <ShieldCheck size={13} /> Your data stays on this device
           </span>
         </footer>
       </div>

@@ -27,8 +27,7 @@ export function DemoNotice() {
   return (
     <div className="demo-notice">
       <span className="status-dot" />
-      Illustrative demo · Scores and suggestions are simulated, not medical
-      assessments.
+      Interactive Preview · Skin analysis is simulated.
     </div>
   );
 }

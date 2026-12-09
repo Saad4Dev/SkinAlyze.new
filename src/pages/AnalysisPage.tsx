@@ -127,7 +127,7 @@ export default function AnalysisPage() {
   const report = () =>
     downloadFile(
       "SkinAlyze-demo-report.txt",
-      `SkinAlyze — SIMULATED DEMO REPORT\n${new Date().toLocaleString()}\nProfile: ${s.skinType}\nSample score: 84/100\nHydration: 78/100\nTexture: 86/100\nBalance: 88/100\nThese fixed illustrative scores are not derived from your photo and are not medical assessments. No AI or diagnostic model was used.\nYour photo was not uploaded or saved.\nFor personal skin concerns, consult a qualified dermatologist.`,
+      `SkinAlyze — SIMULATED SKIN REPORT\n${new Date().toLocaleString()}\nProfile: ${s.skinType}\nSample score: 84/100\nHydration: 78/100\nTexture: 86/100\nBalance: 88/100\nIllustrative scores only. Your photo was not evaluated. This report is not a medical assessment.\nYour photo was not uploaded or saved.\nFor personal skin concerns, consult a qualified dermatologist.`,
     );
   return (
     <>
@@ -141,7 +141,7 @@ export default function AnalysisPage() {
         <section className="panel">
           <div className="panel-heading">
             <h2>
-              {phase === "done" ? "Your demo is ready" : "Start with a photo"}
+              {phase === "done" ? "Your report is ready" : "Start with a photo"}
             </h2>
             <ScanFace size={22} />
           </div>
@@ -176,7 +176,7 @@ export default function AnalysisPage() {
                 </h3>
                 <p>
                   {sample
-                    ? "A combination-skin example is ready to explore."
+                    ? "Ready to explore a combination-skin example."
                     : "Drop a photo here, or choose one from your device."}
                 </p>
               </>
@@ -215,7 +215,7 @@ export default function AnalysisPage() {
               {phase === "running" ? (
                 <>
                   <span className="spinner" />
-                  Preparing demo results…
+                  Preparing report · {scanProgress}%
                 </>
               ) : (
                 <>
@@ -237,11 +237,11 @@ export default function AnalysisPage() {
           </div>
           <p className="privacy-note">
             <ShieldCheck size={16} />
-            Photos stay in memory on your device. Nothing is uploaded.
+            Your photo stays on this device and is cleared when you leave.
           </p>
         </section>
         <section
-          className="panel analysis-result"
+          className={`panel analysis-result analysis-result--${phase}`}
           aria-live={phase === "done" ? "polite" : "off"}
         >
           {phase === "done" ? (
@@ -251,10 +251,7 @@ export default function AnalysisPage() {
                 SIMULATED RESULTS
               </span>
               <h2>A fresh perspective on your routine.</h2>
-              <p>
-                Fixed sample scores for exploring the demo. Your photo is not
-                evaluated.
-              </p>
+              <p>Illustrative scores only. Your photo is not evaluated.</p>
               <div className="result-score">
                 <AnimatedNumber value={84} />
                 <small>/100 sample score</small>
@@ -272,7 +269,7 @@ export default function AnalysisPage() {
               ))}
               <button className="button secondary" onClick={report}>
                 <Download size={16} />
-                Download demo report
+                Download sample report
               </button>
               <Link to="/recommendations" className="text-link">
                 Discover your routine <ArrowRight size={15} />
@@ -301,8 +298,8 @@ export default function AnalysisPage() {
               </h2>
               <p>
                 {phase === "running"
-                  ? "Loading a fixed sample report. No photo processing takes place."
-                  : "Upload a photo or explore with a sample profile to see an illustrative report, care suggestions, and your next steps."}
+                  ? "Your sample report is taking shape."
+                  : "Choose a photo or try the sample profile to explore a preview report."}
               </p>
               {phase === "running" && (
                 <div className="scan-stages">
@@ -319,6 +316,7 @@ export default function AnalysisPage() {
                     {scanStages.map((stage, i) => (
                       <li
                         key={stage}
+                        aria-current={i === stageIndex ? "step" : undefined}
                         className={
                           i < stageIndex
                             ? "complete"
@@ -362,9 +360,8 @@ export default function AnalysisPage() {
             Get to know the map.
           </h2>
           <p>
-            Tap a marker to explore a sample skin concern. The portrait and
-            scores are illustrative — these points are not detected from your
-            photo.
+            Select a marker to explore sample insights on hydration, texture and
+            balance.
           </p>
           <div className="map-legend">
             <span>
@@ -380,26 +377,8 @@ export default function AnalysisPage() {
               Balance
             </span>
           </div>
-          <small>Works with mouse, touch, and keyboard.</small>
         </div>
         <FacialStudio />
-      </section>
-      <section className="panel">
-        <h3>Before you begin</h3>
-        <div className="three-col tips">
-          <p>
-            <strong>01 · Keep it natural</strong>For a realistic product
-            walkthrough, use a well-lit, unfiltered photo.
-          </p>
-          <p>
-            <strong>02 · Stay in control</strong>Your image is never persisted.
-            Only the date and sample score are saved locally.
-          </p>
-          <p>
-            <strong>03 · Know the limits</strong>This demo cannot identify skin
-            conditions. Seek professional care for health concerns.
-          </p>
-        </div>
       </section>
       {s.analyses.length > 0 && (
         <section className="panel">

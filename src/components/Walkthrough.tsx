@@ -14,7 +14,7 @@ const stops = [
     path: "/",
     title: "A calmer home for your skincare",
     caption:
-      "See your daily ritual, journal activity, and illustrative skin trend in one place. There is no registration or backend to wait for.",
+      "See your daily ritual, journal activity, and illustrative skin trend in one place.",
     icon: Sparkles,
     number: "01",
     label: "Your overview",
@@ -41,7 +41,7 @@ const stops = [
     path: "/analysis",
     title: "Explore the skin analysis experience",
     caption:
-      "Try the sample profile, watch the simulated scan, and explore the face map. Every result is illustrative; photos are never uploaded.",
+      "Explore a sample skin report and see how hydration, texture and balance appear on the face map.",
     icon: ScanFace,
     number: "04",
     label: "Your skin explorer",

@@ -19,7 +19,7 @@ const regions = [
     score: 86,
     caption: "Embrace your natural texture",
     description:
-      "Pores and texture are part of real skin. This fixed example shows where an app could explain texture observations; no photo is being evaluated.",
+      "Pores and texture are a natural part of skin. Use your journal to notice how your skin feels as your routine changes.",
   },
   {
     id: "balance",
@@ -29,7 +29,7 @@ const regions = [
     score: 88,
     caption: "Keep your ritual gentle",
     description:
-      "A sample balance indicator for exploring your T-zone and cheek routine. These points are placed on an illustrative portrait, not detected by a model.",
+      "Explore how your T-zone and cheeks feel at different points in your routine.",
   },
 ];
 export default function FacialStudio({
@@ -73,7 +73,7 @@ export default function FacialStudio({
           src="/images/skin-portrait.webp"
           width="768"
           height="960"
-          alt="AI-created sample skincare portrait, not a patient photograph"
+          alt="Illustrative portrait for exploring skin insights"
           decoding="async"
           fetchPriority={compact ? "high" : "auto"}
         />
@@ -83,7 +83,7 @@ export default function FacialStudio({
             <ScanFace size={13} />
             SKIN EXPLORER
           </span>
-          <span>DEMO</span>
+          <span>SAMPLE</span>
         </div>
         <svg className="face-mesh" viewBox="0 0 100 125" aria-hidden="true">
           <defs>
@@ -143,7 +143,7 @@ export default function FacialStudio({
         )}
         <div className="face-caption">
           <span className="live-dot" />
-          Illustrative portrait · No photo processing
+          Illustrative portrait
         </div>
       </div>
       {!compact && (

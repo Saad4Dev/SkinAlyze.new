@@ -51,13 +51,15 @@ export default function LoginPage() {
           </p>
         </div>
         <img
-          src="/images/skincare-still-life.webp"
-          width="1200"
-          height="800"
+          className="welcome-portrait"
+          src="/images/welcome-portrait-960.webp"
+          srcSet="/images/welcome-portrait-480.webp 480w, /images/welcome-portrait-960.webp 960w"
+          sizes="(max-width: 760px) 285px, (max-width: 1500px) 45vw, 620px"
+          width="960"
+          height="640"
           fetchPriority="high"
-          alt="Original editorial still life of skincare essentials in warm morning light"
+          alt="Editorial portrait of a woman gently touching her cheek"
         />
-        <small>SKINCARE, WITH A LITTLE MORE SELF-CARE.</small>
       </section>
       <section className="auth-form">
         <div className="auth-form-inner">
@@ -68,11 +70,11 @@ export default function LoginPage() {
               : "Good skin habits start here."}
           </h2>
           <p className="subtitle">
-            Explore your personal skincare workspace. A complete interactive
-            demo, ready when you are.
+            Track daily habits, organise your essentials and explore sample skin
+            insights in one personal workspace.
           </p>
           <button className="button primary full-width" onClick={() => enter()}>
-            Explore demo
+            Explore preview
             <ArrowRight size={18} />
           </button>
           <div className="divider">OR MAKE IT PERSONAL</div>
@@ -96,13 +98,13 @@ export default function LoginPage() {
               />
             </label>
             <button type="submit" className="button secondary full-width">
-              Create local demo profile
+              Create a personal profile
               <ArrowRight size={17} />
             </button>
           </form>
           <p className="privacy-note">
             <ShieldCheck size={17} />
-            No password. No account required. Your data stays on this device.
+            No account required. Your data stays on this device.
           </p>
           <p className="auth-bottom">
             {register ? "Already explored?" : "New to thoughtful skincare?"}{" "}
@@ -111,8 +113,7 @@ export default function LoginPage() {
             </Link>
           </p>
           <div className="demo-disclaimer">
-            Demo experience · Analyses and recommendations are simulated and are
-            not medical advice.
+            Interactive Preview · Skin analysis is simulated.
           </div>
         </div>
       </section>

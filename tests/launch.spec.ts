@@ -26,9 +26,11 @@ test("direct links return to the requested demo page and refresh works", async (
 }) => {
   await page.goto("/analysis");
   await expect(
-    page.getByRole("button", { name: "Explore demo", exact: true }),
+    page.getByRole("button", { name: "Explore preview", exact: true }),
   ).toBeVisible();
-  await page.getByRole("button", { name: "Explore demo", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Explore preview", exact: true })
+    .click();
   await expect(page).toHaveURL(/\/analysis$/);
   await expect(
     page.getByRole("heading", { name: "A closer look. A kinder routine." }),
@@ -51,7 +53,9 @@ test("keyboard navigation and dialogs remain usable on narrow screens", async ({
 }) => {
   await page.setViewportSize({ width: 320, height: 740 });
   await page.goto("/login");
-  await page.getByRole("button", { name: "Explore demo", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Explore preview", exact: true })
+    .click();
   await expect(
     page.getByRole("heading", { name: "Good to see you, Saad." }),
   ).toBeVisible();
@@ -110,7 +114,7 @@ test("damaged local storage recovers and blocked storage stays usable", async ({
     const page = await context.newPage();
     await page.goto(baseURL + "/login");
     await page
-      .getByRole("button", { name: "Explore demo", exact: true })
+      .getByRole("button", { name: "Explore preview", exact: true })
       .click();
     await expect(
       page.getByRole("heading", { name: "Good to see you, Saad." }),
@@ -128,7 +132,9 @@ test("damaged local storage recovers and blocked storage stays usable", async ({
   });
   const page = await context.newPage();
   await page.goto(baseURL + "/login");
-  await page.getByRole("button", { name: "Explore demo", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Explore preview", exact: true })
+    .click();
   await expect(
     page.getByRole("heading", { name: "Good to see you, Saad." }),
   ).toBeVisible();

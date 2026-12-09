@@ -47,7 +47,7 @@ export default function Trend({ period = 14 }: { period?: number }) {
   return (
     <div ref={chart} className="trend">
       <svg
-        viewBox="0 0 700 210"
+        viewBox="0 33 700 177"
         role="img"
         aria-label={`Illustrative skin score trend: ${pointsData.map((x) => x.score).join(", ")}`}
       >

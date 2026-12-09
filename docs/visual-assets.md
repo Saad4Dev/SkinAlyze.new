@@ -13,7 +13,7 @@ Final prompt:
 
 ## Card imagery refinement
 
-Six original images generated with the built-in imagegen tool, each compressed to a 900 × 600 WebP and used only for its matching card. The original welcome still life stays on the welcome screen. The sample face remains consistent between the hero and analysis map because those controls refer to the same illustrative profile.
+Six original images generated with the built-in imagegen tool, each compressed to a 900 × 600 WebP and used only for its matching card. The sample face remains consistent between the hero and analysis map because those controls refer to the same illustrative profile.
 
 Shared prompt: “Use case: product-mockup. Asset type: unique premium skincare website card photograph. [Subject]. Photorealistic luxury skincare editorial, warm ivory and muted sage palette, soft morning daylight, refined gentle shadows, tactile natural materials. Wide landscape 3:2 composition. Keep the ENTIRE main subject centered inside the central 65 percent of the frame, plenty of breathing room on every side, all bottle caps, bases, lids and edges fully visible. No people, no text, no branding, no logos, no watermark. One cohesive carefully composed scene, no collage.”
 
@@ -31,8 +31,8 @@ Created with the built-in imagegen tool for the December 2026 visual refinement.
 
 - Asset: `public/images/skin-portrait.webp`
 - Size: 768 × 960; approximately 35 KB.
-- Used in: the interactive hero, sample face map, simulated scan preview, and care edit.
-- The in-product label explicitly identifies the portrait as illustrative and says that no photo processing occurs.
+- Used in: the interactive hero, sample face map and simulated scan preview.
+- The in-product label identifies the portrait as illustrative.
 
 Prompt:
 
@@ -42,9 +42,15 @@ Prompt:
 
 - Asset: `public/images/skincare-still-life.webp`
 - Size: 1200 × 800; approximately 114 KB.
-- Used in: the welcome screen, illustrative product concepts, and care edit cards.
+- Original welcome image, retained in the asset library.
 - Packaging is unbranded. These visuals are product concepts, not photographs of the branded items in the sample shelf.
 
 Prompt:
 
 > Use case: product-mockup. Asset type: skincare editorial still life for a premium app. Wide landscape editorial product photograph, art-directed cream ceramic moisturiser jar, frosted sage glass serum dropper bottle and warm ivory cleanser bottle arranged on sculptural travertine plinth, single curved botanical leaf, tiny water droplets, warm ivory and pale sage palette, beautiful directional morning sunlight, refined shadows, tactile stone, frosted glass and subtle liquid reflections. Objects grouped in center, high-end luxury skincare magazine photography, photorealistic. Blank unbranded packaging, no readable text, no logos, no watermark.
+
+## Welcome editorial portrait
+
+Generated with built-in imagegen for the welcome screen. The same image is available as responsive 480 × 320 and 960 × 640 WebP files in `public/images/welcome-portrait-480.webp` and `public/images/welcome-portrait-960.webp`. The portrait depicts a fictional person and is visually separate from the sample analysis report.
+
+> Use case: photorealistic-natural. One editorial skincare photograph for a wide landing-page image, 3:2 landscape. A fictional middle-aged East Asian woman with naturally warm light-medium skin, subtle freckles and visible fine lines, eyes open, gently resting fingertips against her cheek as part of a skincare ritual. Calm expression, soft side-lit morning daylight, muted sage and warm limestone studio, refined ivory top. Frame full hairline, face, chin and hand within the central 75 percent with generous breathing room, portrait at center, chest-up. Realistic pores and texture, restrained natural makeup, minimal high-end beauty editorial, no text, no overlays, no brand, no medical cues or before/after.

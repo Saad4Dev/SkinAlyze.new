@@ -2,7 +2,9 @@ import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 test.beforeEach(async ({ page }) => {
   await page.goto("/login");
-  await page.getByRole("button", { name: "Explore demo", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Explore preview", exact: true })
+    .click();
   await expect(
     page.getByRole("heading", { name: "Good to see you, Saad." }),
   ).toBeVisible();
@@ -131,7 +133,7 @@ test("chart exploration, expandable insights, and recommendation shelf", async (
     .getByText("What does my skin score mean?", { exact: false })
     .click();
   await expect(
-    page.getByText("The demo converts journal feelings", { exact: false }),
+    page.getByText("The chart uses illustrative values", { exact: false }),
   ).toBeVisible();
   await page.goto("/recommendations");
   await page
@@ -172,7 +174,7 @@ test("guided tour navigates real workflows and closes cleanly", async ({
 }) => {
   if (isMobile)
     await page.getByRole("button", { name: "Open navigation" }).click();
-  await page.getByRole("button", { name: /Guided demo tour/ }).click();
+  await page.getByRole("button", { name: /Guided tour/ }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
   await expect(
     page.getByRole("heading", { name: "A calmer home for your skincare" }),
@@ -269,8 +271,10 @@ test("existing saved activity is preserved and new preferences survive refresh",
   ).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator(".care-product")).toHaveCount(1);
   await page.goto("/profile");
-  await page.getByRole("button", { name: "Reset demo data" }).click();
-  await page.getByRole("button", { name: "Reset demo", exact: true }).click();
+  await page.getByRole("button", { name: "Reset workspace" }).click();
+  await page
+    .getByRole("button", { name: "Clear workspace data", exact: true })
+    .click();
   await page.goto("/recommendations");
   await expect(page.getByRole("button", { name: /Week 01/ })).toHaveAttribute(
     "aria-pressed",

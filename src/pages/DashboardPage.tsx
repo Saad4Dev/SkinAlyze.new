@@ -16,7 +16,7 @@ import {
   CalendarDays,
 } from "lucide-react";
 import { useDemo, today, logScore } from "../demo/store";
-import { PageHeading, DemoNotice, SectionLink } from "../demo/ui";
+import { PageHeading, SectionLink } from "../demo/ui";
 import FacialStudio from "../components/FacialStudio";
 import Assessment from "../components/Assessment";
 import {
@@ -125,7 +125,7 @@ export default function DashboardPage() {
               <AnimatedNumber value={s.logs.length} />
               <em>days tracked</em>
             </strong>
-            <span>Your real demo activity</span>
+            <span>Your check-in history</span>
           </div>
         </div>
         <div>
@@ -325,7 +325,6 @@ export default function DashboardPage() {
           </span>
         </Link>
       </div>
-      <DemoNotice />
     </>
   );
 }

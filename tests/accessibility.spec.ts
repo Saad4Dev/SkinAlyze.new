@@ -7,7 +7,9 @@ test("all main pages pass automated WCAG A/AA checks", async ({ page }) => {
     .withTags(["wcag2a", "wcag2aa"])
     .analyze();
   expect(result.violations).toEqual([]);
-  await page.getByRole("button", { name: "Explore demo", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Explore preview", exact: true })
+    .click();
   for (const path of [
     "/",
     "/analysis",

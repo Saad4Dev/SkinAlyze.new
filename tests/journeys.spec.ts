@@ -1,7 +1,9 @@
 import { test, expect } from "@playwright/test";
 test.beforeEach(async ({ page }) => {
   await page.goto("/login");
-  await page.getByRole("button", { name: "Explore demo", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Explore preview", exact: true })
+    .click();
   await expect(
     page.getByRole("heading", { name: "Good to see you, Saad." }),
   ).toBeVisible();
@@ -162,7 +164,7 @@ test("upload validation, simulated analysis, report and history", async ({
     page.getByText("Your photo is not evaluated.", { exact: false }),
   ).toBeVisible();
   const download = page.waitForEvent("download");
-  await page.getByRole("button", { name: "Download demo report" }).click();
+  await page.getByRole("button", { name: "Download sample report" }).click();
   expect((await download).suggestedFilename()).toBe(
     "SkinAlyze-demo-report.txt",
   );
@@ -199,11 +201,13 @@ test("profile, recommendations and mobile navigation", async ({
     page.getByRole("button", { name: "Saved to your edit" }),
   ).toBeVisible();
   await page.goto("/profile");
-  await page.getByRole("button", { name: "Leave demo workspace" }).click();
+  await page.getByRole("button", { name: "Leave workspace" }).click();
   await expect(
-    page.getByRole("button", { name: "Explore demo", exact: true }),
+    page.getByRole("button", { name: "Explore preview", exact: true }),
   ).toBeVisible();
-  await page.getByRole("button", { name: "Explore demo", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Explore preview", exact: true })
+    .click();
   await expect(
     page.getByRole("heading", { name: "Good to see you, Jordan." }),
   ).toBeVisible();
@@ -232,18 +236,20 @@ test("empty states, reset, duplicate dates, invalid photos, and scripted guide",
   ).toBeVisible({ timeout: 10000 });
   await page.goto("/recommendations");
   await page.getByLabel("Your skincare question").fill("What about SPF?");
-  await page.getByRole("button", { name: "Explore a demo response" }).click();
+  await page.getByRole("button", { name: "Get a skincare tip" }).click();
   await expect(page.getByRole("status")).toContainText("broad spectrum");
   await page.goto("/daily-log");
   await page.getByRole("button", { name: "Save daily check-in" }).click();
   await page.getByRole("button", { name: "Save daily check-in" }).click();
   expect(await page.locator(".history-row").count()).toBe(1);
   await page.goto("/profile");
-  await page.getByRole("button", { name: "Reset demo data" }).click();
+  await page.getByRole("button", { name: "Reset workspace" }).click();
   await page.getByRole("button", { name: "Keep my data" }).click();
   await expect(page.getByRole("dialog")).not.toBeVisible();
-  await page.getByRole("button", { name: "Reset demo data" }).click();
-  await page.getByRole("button", { name: "Reset demo", exact: true }).click();
+  await page.getByRole("button", { name: "Reset workspace" }).click();
+  await page
+    .getByRole("button", { name: "Clear workspace data", exact: true })
+    .click();
   await page.goto("/daily-log");
   await expect(
     page.getByText("Your story starts with your first check-in."),

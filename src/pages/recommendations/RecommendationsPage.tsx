@@ -3,7 +3,7 @@ import { Bookmark, Check, Sun, Moon, Sparkles, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { usePreference } from "../../demo/preferences";
 import { useDemo } from "../../demo/store";
-import { DemoNotice, PageHeading } from "../../demo/ui";
+import { PageHeading } from "../../demo/ui";
 export default function RecommendationsPage() {
   const s = useDemo();
   const [filter, setFilter] = usePreference(
@@ -17,14 +17,14 @@ export default function RecommendationsPage() {
     const q = question.toLowerCase();
     setAnswer(
       /pain|bleed|mole|cancer|rash|diagnos/.test(q)
-        ? "This demo cannot evaluate symptoms or identify conditions. Please speak with a qualified healthcare professional about new, persistent, or worrying skin changes."
+        ? "Speak with a qualified healthcare professional about new, persistent or concerning skin changes."
         : /sun|spf/.test(q)
-          ? "Demo guide: explore a broad spectrum SPF 30+ sunscreen, follow its label, and reapply as directed. Your personal needs may vary."
+          ? "explore a broad spectrum SPF 30+ sunscreen, follow its label, and reapply as directed. Your personal needs may vary."
           : /dry|hydrat|moistur/.test(q)
-            ? "Demo guide: a simple, fragrance-free moisturiser can be a useful starting point to explore. Patch test new products and stop if irritation occurs."
+            ? "a simple, fragrance-free moisturiser can be a useful starting point to explore. Patch test new products and stop if irritation occurs."
             : /serum|active|retinol|acid/.test(q)
-              ? "Demo guide: keep active ingredients simple. Introduce one change at a time and follow product instructions. A professional can help choose a routine for your skin."
-              : "Demo guide: begin with gentle cleansing, moisturising, and daytime sun protection. Keep a journal of how your skin feels and seek professional advice for persistent concerns.",
+              ? "keep active ingredients simple. Introduce one change at a time and follow product instructions. A professional can help choose a routine for your skin."
+              : "begin with gentle cleansing, moisturising, and daytime sun protection. Keep a journal of how your skin feels and seek professional advice for persistent concerns.",
     );
   }
 
@@ -125,15 +125,14 @@ export default function RecommendationsPage() {
           </Link>
         }
       />
-      <DemoNotice />
       <section className="recommendation-banner">
         <Sparkles size={28} />
         <div>
-          <p className="eyebrow">YOUR FOUR-WEEK DEMO PLAN</p>
+          <p className="eyebrow">YOUR FOUR-WEEK CARE PLAN</p>
           <h2>A thoughtful routine, one week at a time.</h2>
           <p>
-            Template-based guidance for exploring the product. No AI model or
-            medical evaluation is used.
+            Build a simple morning and evening ritual, then reflect on how it
+            feels.
           </p>
         </div>
       </section>
@@ -274,8 +273,6 @@ export default function RecommendationsPage() {
                   <p>{p.note}</p>
                   <p>
                     <strong>Ingredient inspiration:</strong> {p.ingredients}.
-                    This is a demo concept, not a product formulation or
-                    prescription.
                   </p>
                 </details>
                 <button
@@ -285,7 +282,7 @@ export default function RecommendationsPage() {
                     s.saveProduct({
                       id: p.id,
                       name: p.name,
-                      brand: "Demo concept",
+                      brand: "Sample collection",
                       category: p.type,
                       ingredients: p.ingredients,
                       active: true,
@@ -311,12 +308,9 @@ export default function RecommendationsPage() {
       </section>
       <section className="panel advisor-panel">
         <div>
-          <p className="eyebrow">YOUR DEMO CARE GUIDE</p>
+          <p className="eyebrow">YOUR CARE GUIDE</p>
           <h2>A question on your mind?</h2>
-          <p>
-            Explore scripted educational responses. This is not an AI
-            consultation.
-          </p>
+          <p>Get a general skincare tip for common routine questions.</p>
         </div>
         <form
           className="form-stack"
@@ -336,7 +330,7 @@ export default function RecommendationsPage() {
             />
           </label>
           <button className="button secondary" type="submit">
-            Explore a demo response
+            Get a skincare tip
             <ArrowRight size={16} />
           </button>
         </form>

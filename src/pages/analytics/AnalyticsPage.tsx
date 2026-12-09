@@ -1,7 +1,7 @@
 import { usePreference } from "../../demo/preferences";
 import { Download, CalendarDays, ScanFace, TrendingUp } from "lucide-react";
 import { useDemo, logScore } from "../../demo/store";
-import { PageHeading, DemoNotice, downloadFile } from "../../demo/ui";
+import { PageHeading, downloadFile } from "../../demo/ui";
 import { AnimatedNumber } from "../../demo/motion";
 import Trend from "../../demo/Trend";
 export default function AnalyticsPage() {
@@ -41,7 +41,6 @@ export default function AnalyticsPage() {
           </button>
         }
       />
-      <DemoNotice />
       <div className="three-col analytics-stats">
         {[
           {
@@ -50,8 +49,8 @@ export default function AnalyticsPage() {
             value: average,
             suffix: "/100",
             caption: s.logs.length
-              ? "A simple mood-based illustration"
-              : "Illustrative baseline, not a measurement",
+              ? "Based on your check-ins"
+              : "Sample insights",
           },
           {
             icon: CalendarDays,
@@ -61,9 +60,9 @@ export default function AnalyticsPage() {
           },
           {
             icon: ScanFace,
-            title: "Demo analyses",
+            title: "Sample reports",
             value: s.analyses.length,
-            caption: "Simulated reports explored",
+            caption: "Reports you’ve explored",
           },
         ].map(({ icon: Icon, title, value, suffix, caption }) => (
           <section className="panel" key={title}>
@@ -94,9 +93,7 @@ export default function AnalyticsPage() {
         </div>
         <Trend period={period} />
         <p className="chart-footnote">
-          Sample scores plus journal-based values: Clear 92, Balanced 80,
-          Sensitive 65, Breakout 55. These are illustrative, not clinical
-          measures.
+          Illustrative scores from sample insights and journal check-ins.
         </p>
       </section>
       <section className="insight-accordion">
@@ -109,13 +106,13 @@ export default function AnalyticsPage() {
         {[
           {
             title: "What does my skin score mean?",
-            text: "The demo converts journal feelings into illustrative values: Clear 92, Balanced 80, Sensitive 65, and Breakout 55. The trend combines those check-ins with a clearly marked sample baseline. It is not a health measurement.",
+            text: "The chart uses illustrative values for your journal check-ins: Clear 92, Balanced 80, Sensitive 65 and Breakout 55. These scores are not clinical measurements.",
           },
           {
             title: "How do sleep and hydration connect?",
             text: s.logs.length
               ? `Across ${s.logs.length} saved check-in(s), your journal holds your own observations. Compare days in the chart and look for changes that feel meaningful to you. We do not infer medical causation from your entries.`
-              : "Start with a few check-ins to build your own history. Sleep and water averages will appear here as you log. There is no personalised correlation analysis or health prediction in this demo.",
+              : "Start with a few check-ins to build your own history. Sleep and water averages will appear here as you log.",
           },
           {
             title: "What should I try next?",

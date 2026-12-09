@@ -76,10 +76,7 @@ export default function Assessment({ onClose }: { onClose: () => void }) {
               <Sparkles />
             </span>
             <h3>What would you like to focus on?</h3>
-            <p>
-              Pick any that resonate. This personalises the demo, without making
-              an assessment.
-            </p>
+            <p>Choose the topics you’d like to explore in your care plan.</p>
             <div className="assessment-chips">
               {[
                 "Hydration",
@@ -124,9 +121,8 @@ export default function Assessment({ onClose }: { onClose: () => void }) {
               </div>
             </div>
             <p>
-              Your selections will update your local profile and routine
-              suggestions. This questionnaire is for the demo, not a medical
-              evaluation.
+              Your choices will update your profile and shape your suggested
+              routine.
             </p>
           </>
         )}
@@ -161,8 +157,7 @@ export default function Assessment({ onClose }: { onClose: () => void }) {
         )}
       </div>
       <small className="assessment-note">
-        Your unfinished answers stay on this device until you finish or reset
-        the demo.
+        You can return to your saved answers on this device.
       </small>
     </Modal>
   );

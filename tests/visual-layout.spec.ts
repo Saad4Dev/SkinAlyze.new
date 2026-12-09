@@ -5,7 +5,9 @@ test("unique subject-safe imagery and aligned card rows at mobile tablet and des
   test.setTimeout(120000);
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/login");
-  await page.getByRole("button", { name: "Explore demo", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Explore preview", exact: true })
+    .click();
   await expect(
     page.getByRole("heading", { name: "Good to see you, Saad." }),
   ).toBeVisible();

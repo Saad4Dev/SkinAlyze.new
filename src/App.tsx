@@ -27,8 +27,7 @@ class ErrorBoundary extends Component<
       <div className="empty-state">
         <h1>Let’s take a fresh look.</h1>
         <p>
-          The workspace could not load. Your saved demo data is still on this
-          device.
+          The workspace could not load. Your saved data is still on this device.
         </p>
         <button
           className="button primary"
