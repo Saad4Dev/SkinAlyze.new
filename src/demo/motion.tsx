@@ -1,22 +1,22 @@
 import { useEffect, useRef, useState, ReactNode } from "react";
-export function AnimatedNumber({
-  value,
-  fromPrevious = false,
-}: {
-  value: number;
-  fromPrevious?: boolean;
-}) {
-  const [number, setNumber] = useState(value);
-  const displayed = useRef(value);
+export function useAnimatedValue(value: number, fromPrevious = false) {
+  const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)",
+  ).matches;
+  const [number, setNumber] = useState(
+    fromPrevious || reduceMotion ? value : 0,
+  );
+  const displayed = useRef(number);
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion:reduce)").matches) {
+    if (reduceMotion) {
       setNumber(value);
       displayed.current = value;
       return;
     }
     let frame: number;
     const start = performance.now();
-    const from = fromPrevious ? displayed.current : 0;
+    const from = displayed.current;
+    if (value === from) return;
     const tick = (now: number) => {
       const p = Math.min(1, (now - start) / 850);
       displayed.current = Math.round(
@@ -27,12 +27,52 @@ export function AnimatedNumber({
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [value, fromPrevious]);
+  }, [value, reduceMotion]);
+  return reduceMotion ? value : number;
+}
+
+export function AnimatedNumber({
+  value,
+  fromPrevious = false,
+}: {
+  value: number;
+  fromPrevious?: boolean;
+}) {
+  const number = useAnimatedValue(value, fromPrevious);
+  return <ScoreNumber value={value} displayed={number} />;
+}
+
+export function ScoreNumber({
+  value,
+  displayed,
+}: {
+  value: number;
+  displayed: number;
+}) {
   return (
     <span>
       <span className="sr-only">{value}</span>
-      <span aria-hidden="true">{number}</span>
+      <span aria-hidden="true">{displayed}</span>
     </span>
+  );
+}
+export function AnimatedProgress({
+  value,
+  max,
+  label,
+}: {
+  value: number;
+  max: number;
+  label: string;
+}) {
+  const displayed = useAnimatedValue(value);
+  return (
+    <progress
+      aria-label={label}
+      aria-valuenow={value}
+      max={max}
+      value={displayed}
+    />
   );
 }
 export function Reveal({

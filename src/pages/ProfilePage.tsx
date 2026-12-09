@@ -2,10 +2,17 @@ import { flushSync } from "react-dom";
 import { useState } from "react";
 import { Download, LogOut, ShieldCheck, Save, Trash2 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import { useDemo } from "../demo/store";
+import { profileInitials, useDemo } from "../demo/store";
 import { useAuthStore } from "../context/authStore";
 import Assessment from "../components/Assessment";
 import { Modal, PageHeading, downloadFile } from "../demo/ui";
+function syncDemoAccount() {
+  const session = useAuthStore.getState();
+  if (session.token === "local-demo" && session.user) {
+    session.updateUser({ ...session.user, name: useDemo.getState().name });
+  }
+}
+
 export default function ProfilePage() {
   const s = useDemo();
   const [assessment, setAssessment] = useState(false);
@@ -24,15 +31,13 @@ export default function ProfilePage() {
       />
       {assessment && <Assessment onClose={() => setAssessment(false)} />}
       <section className="profile-passport">
-        <div className="passport-monogram">
-          {s.name.charAt(0).toUpperCase()}
-        </div>
+        <div className="passport-monogram">{profileInitials(s.name)}</div>
         <div>
           <p className="eyebrow">YOUR SKIN PASSPORT</p>
           <h2>
             {s.skinType} · {s.concerns[0] || "Everyday care"}
           </h2>
-          <p>Thoughtfully personal. Entirely yours.</p>
+          <p>{s.name}</p>
         </div>
         <button
           className="button secondary"
@@ -48,6 +53,7 @@ export default function ProfilePage() {
             e.preventDefault();
             if (!name.trim()) return;
             s.setProfile({ name: name.trim(), skinType, concerns });
+            syncDemoAccount();
             setSaved(true);
           }}
         >
@@ -208,9 +214,11 @@ export default function ProfilePage() {
               className="button danger"
               onClick={() => {
                 s.reset();
-                setName("Alex");
-                setSkinType("Combination");
-                setConcerns(["Hydration", "Uneven texture"]);
+                syncDemoAccount();
+                const defaults = useDemo.getState();
+                setName(defaults.name);
+                setSkinType(defaults.skinType);
+                setConcerns(defaults.concerns);
                 setSaved(false);
                 setReset(false);
               }}

@@ -10,9 +10,30 @@ import {
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import FacialStudio from "../components/FacialStudio";
-import { AnimatedNumber } from "../demo/motion";
+import { AnimatedNumber, ScoreNumber, useAnimatedValue } from "../demo/motion";
 import { useDemo } from "../demo/store";
 import { PageHeading, DemoNotice, downloadFile } from "../demo/ui";
+function ResultMetric({ label, value }: { label: string; value: number }) {
+  const displayed = useAnimatedValue(value);
+  return (
+    <div className="metric">
+      <div>
+        <span>{label}</span>
+        <strong>
+          <ScoreNumber value={value} displayed={displayed} />
+          /100
+        </strong>
+      </div>
+      <progress
+        aria-label={label + " sample score"}
+        aria-valuenow={value}
+        max={100}
+        value={displayed}
+      />
+    </div>
+  );
+}
+
 export default function AnalysisPage() {
   const s = useDemo();
   const [image, setImage] = useState("");
@@ -35,6 +56,14 @@ export default function AnalysisPage() {
       if (url.current) URL.revokeObjectURL(url.current);
     };
   }, []);
+  function clearPhoto() {
+    decodeVersion.current++;
+    if (url.current) URL.revokeObjectURL(url.current);
+    url.current = "";
+    setImage("");
+    setError("");
+    setPhase("ready");
+  }
   async function select(file?: File) {
     setError("");
     if (!file) return;
@@ -165,6 +194,11 @@ export default function AnalysisPage() {
                 }}
               />
             </label>
+            {image && phase !== "running" && (
+              <button type="button" className="text-link" onClick={clearPhoto}>
+                Remove photo
+              </button>
+            )}
             <small>JPG, PNG or WebP · Up to 8 MB</small>
           </div>
           {error && (
@@ -194,15 +228,8 @@ export default function AnalysisPage() {
               className="text-link"
               disabled={phase === "running"}
               onClick={() => {
-                decodeVersion.current++;
-                if (url.current) {
-                  URL.revokeObjectURL(url.current);
-                  url.current = "";
-                }
-                setError("");
+                clearPhoto();
                 setSample(true);
-                setImage("");
-                setPhase("ready");
               }}
             >
               Use sample profile <ArrowRight size={15} />
@@ -237,13 +264,11 @@ export default function AnalysisPage() {
                 ["Texture", 86],
                 ["Balance", 88],
               ].map(([label, value]) => (
-                <div className="metric" key={label}>
-                  <div>
-                    <span>{label}</span>
-                    <strong>{value}/100</strong>
-                  </div>
-                  <progress max={100} value={value} />
-                </div>
+                <ResultMetric
+                  key={label}
+                  label={String(label)}
+                  value={Number(value)}
+                />
               ))}
               <button className="button secondary" onClick={report}>
                 <Download size={16} />
@@ -255,9 +280,15 @@ export default function AnalysisPage() {
             </>
           ) : (
             <>
-              <div className="analysis-face-preview">
-                <FacialStudio compact scanning={phase === "running"} />
-              </div>
+              {phase === "running" ? (
+                <div className="analysis-face-preview">
+                  <FacialStudio compact scanning />
+                </div>
+              ) : (
+                <span className="analysis-ready-icon" aria-hidden="true">
+                  <ScanFace size={32} />
+                </span>
+              )}
               <p className="eyebrow">
                 {phase === "running"
                   ? "PREPARING YOUR EXPERIENCE"

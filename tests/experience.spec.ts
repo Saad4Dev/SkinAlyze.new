@@ -4,7 +4,7 @@ test.beforeEach(async ({ page }) => {
   await page.goto("/login");
   await page.getByRole("button", { name: "Explore demo", exact: true }).click();
   await expect(
-    page.getByRole("heading", { name: "Good to see you, Alex." }),
+    page.getByRole("heading", { name: "Good to see you, Saad." }),
   ).toBeVisible();
 });
 test("face map, staged scan cancellation, and result animation", async ({
@@ -240,6 +240,7 @@ test("existing saved activity is preserved and new preferences survive refresh",
     delete saved.state.preferences;
     delete saved.state.assessmentDraft;
     saved.state.name = "Taylor";
+    saved.version = 1;
     localStorage.setItem("skinalyze-demo-v1", JSON.stringify(saved));
   });
   await page.reload();

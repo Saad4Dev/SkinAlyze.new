@@ -3,7 +3,7 @@ test.beforeEach(async ({ page }) => {
   await page.goto("/login");
   await page.getByRole("button", { name: "Explore demo", exact: true }).click();
   await expect(
-    page.getByRole("heading", { name: "Good to see you, Alex." }),
+    page.getByRole("heading", { name: "Good to see you, Saad." }),
   ).toBeVisible();
 });
 test("all pages load, persist the session, and fit the screen without API calls", async ({
@@ -60,8 +60,8 @@ test("routine, journal, and goals persist", async ({ page }) => {
   );
   await page.goto("/analytics");
   await expect(
-    page.locator(".analytics-stats").getByText("92/100", { exact: true }),
-  ).toBeVisible();
+    page.locator(".analytics-stats .large-number [aria-hidden=true]").first(),
+  ).toHaveText("92");
   const download = page.waitForEvent("download");
   await page.getByRole("button", { name: "Export journal" }).click();
   expect((await download).suggestedFilename()).toBe("SkinAlyze-journal.csv");
@@ -132,15 +132,28 @@ test("upload validation, simulated analysis, report and history", async ({
     buffer: Buffer.from("bad"),
   });
   await expect(page.getByRole("alert")).toContainText("JPG");
-  await page.getByLabel("Upload skin photo").setInputFiles({
+  const photo = {
     name: "photo.png",
     mimeType: "image/png",
     buffer: Buffer.from(
       "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aM1sAAAAASUVORK5CYII=",
       "base64",
     ),
-  });
+  };
+  const upload = page.getByLabel("Upload skin photo");
+  await upload.setInputFiles(photo);
   await expect(page.locator(".photo-preview")).toBeVisible();
+  const preview = page.locator(".photo-preview");
+  const firstPhoto = await preview.getAttribute("src");
+  await upload.setInputFiles({ ...photo, name: "replacement.png" });
+  await expect(preview).not.toHaveAttribute("src", firstPhoto!);
+  await page.getByRole("button", { name: "Remove photo" }).click();
+  await expect(preview).toHaveCount(0);
+  await expect(
+    page.getByRole("button", { name: "Run simulated analysis" }),
+  ).toBeDisabled();
+  await upload.setInputFiles(photo);
+  await expect(preview).toBeVisible();
   await page.getByRole("button", { name: "Run simulated analysis" }).click();
   await expect(
     page.getByText("SIMULATED RESULTS", { exact: true }),
@@ -241,6 +254,6 @@ test("empty states, reset, duplicate dates, invalid photos, and scripted guide",
   ).toBeVisible();
   await page.getByRole("link", { name: "Back to overview" }).click();
   await expect(
-    page.getByRole("heading", { name: "Good to see you, Alex." }),
+    page.getByRole("heading", { name: "Good to see you, Saad." }),
   ).toBeVisible();
 });

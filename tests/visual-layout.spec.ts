@@ -7,7 +7,7 @@ test("unique subject-safe imagery and aligned card rows at mobile tablet and des
   await page.goto("/login");
   await page.getByRole("button", { name: "Explore demo", exact: true }).click();
   await expect(
-    page.getByRole("heading", { name: "Good to see you, Alex." }),
+    page.getByRole("heading", { name: "Good to see you, Saad." }),
   ).toBeVisible();
   for (const width of [320, 375, 390, 430, 768, 1024, 1440, 1920]) {
     await page.setViewportSize({ width, height: 1000 });

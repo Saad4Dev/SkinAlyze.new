@@ -19,7 +19,12 @@ import { useDemo, today, logScore } from "../demo/store";
 import { PageHeading, DemoNotice, SectionLink } from "../demo/ui";
 import FacialStudio from "../components/FacialStudio";
 import Assessment from "../components/Assessment";
-import { AnimatedNumber } from "../demo/motion";
+import {
+  AnimatedNumber,
+  AnimatedProgress,
+  ScoreNumber,
+  useAnimatedValue,
+} from "../demo/motion";
 import { usePreference } from "../demo/preferences";
 import Trend from "../demo/Trend";
 export default function DashboardPage() {
@@ -37,6 +42,7 @@ export default function DashboardPage() {
   );
   const done = products.filter((x) => checked[period + x.id]).length;
   const score = s.logs.length ? logScore(s.logs[0].condition) : 84;
+  const displayedScore = useAnimatedValue(score);
   return (
     <>
       <PageHeading
@@ -87,11 +93,11 @@ export default function DashboardPage() {
           </div>
           <div
             className="score-ring"
-            style={{ "--score": `${score}%` } as CSSProperties}
+            style={{ "--score": `${displayedScore}%` } as CSSProperties}
           >
             <div>
               <strong>
-                <AnimatedNumber value={score} />
+                <ScoreNumber value={score} displayed={displayedScore} />
                 <small>/100</small>
               </strong>
               <span>
@@ -100,7 +106,9 @@ export default function DashboardPage() {
             </div>
           </div>
           <div className="score-caption">
-            <span className="tag">Looking balanced</span>
+            <span className="tag">
+              {s.logs.length ? "From your journal" : "Illustrative baseline"}
+            </span>
             <p>Small steps. A beautiful journey.</p>
           </div>
           <SectionLink to="/analytics">See your insights</SectionLink>
@@ -114,7 +122,7 @@ export default function DashboardPage() {
           <div>
             <small>Journal entries</small>
             <strong>
-              {s.logs.length}
+              <AnimatedNumber value={s.logs.length} />
               <em>days tracked</em>
             </strong>
             <span>Your real demo activity</span>
@@ -127,10 +135,13 @@ export default function DashboardPage() {
           <div>
             <small>Morning routine</small>
             <strong>
-              {
-                s.products.filter((x) => x.active && checked["Morning" + x.id])
-                  .length
-              }
+              <AnimatedNumber
+                value={
+                  s.products.filter(
+                    (x) => x.active && checked["Morning" + x.id],
+                  ).length
+                }
+              />
               <em>/ {s.products.filter((x) => x.active).length} steps</em>
             </strong>
             <span>Make a little time for you</span>
@@ -143,7 +154,9 @@ export default function DashboardPage() {
           <div>
             <small>Skin goals</small>
             <strong>
-              {s.goals.filter((x) => x.current >= x.target).length}
+              <AnimatedNumber
+                value={s.goals.filter((x) => x.current >= x.target).length}
+              />
               <em>/ {s.goals.length} complete</em>
             </strong>
             <span>Progress at your own pace</span>
@@ -156,7 +169,9 @@ export default function DashboardPage() {
           <div>
             <small>Today’s hydration</small>
             <strong>
-              {s.logs.find((x) => x.date === today())?.water || 0}
+              <AnimatedNumber
+                value={s.logs.find((x) => x.date === today())?.water || 0}
+              />
               <em>glasses</em>
             </strong>
             <Link className="text-link" to="/daily-log">
@@ -226,8 +241,8 @@ export default function DashboardPage() {
             ))}
           </div>
           <div className="ritual-progress">
-            <progress
-              aria-label={`${period} ritual completion`}
+            <AnimatedProgress
+              label={`${period} ritual completion`}
               max={Math.max(products.length, 1)}
               value={done}
             />

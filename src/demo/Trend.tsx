@@ -1,10 +1,24 @@
-import { CSSProperties, useId, useState } from "react";
+import { CSSProperties, useEffect, useId, useRef, useState } from "react";
 import { AnimatedNumber } from "./motion";
 import { seedScores, useDemo, logScore } from "./store";
 export default function Trend({ period = 14 }: { period?: number }) {
   const { logs } = useDemo();
   const id = useId();
   const [selected, setSelected] = useState<number | null>(null);
+  const chart = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const element = chart.current;
+    if (!element || !("IntersectionObserver" in window)) return;
+    element.dataset.chartMotion = "waiting";
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        delete element.dataset.chartMotion;
+        observer.disconnect();
+      }
+    });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
   const pointsData = [
     ...seedScores.map((score, i) => ({
       score,
@@ -31,7 +45,7 @@ export default function Trend({ period = 14 }: { period?: number }) {
     .map(({ score }, i) => `${x(i)},${y(score)}`)
     .join(" ");
   return (
-    <div className="trend">
+    <div ref={chart} className="trend">
       <svg
         viewBox="0 0 700 210"
         role="img"
@@ -143,7 +157,8 @@ export default function Trend({ period = 14 }: { period?: number }) {
           type="range"
           min="0"
           max={pointsData.length - 1}
-          value={selected ?? pointsData.length - 1}
+          value={activeIndex}
+          aria-valuetext={`${current.label}, ${current.source}, ${current.score} out of 100`}
           onChange={(e) => setSelected(+e.target.value)}
         />
       </label>

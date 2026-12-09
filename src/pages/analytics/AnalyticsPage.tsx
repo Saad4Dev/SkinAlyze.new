@@ -2,6 +2,7 @@ import { usePreference } from "../../demo/preferences";
 import { Download, CalendarDays, ScanFace, TrendingUp } from "lucide-react";
 import { useDemo, logScore } from "../../demo/store";
 import { PageHeading, DemoNotice, downloadFile } from "../../demo/ui";
+import { AnimatedNumber } from "../../demo/motion";
 import Trend from "../../demo/Trend";
 export default function AnalyticsPage() {
   const s = useDemo();
@@ -46,7 +47,8 @@ export default function AnalyticsPage() {
           {
             icon: TrendingUp,
             title: s.logs.length ? "Journal-based score" : "Sample skin score",
-            value: average + "/100",
+            value: average,
+            suffix: "/100",
             caption: s.logs.length
               ? "A simple mood-based illustration"
               : "Illustrative baseline, not a measurement",
@@ -63,11 +65,14 @@ export default function AnalyticsPage() {
             value: s.analyses.length,
             caption: "Simulated reports explored",
           },
-        ].map(({ icon: Icon, title, value, caption }) => (
+        ].map(({ icon: Icon, title, value, suffix, caption }) => (
           <section className="panel" key={title}>
             <Icon size={22} />
             <p>{title}</p>
-            <strong className="large-number">{value}</strong>
+            <strong className="large-number">
+              <AnimatedNumber value={value} />
+              {suffix}
+            </strong>
             <small className="muted">{caption}</small>
           </section>
         ))}

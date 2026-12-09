@@ -53,7 +53,7 @@ test("keyboard navigation and dialogs remain usable on narrow screens", async ({
   await page.goto("/login");
   await page.getByRole("button", { name: "Explore demo", exact: true }).click();
   await expect(
-    page.getByRole("heading", { name: "Good to see you, Alex." }),
+    page.getByRole("heading", { name: "Good to see you, Saad." }),
   ).toBeVisible();
   await page.getByRole("button", { name: "Open navigation" }).click();
   await expect(
@@ -113,7 +113,7 @@ test("damaged local storage recovers and blocked storage stays usable", async ({
       .getByRole("button", { name: "Explore demo", exact: true })
       .click();
     await expect(
-      page.getByRole("heading", { name: "Good to see you, Alex." }),
+      page.getByRole("heading", { name: "Good to see you, Saad." }),
     ).toBeVisible();
     await context.close();
   }
@@ -130,7 +130,62 @@ test("damaged local storage recovers and blocked storage stays usable", async ({
   await page.goto(baseURL + "/login");
   await page.getByRole("button", { name: "Explore demo", exact: true }).click();
   await expect(
-    page.getByRole("heading", { name: "Good to see you, Alex." }),
+    page.getByRole("heading", { name: "Good to see you, Saad." }),
   ).toBeVisible();
   await context.close();
+});
+
+test("legacy default profile migrates without losing saved preferences", async ({
+  page,
+}) => {
+  await page.goto("/login");
+  await page.evaluate(() => {
+    localStorage.setItem(
+      "skinalyze-demo-v1",
+      JSON.stringify({
+        version: 1,
+        state: {
+          name: "Alex",
+          skinType: "Dry",
+          preferences: { "analytics-period": 7 },
+        },
+      }),
+    );
+    localStorage.setItem(
+      "auth-storage",
+      JSON.stringify({
+        version: 0,
+        state: {
+          user: { id: 1, name: "Alex", email: "" },
+          token: "local-demo",
+          isAuthenticated: true,
+        },
+      }),
+    );
+  });
+  await page.goto("/profile");
+  await expect(page.getByLabel("Your name", { exact: true })).toHaveValue(
+    "Saad Shaikh",
+  );
+  await expect(page.locator(".passport-monogram")).toHaveText("SS");
+  await expect(
+    page.getByRole("combobox", { name: "Skin type", exact: true }),
+  ).toHaveValue("Dry");
+  await page.goto("/analytics");
+  await expect(page.getByLabel("Analytics period")).toHaveValue("7");
+  await page.goto("/");
+  await expect(
+    page.getByRole("heading", { name: "Good to see you, Saad." }),
+  ).toBeVisible();
+
+  await page
+    .locator(".score-card")
+    .getByRole("link", { name: "See your insights" })
+    .click();
+  await expect(
+    page.getByRole("heading", { name: "Your story, a little clearer." }),
+  ).toBeVisible();
+  await expect
+    .poll(() => page.evaluate(() => document.scrollingElement?.scrollTop))
+    .toBe(0);
 });

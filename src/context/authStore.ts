@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
-import { safeStorage } from "../demo/store";
+import { safeStorage, useDemo } from "../demo/store";
 
 interface User {
   id: number;
@@ -30,6 +30,15 @@ export const useAuthStore = create<AuthState>()(
     {
       name: "auth-storage",
       storage: createJSONStorage(() => safeStorage),
+      onRehydrateStorage: () => (state) => {
+        if (
+          state?.token === "local-demo" &&
+          state.user &&
+          state.user.name !== useDemo.getState().name
+        ) {
+          state.updateUser({ ...state.user, name: useDemo.getState().name });
+        }
+      },
     },
   ),
 );

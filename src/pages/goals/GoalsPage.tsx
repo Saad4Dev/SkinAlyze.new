@@ -1,7 +1,33 @@
+import { ScoreNumber, useAnimatedValue } from "../../demo/motion";
 import { useState } from "react";
 import { Plus, Target, Check, Trash2 } from "lucide-react";
 import { useDemo, Goal } from "../../demo/store";
 import { Modal, PageHeading } from "../../demo/ui";
+function GoalProgress({
+  current,
+  target,
+}: {
+  current: number;
+  target: number;
+}) {
+  const displayed = useAnimatedValue(current);
+  return (
+    <>
+      <p>
+        <strong className="goal-number">
+          <ScoreNumber value={current} displayed={displayed} />
+        </strong>{" "}
+        / {target} check-ins
+      </p>
+      <progress
+        aria-label="Goal progress"
+        aria-valuenow={current}
+        max={target}
+        value={displayed}
+      />
+    </>
+  );
+}
 export default function GoalsPage() {
   const s = useDemo();
   const [edit, setEdit] = useState<Goal | null>(null);
@@ -69,11 +95,7 @@ export default function GoalsPage() {
               {g.current >= g.target ? "Completed · Well done!" : "In progress"}
             </span>
             <h2>{g.name}</h2>
-            <p>
-              <strong className="goal-number">{g.current}</strong> / {g.target}{" "}
-              check-ins
-            </p>
-            <progress max={g.target} value={g.current} />
+            <GoalProgress current={g.current} target={g.target} />
             <div className="goal-actions">
               <button
                 className="button primary"

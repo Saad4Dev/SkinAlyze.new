@@ -71,10 +71,21 @@ interface DemoState {
   toggleSaved: (id: string) => void;
   reset: () => void;
 }
+export const DEFAULT_DEMO_NAME = "Saad Shaikh";
+
+export function profileInitials(name: string) {
+  const parts = name.trim().split(/\s+/);
+  return (
+    parts.length > 1
+      ? parts[0][0] + parts[parts.length - 1][0]
+      : parts[0].slice(0, 1)
+  ).toUpperCase();
+}
+
 const initial = () => ({
   preferences: {} as Record<string, string | number>,
   assessmentDraft: null as AssessmentDraft | null,
-  name: "Alex",
+  name: DEFAULT_DEMO_NAME,
   email: "",
   skinType: "Combination",
   concerns: ["Hydration", "Uneven texture"],
@@ -251,7 +262,13 @@ export const useDemo = create<DemoState>()(
     {
       name: "skinalyze-demo-v1",
       storage: createJSONStorage(() => safeStorage),
-      version: 1,
+      version: 2,
+      migrate: (persisted, version) => {
+        const profile = persisted as Partial<DemoState>;
+        return version < 2 && profile.name === "Alex"
+          ? { ...profile, name: DEFAULT_DEMO_NAME }
+          : profile;
+      },
     },
   ),
 );

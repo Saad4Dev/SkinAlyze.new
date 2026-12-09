@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useLayoutEffect, useRef } from "react";
 import { NavLink, Outlet, Link, useLocation } from "react-router-dom";
 import {
   LayoutDashboard,
@@ -18,7 +18,7 @@ import {
 import { Brand } from "./Brand";
 import Walkthrough from "./Walkthrough";
 import { Reveal } from "../demo/motion";
-import { useDemo } from "../demo/store";
+import { profileInitials, useDemo } from "../demo/store";
 const navigation = [
   { to: "/", label: "Overview", icon: LayoutDashboard },
   { to: "/analysis", label: "Skin analysis", icon: ScanFace },
@@ -53,8 +53,20 @@ export default function Layout() {
       previous?.focus();
     };
   }, [open, mobile]);
-  const { name } = useDemo();
+  const name = useDemo((state) => state.name);
+  const workspace = useRef<HTMLDivElement>(null);
+  const main = useRef<HTMLElement>(null);
   const location = useLocation();
+  useLayoutEffect(() => {
+    for (const container of [
+      document.scrollingElement,
+      workspace.current,
+      main.current,
+      sidebar.current,
+    ]) {
+      container?.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    }
+  }, [location.pathname]);
   return (
     <div className="app-shell">
       <a className="skip-link" href="#main">
@@ -146,7 +158,7 @@ export default function Layout() {
             className="user-card"
             onClick={() => setOpen(false)}
           >
-            <span className="avatar">{name.slice(0, 1).toUpperCase()}</span>
+            <span className="avatar">{profileInitials(name)}</span>
             <span>
               <strong>{name}</strong>
               <small>Personal demo workspace</small>
@@ -162,7 +174,7 @@ export default function Layout() {
           onClick={() => setOpen(false)}
         />
       )}
-      <div className="workspace">
+      <div className="workspace" ref={workspace}>
         <header className="topbar">
           <div className="breadcrumb">
             <button
@@ -187,11 +199,11 @@ export default function Layout() {
               className="avatar small"
               aria-label="Open profile"
             >
-              {name.slice(0, 1).toUpperCase()}
+              {profileInitials(name)}
             </Link>
           </div>
         </header>
-        <main id="main" key={location.pathname}>
+        <main ref={main} id="main" key={location.pathname}>
           <Reveal>
             <Outlet />
           </Reveal>

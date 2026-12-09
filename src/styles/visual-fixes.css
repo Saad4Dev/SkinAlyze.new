@@ -660,3 +660,67 @@
     padding: 5px 6px;
   }
 }
+
+.analysis-ready-icon {
+  width: 76px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+  border-radius: 24px;
+  background: #eaf0e2;
+  color: #41634a;
+  margin: 0 auto 20px;
+}
+.analysis-layout .photo-preview {
+  display: block;
+  width: 100%;
+  max-height: min(290px, 42vh);
+  object-fit: contain;
+  background: #e8eddf;
+}
+.profile-passport p,
+.user-card > span:nth-child(2) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.trend[data-chart-motion="waiting"]
+  :is(
+    .trend-line,
+    .trend-area,
+    .trend-data-point,
+    .trend-guide,
+    .trend-cursor
+  ) {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: no-preference) {
+  main > .reveal {
+    animation: workspace-entrance 240ms ease-out both;
+  }
+}
+@keyframes workspace-entrance {
+  from {
+    opacity: 0.75;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 560px) {
+  .auth-story {
+    padding-block: 20px;
+    min-height: 0;
+  }
+  .auth-story > div {
+    margin-block: 22px 155px;
+  }
+  .auth-story > img {
+    height: 155px;
+  }
+  .auth-form {
+    padding-block: 28px;
+  }
+}
