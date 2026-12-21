@@ -26,7 +26,7 @@ Hosted tests require server credentials in `.env.local`. They do not prove deliv
 
 - `src/data/workspace.ts` selects the independent demo or authenticated account store. Account records are held in memory and never cached in localStorage; Supabase persists session credentials only. Guest data uses its own storage key.
 - `src/data/accountStore.ts` queues writes, applies validated results after server confirmation and discards in-flight results after account changes. All existing product, journal, goal, routine, assessment and preference screens use this interface.
-- `api/v1/[...path].ts` routes requests to `server/` modules for authentication, validation, relational data access, image handling and recommendations.
+- `api/index.ts` forwards explicitly rewritten `/api/v1/*` requests to `server/handler.ts`, which routes requests to `server/` modules for authentication, validation, relational data access, image handling and recommendations.
 - `supabase/migrations/` defines profiles, concerns, products, daily logs, goals, goal history, routine completion history, progress reflections, saved guidance, cached recommendations, notifications and bounded request counters.
 - Account dashboards and analytics derive real counts and lifestyle averages from saved history. Guest-only illustrative scores never appear in account dashboards.
 - Recommendations use a replaceable `RecommendationProvider`. The default rules explain their inputs, cache results for up to 24 hours, and refresh after relevant changes. No external AI provider is enabled. Photos are personal references, not inputs to a diagnostic model.

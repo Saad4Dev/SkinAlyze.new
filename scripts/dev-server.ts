@@ -1,6 +1,6 @@
 import { createServer as createHttpServer } from "node:http";
 import { createServer as createViteServer, loadEnv } from "vite";
-import handler from "../api/v1/[...path].js";
+import handler from "../server/handler.js";
 import type { VercelRequest, VercelResponse } from "../server/http.js";
 Object.assign(process.env, loadEnv("development", process.cwd(), ""));
 const vite = await createViteServer({

@@ -4,7 +4,7 @@ import sharp from "sharp";
 import { schemas } from "../../server/validation.js";
 import { rulesProvider, advice } from "../../server/recommendations.js";
 import { validatedImage } from "../../server/images.js";
-import handler from "../../api/v1/[...path].js";
+import handler from "../../server/handler.js";
 import type { VercelRequest, VercelResponse } from "../../server/http.js";
 test("strict validation rejects owner injection, impossible dates, invalid progress and absent image consent", () => {
   const p = {

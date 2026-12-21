@@ -1,21 +1,17 @@
-import type { VercelRequest, VercelResponse } from "../../server/http.js";
+import type { VercelRequest, VercelResponse } from "./http.js";
 import { z } from "zod";
-import { authenticate } from "../../server/auth.js";
-import { checked, HttpError } from "../../server/errors.js";
-import { workspace } from "../../server/workspace.js";
-import {
-  writeResource,
-  removeResource,
-  resourceTables,
-} from "../../server/resources.js";
-import { schemas, id } from "../../server/validation.js";
-import { recommendations, advice } from "../../server/recommendations.js";
+import { authenticate } from "./auth.js";
+import { checked, HttpError } from "./errors.js";
+import { workspace } from "./workspace.js";
+import { writeResource, removeResource, resourceTables } from "./resources.js";
+import { schemas, id } from "./validation.js";
+import { recommendations, advice } from "./recommendations.js";
 import {
   createAnalysis,
   deleteAnalysis,
   signedImage,
   deleteAccount,
-} from "../../server/images.js";
+} from "./images.js";
 export default async function handler(req: VercelRequest, res: VercelResponse) {
   res.setHeader("Cache-Control", "no-store");
   res.setHeader("X-Content-Type-Options", "nosniff");
@@ -36,10 +32,12 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       throw new HttpError(403, "Request origin is not allowed.");
     if (Number(req.headers["content-length"] || 0) > 3_000_000)
       throw new HttpError(413, "Request is too large.");
-    const path = new URL(req.url || "/", "http://localhost").pathname
-      .replace(/^\/api\/v1\/?/, "")
-      .split("/")
-      .filter(Boolean);
+    const parsedUrl = new URL(req.url || "/", "http://localhost");
+    const route =
+      parsedUrl.searchParams.get("route") ||
+      (typeof req.query?.route === "string" ? req.query.route : "") ||
+      parsedUrl.pathname.replace(/^\/api\/v1\/?/, "");
+    const path = route.split("/").filter(Boolean);
     const [resource, key, action] = path;
     if (resource === "health" && req.method === "GET")
       return res.status(200).json({
