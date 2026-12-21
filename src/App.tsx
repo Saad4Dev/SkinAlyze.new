@@ -2,6 +2,9 @@ import { lazy, Suspense, useEffect, Component, ReactNode } from "react";
 import { Routes, Route, Navigate, useLocation, Link } from "react-router-dom";
 import { updatePageMetadata } from "./demo/metadata";
 import { useAuthStore } from "./context/authStore";
+import { useAccountSession } from "./components/AccountSession";
+import { useAccount, loadAccount } from "./data/accountStore";
+import PrivacyPage from "./pages/PrivacyPage";
 import Layout from "./components/Layout";
 const Login = lazy(() => import("./pages/auth/LoginPage"));
 const Dashboard = lazy(() => import("./pages/DashboardPage"));
@@ -43,7 +46,39 @@ class ErrorBoundary extends Component<
 }
 function Protected() {
   const location = useLocation();
-  return useAuthStore((s) => s.isAuthenticated) ? (
+  const auth = useAuthStore();
+  const account = useAccount();
+  if (!auth.ready)
+    return (
+      <div className="loading-screen" role="status">
+        Checking your session…
+      </div>
+    );
+  if (
+    auth.isAuthenticated &&
+    auth.token !== "local-demo" &&
+    (!account.loaded || account.owner !== auth.user?.id)
+  )
+    return (
+      <div className="empty-state">
+        <h1>Opening your workspace</h1>
+        {account.error ? (
+          <>
+            <p role="alert">{account.error}</p>
+            <button
+              className="button primary"
+              onClick={() => void loadAccount(String(auth.user!.id), true)}
+            >
+              Try again
+            </button>
+            <Link to="/login">Back to sign in</Link>
+          </>
+        ) : (
+          <p role="status">Loading your saved records…</p>
+        )}
+      </div>
+    );
+  return auth.isAuthenticated ? (
     <Layout />
   ) : (
     <Navigate
@@ -54,6 +89,7 @@ function Protected() {
   );
 }
 function App() {
+  useAccountSession();
   const location = useLocation();
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -86,8 +122,10 @@ function App() {
         }
       >
         <Routes>
+          <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Login />} />
+          <Route path="/auth/callback" element={<Login />} />
           <Route element={<Protected />}>
             <Route path="/" element={<Dashboard />} />
             <Route path="/analysis" element={<Analysis />} />

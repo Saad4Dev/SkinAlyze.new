@@ -1,8 +1,10 @@
+import AccountControls from "../components/AccountControls";
+import { useIsDemo } from "../data/workspace";
 import { flushSync } from "react-dom";
 import { useState } from "react";
 import { Download, LogOut, ShieldCheck, Save, Trash2 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import { profileInitials, useDemo } from "../demo/store";
+import { profileInitials, useWorkspace as useDemo } from "../data/workspace";
 import { useAuthStore } from "../context/authStore";
 import Assessment from "../components/Assessment";
 import { Modal, PageHeading, downloadFile } from "../demo/ui";
@@ -15,6 +17,7 @@ function syncDemoAccount() {
 
 export default function ProfilePage() {
   const s = useDemo();
+  const isDemo = useIsDemo();
   const [assessment, setAssessment] = useState(false);
   const [name, setName] = useState(s.name);
   const [skinType, setSkinType] = useState(s.skinType);
@@ -58,7 +61,7 @@ export default function ProfilePage() {
           }}
         >
           <h2>Your skin profile</h2>
-          {saved && (
+          {saved && isDemo && (
             <p role="status" className="success">
               Your preferences are saved.
             </p>
@@ -80,12 +83,16 @@ export default function ProfilePage() {
           <label>
             Skin type
             <select
+              required
               value={skinType}
               onChange={(e) => {
                 setSkinType(e.target.value);
                 setSaved(false);
               }}
             >
+              <option value="" disabled>
+                Choose your skin type
+              </option>
               {["Combination", "Dry", "Oily", "Normal", "Sensitive"].map(
                 (t) => (
                   <option key={t}>{t}</option>
@@ -136,62 +143,74 @@ export default function ProfilePage() {
               Personal control.
             </h2>
             <p>
-              Your journal and preferences are saved in this browser. Photos are
-              cleared when you leave the analysis page.
+              {isDemo
+                ? "Your journal and preferences are saved in this browser. Photos are cleared when you leave the analysis page."
+                : "Your account records are stored privately with Supabase. Photos are optional and require explicit consent."}
             </p>
-            <p>Anyone using this browser can access saved entries.</p>
+            <p>
+              {isDemo
+                ? "Anyone using this browser can access saved entries."
+                : "Use Settings to export your records, sign out of all sessions or permanently delete your account."}
+            </p>
           </section>
-          <section className="panel form-stack">
-            <h2>Your data & session</h2>
-            <button
-              className="button secondary"
-              onClick={() =>
-                downloadFile(
-                  "SkinAlyze-local-data.json",
-                  JSON.stringify(
-                    {
-                      profile: {
-                        name: s.name,
-                        skinType: s.skinType,
-                        concerns: s.concerns,
+          {isDemo ? (
+            <section className="panel form-stack">
+              <h2>Your data & session</h2>
+              <button
+                className="button secondary"
+                onClick={() =>
+                  downloadFile(
+                    "SkinAlyze-local-data.json",
+                    JSON.stringify(
+                      {
+                        profile: {
+                          name: s.name,
+                          skinType: s.skinType,
+                          concerns: s.concerns,
+                        },
+                        products: s.products,
+                        logs: s.logs,
+                        goals: s.goals,
+                        analyses: s.analyses,
+                        routineHistory: s.routineHistory,
+                        saved: s.saved,
                       },
-                      products: s.products,
-                      logs: s.logs,
-                      goals: s.goals,
-                      analyses: s.analyses,
-                      routineHistory: s.routineHistory,
-                      saved: s.saved,
-                    },
-                    null,
-                    2,
-                  ),
-                  "application/json",
-                )
-              }
-            >
-              <Download size={16} />
-              Export my data
-            </button>
-            <button className="button secondary" onClick={() => setReset(true)}>
-              <Trash2 size={16} />
-              Reset workspace
-            </button>
-            <button
-              className="text-link"
-              onClick={() => {
-                // Finish the auth guard update before clearing its return route.
-                flushSync(() => useAuthStore.getState().logout());
-                navigate("/login", { replace: true, state: null });
-              }}
-            >
-              <LogOut size={16} />
-              Leave workspace
-            </button>
-            <small className="muted">
-              Leaving keeps your local activity for your next visit. Reset
-              removes it.
-            </small>
-          </section>
+                      null,
+                      2,
+                    ),
+                    "application/json",
+                  )
+                }
+              >
+                <Download size={16} />
+                Export my data
+              </button>
+              <button
+                className="button secondary"
+                onClick={() => setReset(true)}
+              >
+                <Trash2 size={16} />
+                Reset workspace
+              </button>
+              <button
+                className="text-link"
+                onClick={() => {
+                  // Finish the auth guard update before clearing its return route.
+                  flushSync(() => useAuthStore.getState().logout());
+                  navigate("/login", { replace: true, state: null });
+                }}
+              >
+                <LogOut size={16} />
+                Leave workspace
+              </button>
+              <small className="muted">
+                Leaving keeps your local activity for your next visit. Reset
+                removes it.
+              </small>
+            </section>
+          ) : (
+            <AccountControls />
+          )}
         </div>
       </div>
       {reset && (

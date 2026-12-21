@@ -1,19 +1,23 @@
+import AccountAnalytics from "../../components/AccountAnalytics";
+import { useIsDemo } from "../../data/workspace";
 import ActivitySummary from "../../components/ActivitySummary";
 import { Link } from "react-router-dom";
 import { usePreference } from "../../demo/preferences";
 import { Download, CalendarDays, ScanFace, TrendingUp } from "lucide-react";
-import { useDemo, logScore } from "../../demo/store";
+import { useWorkspace as useDemo, logScore } from "../../data/workspace";
 import { PageHeading, downloadFile } from "../../demo/ui";
 import { AnimatedNumber } from "../../demo/motion";
 import Trend from "../../demo/Trend";
 export default function AnalyticsPage() {
   const s = useDemo();
+  const isDemo = useIsDemo();
   const [period, setPeriod] = usePreference("analytics-period", [7, 14], 14);
   const average = s.logs.length
     ? Math.round(
         s.logs.reduce((a, l) => a + logScore(l.condition), 0) / s.logs.length,
       )
     : 84;
+  if (!isDemo) return <AccountAnalytics />;
   return (
     <>
       <PageHeading

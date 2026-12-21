@@ -1,5 +1,7 @@
+import { useIsDemo } from "../data/workspace";
+import { useAccount } from "../data/accountStore";
 import { usePreference } from "../demo/preferences";
-import { logScore, today, useDemo } from "../demo/store";
+import { logScore, today, useWorkspace as useDemo } from "../data/workspace";
 import { AnimatedNumber, AnimatedProgress } from "../demo/motion";
 
 function dateKey(daysAgo: number) {
@@ -19,6 +21,8 @@ function average(scores: number[]) {
 }
 
 export default function ActivitySummary() {
+  const isDemo = useIsDemo();
+  const photos = useAccount((s) => s.photos);
   const { logs, routineHistory, routineDate, routine, analyses } = useDemo();
   const [period, setPeriod] = usePreference("activity-period", [7, 30], 7);
   const from = dateKey(period - 1);
@@ -46,7 +50,7 @@ export default function ActivitySummary() {
   const activeDays = Object.entries(tracked).filter(
     ([date, count]) => date >= from && date <= until && count > 0,
   ).length;
-  const recentReports = analyses.filter((report) => {
+  const recentReports = (isDemo ? analyses : photos).filter((report) => {
     const d = new Date(report.date);
     return (
       d >= new Date(from + "T00:00") && d < new Date(dateKey(-1) + "T00:00")
@@ -86,9 +90,11 @@ export default function ActivitySummary() {
             value={currentLogs.length}
           />
           <p>
-            {difference === null
-              ? "Log in both periods to compare journal scores."
-              : `${difference > 0 ? "+" : ""}${difference} points vs. the previous period (illustrative journal score).`}
+            {!isDemo
+              ? `${currentLogs.length} check-ins in this period; ${previousLogs.length} in the previous period.`
+              : difference === null
+                ? "Log in both periods to compare journal scores."
+                : `${difference > 0 ? "+" : ""}${difference} points vs. the previous period (illustrative journal score).`}
           </p>
         </div>
         <div>
@@ -107,14 +113,16 @@ export default function ActivitySummary() {
           </p>
         </div>
         <div>
-          <h3>Sample reports</h3>
+          <h3>{isDemo ? "Sample reports" : "Saved reflections"}</h3>
           <strong>
             <AnimatedNumber value={recentReports.length} />
           </strong>
           <p>
             {recentReports.length
               ? `Most recent · ${new Date(recentReports[0].date).toLocaleDateString()}`
-              : "Run a sample analysis to start your report history."}
+              : isDemo
+                ? "Run a sample analysis to start your report history."
+                : "Save a reflection to start your progress history."}
           </p>
         </div>
       </div>

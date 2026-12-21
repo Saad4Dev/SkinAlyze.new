@@ -1,6 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 export default defineConfig({
   testDir: "./tests",
+  testMatch: "**/*.spec.ts",
   webServer: process.env.PLAYWRIGHT_BASE_URL
     ? undefined
     : {

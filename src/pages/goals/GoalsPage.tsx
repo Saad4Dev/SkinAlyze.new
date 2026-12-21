@@ -1,7 +1,9 @@
+import GoalHistory from "../../components/GoalHistory";
+import { useIsDemo } from "../../data/workspace";
 import { ScoreNumber, useAnimatedValue } from "../../demo/motion";
 import { useState } from "react";
 import { Plus, Target, Check, Trash2 } from "lucide-react";
-import { useDemo, Goal } from "../../demo/store";
+import { useWorkspace as useDemo, Goal } from "../../data/workspace";
 import { Modal, PageHeading } from "../../demo/ui";
 function GoalProgress({
   current,
@@ -30,6 +32,7 @@ function GoalProgress({
 }
 export default function GoalsPage() {
   const s = useDemo();
+  const isDemo = useIsDemo();
   const [edit, setEdit] = useState<Goal | null>(null);
   const [remove, setRemove] = useState<Goal | null>(null);
   return (
@@ -96,6 +99,10 @@ export default function GoalsPage() {
             </span>
             <h2>{g.name}</h2>
             <GoalProgress current={g.current} target={g.target} />
+            <button className="text-link" onClick={() => setEdit(g)}>
+              Edit goal
+            </button>
+            {!isDemo && <GoalHistory key={g.id + g.current} id={g.id} />}
             <div className="goal-actions">
               <button
                 className="button primary"
@@ -148,7 +155,7 @@ export default function GoalsPage() {
               What would you like to work on?
               <input
                 required
-                maxLength={120}
+                maxLength={100}
                 placeholder="Wear sunscreen every morning"
                 pattern={".*\\S.*"}
                 title="Enter at least one non-space character"
@@ -161,14 +168,16 @@ export default function GoalsPage() {
               <input
                 type="number"
                 required
-                min={1}
+                min={Math.max(1, edit.current)}
                 max={365}
                 value={edit.target}
                 onChange={(e) => setEdit({ ...edit, target: +e.target.value })}
               />
             </label>
             <button className="button primary" type="submit">
-              Create goal
+              {s.goals.some((g) => g.id === edit.id)
+                ? "Save goal"
+                : "Create goal"}
             </button>
           </form>
         </Modal>

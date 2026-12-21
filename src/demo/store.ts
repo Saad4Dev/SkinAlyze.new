@@ -43,7 +43,7 @@ export interface AssessmentDraft {
   skinType: string;
   concerns: string[];
 }
-interface DemoState {
+export interface DemoState {
   preferences: Record<string, string | number>;
   setPreference: (key: string, value: string | number) => void;
   assessmentDraft: AssessmentDraft | null;
@@ -66,6 +66,7 @@ interface DemoState {
   saveProduct: (p: Product) => void;
   removeProduct: (id: string) => void;
   saveLog: (l: Log) => void;
+  removeLog: (date: string) => void;
   saveGoal: (g: Goal) => void;
   removeGoal: (id: string) => void;
   addAnalysis: () => void;
@@ -227,6 +228,7 @@ export const useDemo = create<DemoState>()(
             b.date.localeCompare(a.date),
           ),
         })),
+      removeLog: (date) => set((s) => ({ logs: s.logs.filter(l => l.date !== date) })),
       saveGoal: (g) =>
         set((s) => ({
           goals: s.goals.some((x) => x.id === g.id)

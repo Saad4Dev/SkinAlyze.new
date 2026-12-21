@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Plus, Pencil, Trash2, FlaskConical, Search } from "lucide-react";
-import { useDemo, Product, today } from "../../demo/store";
+import { useWorkspace as useDemo, Product, today } from "../../data/workspace";
 import { Modal, PageHeading } from "../../demo/ui";
 const categories = [
   "Cleanser",

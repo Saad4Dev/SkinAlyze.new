@@ -1,9 +1,11 @@
+import { useIsDemo } from "../../data/workspace";
 import { useState } from "react";
 import { CheckCircle2, Save, Droplets, Moon } from "lucide-react";
-import { useDemo, today, Log } from "../../demo/store";
+import { useWorkspace as useDemo, today, Log } from "../../data/workspace";
 import { PageHeading } from "../../demo/ui";
 export default function DailyLogPage() {
   const s = useDemo();
+  const isDemo = useIsDemo();
   const blank: Log = {
     date: today(),
     condition: "Balanced",
@@ -84,7 +86,7 @@ export default function DailyLogPage() {
             setSaved(true);
           }}
         >
-          {saved && (
+          {saved && isDemo && (
             <p role="status" className="success">
               <CheckCircle2 size={18} />
               Your check-in is saved on this device.
@@ -190,6 +192,21 @@ export default function DailyLogPage() {
             <Save size={17} />
             Save daily check-in
           </button>
+          {s.logs.some((l) => l.date === form.date) && (
+            <button
+              type="button"
+              className="button danger"
+              onClick={() => {
+                if (window.confirm("Permanently delete this journal entry?")) {
+                  s.removeLog(form.date);
+                  setForm({ ...blank, date: form.date });
+                  setSaved(false);
+                }
+              }}
+            >
+              Delete this check-in
+            </button>
+          )}
           <small className="muted">
             Saving the same date updates your existing check-in.
           </small>

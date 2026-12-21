@@ -1,7 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { ArrowLeft, ArrowRight, Check, Droplets, Sparkles } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import { useDemo } from "../demo/store";
+import { useWorkspace as useDemo } from "../data/workspace";
 import { Modal } from "../demo/ui";
 const skinTypes = [
   ["Combination", "A little oily here, a little dry there"],
@@ -137,7 +137,7 @@ export default function Assessment({ onClose }: { onClose: () => void }) {
           Back
         </button>
         {step < 2 ? (
-          <button className="button primary" onClick={() => save(step + 1)}>
+          <button className="button primary" disabled={step === 0 && !skinType} onClick={() => save(step + 1)}>
             Continue
             <ArrowRight size={16} />
           </button>

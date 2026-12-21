@@ -6,23 +6,29 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
-    "build": "tsc && vite build",
+    "build": "tsc && tsc -p tsconfig.server.json && vite build",
     "lint": "eslint src --ext ts,tsx --max-warnings 0",
     "preview": "vite preview --host 0.0.0.0",
-    "test": "playwright test"
+    "test": "playwright test",
+    "test:server": "tsx --test tests/server/*.test.ts",
+    "dev:full": "tsx watch scripts/dev-server.ts"
   },
   "dependencies": {
-    "axios": "^1.6.5",
+    "@supabase/supabase-js": "^2.121.0",
     "lucide-react": "^0.303.0",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-router-dom": "^7.18.7",
+    "sharp": "^0.35.6",
+    "zod": "^4.6.7",
     "zustand": "^4.4.7"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
+    "@electric-sql/pglite": "^0.6.4",
     "@eslint/js": "^9.39.5",
     "@playwright/test": "^1.58.0",
+    "@types/node": "^26.6.12",
     "@types/react": "^18.2.48",
     "@types/react-dom": "^18.2.18",
     "@typescript-eslint/eslint-plugin": "^8.74.0",
@@ -36,6 +42,7 @@
     "postcss": "^8.4.33",
     "prettier": "^3.10.2",
     "tailwindcss": "^3.4.1",
+    "tsx": "^4.23.16",
     "typescript": "^5.3.3",
     "vite": "^6.4.1"
   }

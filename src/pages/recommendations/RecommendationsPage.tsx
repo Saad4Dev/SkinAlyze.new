@@ -1,11 +1,16 @@
+import PersonalGuidance from "../../components/PersonalGuidance";
+import { useIsDemo } from "../../data/workspace";
+import { accountRequest } from "../../data/accountStore";
 import { useState } from "react";
 import { Bookmark, Check, Sun, Moon, Sparkles, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { usePreference } from "../../demo/preferences";
-import { useDemo } from "../../demo/store";
+import { useWorkspace as useDemo } from "../../data/workspace";
 import { PageHeading } from "../../demo/ui";
 export default function RecommendationsPage() {
   const s = useDemo();
+  const isDemo = useIsDemo();
+  const [asking, setAsking] = useState(false);
   const [filter, setFilter] = usePreference(
     "care-filter",
     ["All", "Hydration", "Daily protection", "Gentle cleanse"],
@@ -13,7 +18,25 @@ export default function RecommendationsPage() {
   );
   const [question, setQuestion] = useState("");
   const [answer, setAnswer] = useState("");
-  function ask() {
+  async function ask() {
+    if (!isDemo) {
+      setAsking(true);
+      try {
+        const data = await accountRequest<{ advice: string }>("advice", {
+          method: "POST",
+          body: JSON.stringify({ question }),
+        });
+        setAnswer(data.advice);
+      } catch (e) {
+        setAnswer(
+          e instanceof Error ? e.message : "Your care guide is unavailable.",
+        );
+      } finally {
+        setAsking(false);
+      }
+      return;
+    }
+
     const q = question.toLowerCase();
     setAnswer(
       /pain|bleed|mole|cancer|rash|diagnos/.test(q)
@@ -128,7 +151,7 @@ export default function RecommendationsPage() {
       <PageHeading
         eyebrow="CARE THAT FEELS LIKE YOU"
         title="A little guidance. A little glow."
-        description={`An illustrative routine inspired by your ${s.skinType.toLowerCase()} profile.`}
+        description={`${isDemo ? "An illustrative routine" : "Care guidance"} inspired by your ${s.skinType.toLowerCase() || "personal"} profile.`}
         action={
           <Link className="button secondary" to="/profile">
             Refine skin profile
@@ -136,6 +159,7 @@ export default function RecommendationsPage() {
           </Link>
         }
       />
+      {!isDemo && <PersonalGuidance />}
       <section className="recommendation-banner">
         <Sparkles size={28} />
         <div>
@@ -233,96 +257,98 @@ export default function RecommendationsPage() {
           </Link>
         </section>
       </div>
-      <section className="recommendation-shelf">
-        <div className="section-title">
-          <div>
-            <p className="eyebrow">THE EVERYDAY EDIT</p>
-            <h2>A few thoughtful essentials.</h2>
+      {isDemo && (
+        <section className="recommendation-shelf">
+          <div className="section-title">
+            <div>
+              <p className="eyebrow">THE EVERYDAY EDIT</p>
+              <h2>A few thoughtful essentials.</h2>
+            </div>
+            <span className="muted">Illustrative product concepts</span>
           </div>
-          <span className="muted">Illustrative product concepts</span>
-        </div>
-        <div
-          className="care-filters"
-          role="group"
-          aria-label="Filter care essentials"
-        >
-          {["All", "Hydration", "Daily protection", "Gentle cleanse"].map(
-            (f) => (
-              <button
-                key={f}
-                aria-pressed={filter === f}
-                className={filter === f ? "selected" : ""}
-                onClick={() => setFilter(f)}
-              >
-                {f}
-              </button>
-            ),
-          )}
-        </div>
-        <div className="three-col care-products">
-          {productIdeas
-            .filter((p) => filter === "All" || p.focus === filter)
-            .map((p) => (
-              <article key={p.id} className="panel care-product">
-                <div className="care-product-image">
-                  <img
-                    src={`/images/${p.image}.webp`}
-                    alt={p.alt}
-                    width="900"
-                    height="600"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <span>{p.focus}</span>
-                </div>
-                <p className="eyebrow">
-                  {p.type.toUpperCase()} · SAMPLE CONCEPT
-                </p>
-                <h3>{p.name}</h3>
-                <details>
-                  <summary>
-                    Why this essential? <span>+</span>
-                  </summary>
-                  <p>{p.note}</p>
-                  <p>
-                    <strong>Ingredient inspiration:</strong> {p.ingredients}.{" "}
-                    {p.benefit}
-                  </p>
-                  <p>
-                    <strong>How to use:</strong> {p.usage}
-                  </p>
-                </details>
+          <div
+            className="care-filters"
+            role="group"
+            aria-label="Filter care essentials"
+          >
+            {["All", "Hydration", "Daily protection", "Gentle cleanse"].map(
+              (f) => (
                 <button
-                  className="button secondary"
-                  disabled={s.products.some((x) => x.id === p.id)}
-                  onClick={() =>
-                    s.saveProduct({
-                      id: p.id,
-                      name: p.name,
-                      brand: "Sample collection",
-                      category: p.type,
-                      ingredients: p.ingredients,
-                      active: true,
-                      notes: p.note,
-                    })
-                  }
+                  key={f}
+                  aria-pressed={filter === f}
+                  className={filter === f ? "selected" : ""}
+                  onClick={() => setFilter(f)}
                 >
-                  {s.products.some((x) => x.id === p.id) ? (
-                    <>
-                      <Check size={15} />
-                      On your shelf
-                    </>
-                  ) : (
-                    <>
-                      Add to my shelf
-                      <ArrowRight size={15} />
-                    </>
-                  )}
+                  {f}
                 </button>
-              </article>
-            ))}
-        </div>
-      </section>
+              ),
+            )}
+          </div>
+          <div className="three-col care-products">
+            {productIdeas
+              .filter((p) => filter === "All" || p.focus === filter)
+              .map((p) => (
+                <article key={p.id} className="panel care-product">
+                  <div className="care-product-image">
+                    <img
+                      src={`/images/${p.image}.webp`}
+                      alt={p.alt}
+                      width="900"
+                      height="600"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span>{p.focus}</span>
+                  </div>
+                  <p className="eyebrow">
+                    {p.type.toUpperCase()} · SAMPLE CONCEPT
+                  </p>
+                  <h3>{p.name}</h3>
+                  <details>
+                    <summary>
+                      Why this essential? <span>+</span>
+                    </summary>
+                    <p>{p.note}</p>
+                    <p>
+                      <strong>Ingredient inspiration:</strong> {p.ingredients}.{" "}
+                      {p.benefit}
+                    </p>
+                    <p>
+                      <strong>How to use:</strong> {p.usage}
+                    </p>
+                  </details>
+                  <button
+                    className="button secondary"
+                    disabled={s.products.some((x) => x.id === p.id)}
+                    onClick={() =>
+                      s.saveProduct({
+                        id: p.id,
+                        name: p.name,
+                        brand: "Sample collection",
+                        category: p.type,
+                        ingredients: p.ingredients,
+                        active: true,
+                        notes: p.note,
+                      })
+                    }
+                  >
+                    {s.products.some((x) => x.id === p.id) ? (
+                      <>
+                        <Check size={15} />
+                        On your shelf
+                      </>
+                    ) : (
+                      <>
+                        Add to my shelf
+                        <ArrowRight size={15} />
+                      </>
+                    )}
+                  </button>
+                </article>
+              ))}
+          </div>
+        </section>
+      )}
       <section className="panel skin-type-guide">
         <div className="section-title">
           <div>
@@ -380,7 +406,7 @@ export default function RecommendationsPage() {
           className="form-stack"
           onSubmit={(e) => {
             e.preventDefault();
-            ask();
+            void ask();
           }}
         >
           <label>
@@ -393,8 +419,8 @@ export default function RecommendationsPage() {
               placeholder="How can I keep my routine simple?"
             />
           </label>
-          <button className="button secondary" type="submit">
-            Get a skincare tip
+          <button className="button secondary" type="submit" disabled={asking}>
+            {asking ? "Preparing…" : "Get a skincare tip"}
             <ArrowRight size={16} />
           </button>
         </form>

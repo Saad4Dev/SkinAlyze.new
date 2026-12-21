@@ -1,4 +1,4 @@
-import { useDemo } from "./store";
+import { useWorkspace as useDemo } from "../data/workspace";
 /** Keep small UI preferences in the same resettable, local-only demo state. */
 export function usePreference<T extends string | number>(
   key: string,

@@ -1,8 +1,13 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate, Link, useLocation } from "react-router-dom";
 import { ArrowRight, Leaf, ShieldCheck } from "lucide-react";
 import { useDemo } from "../../demo/store";
 import { useAuthStore } from "../../context/authStore";
+import {
+  supabase,
+  emailAuthEnabled,
+  googleAuthEnabled,
+} from "../../lib/supabase";
 import WelcomeFeatures from "../../components/WelcomeFeatures";
 import { Brand } from "../../components/Brand";
 export default function LoginPage() {
@@ -10,6 +15,87 @@ export default function LoginPage() {
   const location = useLocation();
   const s = useDemo();
   const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [consent, setConsent] = useState(false);
+  const [pending, setPending] = useState(false);
+  const [feedback, setFeedback] = useState("");
+  const [error, setError] = useState(
+    new URLSearchParams(location.search).get("error_description") || "",
+  );
+  const auth = useAuthStore();
+  useEffect(() => {
+    if (
+      auth.ready &&
+      auth.isAuthenticated &&
+      auth.token !== "local-demo" &&
+      !auth.recovering
+    )
+      navigate("/", { replace: true });
+  }, [auth.ready, auth.isAuthenticated, auth.token, auth.recovering, navigate]);
+  async function submit(recover = false) {
+    if (!supabase) return;
+    setPending(true);
+    setError("");
+    setFeedback("");
+    try {
+      if (auth.recovering) {
+        const { error } = await supabase.auth.updateUser({ password });
+        if (error) throw error;
+        useAuthStore.setState({ recovering: false });
+        setFeedback("Password updated.");
+        navigate("/", { replace: true });
+      } else if (recover) {
+        const { error } = await supabase.auth.resetPasswordForEmail(email, {
+          redirectTo: window.location.origin + "/auth/callback",
+        });
+        if (error) throw error;
+        setFeedback(
+          "If this address is registered, check your email for recovery instructions. Open the link in this browser.",
+        );
+      } else if (register) {
+        if (!consent)
+          throw new Error("Please read and accept the privacy information.");
+        const { data, error } = await supabase.auth.signUp({
+          email,
+          password,
+          options: {
+            data: { name: name.trim(), consent_version: "2026-12-21" },
+            emailRedirectTo: window.location.origin + "/auth/callback",
+          },
+        });
+        if (error) throw error;
+        setFeedback(
+          data.session
+            ? "Your account is ready."
+            : "Check your email to verify your address, then sign in.",
+        );
+      } else {
+        const { error } = await supabase.auth.signInWithPassword({
+          email,
+          password,
+        });
+        if (error) throw error;
+      }
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Sign-in failed. Try again.");
+    } finally {
+      setPending(false);
+    }
+  }
+  async function google() {
+    if (!supabase || !consent) return;
+    setPending(true);
+    setError("");
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: { redirectTo: window.location.origin + "/auth/callback" },
+    });
+    if (error) {
+      setError(error.message);
+      setPending(false);
+    }
+  }
   const register = location.pathname === "/register";
   function enter(personal = false) {
     if (personal) s.setProfile({ name: name.trim() || s.name });
@@ -82,7 +168,118 @@ export default function LoginPage() {
               Explore preview
               <ArrowRight size={18} />
             </button>
-            <div className="divider">OR MAKE IT PERSONAL</div>
+            <div className="divider">YOUR PRIVATE ACCOUNT</div>
+            <form
+              className="form-stack"
+              onSubmit={(e) => {
+                e.preventDefault();
+                void submit();
+              }}
+            >
+              {register && (
+                <label>
+                  Your name
+                  <input
+                    required
+                    maxLength={60}
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                    autoComplete="name"
+                  />
+                </label>
+              )}
+              {!auth.recovering && (
+                <label>
+                  Email address
+                  <input
+                    type="email"
+                    required
+                    autoComplete="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                  />
+                </label>
+              )}
+              <label>
+                {auth.recovering ? "New password" : "Password"}
+                <input
+                  type="password"
+                  required
+                  minLength={10}
+                  maxLength={128}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  autoComplete={
+                    register || auth.recovering
+                      ? "new-password"
+                      : "current-password"
+                  }
+                />
+              </label>
+              <label className="consent-control">
+                <input
+                  type="checkbox"
+                  checked={consent}
+                  required={register}
+                  onChange={(e) => setConsent(e.target.checked)}
+                />
+                I have read the <Link to="/privacy">privacy information</Link>{" "}
+                and consent to storing my skincare and lifestyle information.
+                Photos require separate consent.
+              </label>
+              {error && (
+                <p role="alert" className="error">
+                  {error}
+                </p>
+              )}
+              {feedback && (
+                <p role="status" className="success">
+                  {feedback}
+                </p>
+              )}
+              <button
+                className="button primary full-width"
+                disabled={
+                  pending || !supabase || (register && !emailAuthEnabled)
+                }
+              >
+                {pending
+                  ? "Please wait…"
+                  : auth.recovering
+                    ? "Update password"
+                    : register
+                      ? "Create account"
+                      : "Sign in"}
+              </button>
+              {!register && !auth.recovering && (
+                <button
+                  type="button"
+                  className="text-link"
+                  disabled={pending || !emailAuthEnabled || !email}
+                  onClick={() => void submit(true)}
+                >
+                  Forgot password?
+                </button>
+              )}
+              <button
+                type="button"
+                className="button secondary"
+                disabled={
+                  pending || !googleAuthEnabled || !supabase || !consent
+                }
+                onClick={() => void google()}
+              >
+                Continue with Google
+              </button>
+            </form>
+            {(!supabase || !emailAuthEnabled || !googleAuthEnabled) && (
+              <p className="muted" role="status">
+                {!supabase
+                  ? "Account services are being configured. The guest preview is available."
+                  : "New registrations, email recovery or Google sign-in may be unavailable until provider setup is complete. Existing verified accounts can sign in."}
+              </p>
+            )}
+            <div className="divider">OR PERSONALISE YOUR GUEST PREVIEW</div>
             <form
               className="form-stack"
               onSubmit={(e) => {
@@ -109,7 +306,8 @@ export default function LoginPage() {
             </form>
             <p className="privacy-note">
               <ShieldCheck size={17} />
-              No account required. Your data stays on this device.
+              Guest preview stays on this device. Account data is stored
+              privately with Supabase.
             </p>
             <p className="auth-bottom">
               {register ? "Already explored?" : "New to thoughtful skincare?"}{" "}

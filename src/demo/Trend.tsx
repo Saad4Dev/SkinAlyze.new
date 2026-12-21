@@ -1,6 +1,6 @@
 import { CSSProperties, useEffect, useId, useRef, useState } from "react";
 import { AnimatedNumber } from "./motion";
-import { seedScores, useDemo, logScore } from "./store";
+import { seedScores, useWorkspace as useDemo, logScore } from "../data/workspace";
 export default function Trend({ period = 14 }: { period?: number }) {
   const { logs } = useDemo();
   const id = useId();

@@ -1,82 +1,73 @@
 # SkinAlyze
 
-A premium, responsive skincare workspace built from the newly attached React/TypeScript frontend. The default application is a complete, backend-independent demo.
+A React/TypeScript skincare journal with a Vercel Node.js API and Supabase PostgreSQL, Auth and private Storage. The optional guest preview remains browser-local and is never imported into real accounts.
 
-## Run locally
+Production: https://skinalyzenew.vercel.app/
+Repository: https://github.com/Saad4Dev/SkinAlyze.new
+Existing Vercel project: `saad4devs-projects/skinalyze.new`
+Supabase project: `ngtnegpnmbixnlnqqhzg` (`ap-south-1`)
 
-Use Node.js 24+ and npm.
+## Local development
 
-```sh
-npm ci
-npm run dev
-```
-
-The development server runs at http://localhost:3000. Choose **Explore demo**, or create a named local profile. No password, API key, or backend is required.
-
-## Production & validation
+Use Node.js 22+ and `npm ci`. Copy `.env.example` to `.env.local` and configure the keys privately. Never commit `.env.local`. Start `npm run dev:full` for the frontend and Node API at http://localhost:5173. `npm run dev` starts a frontend-only guest preview at http://localhost:3000.
 
 ```sh
-npm run lint
 npm run build
-npx playwright install chromium
+npm run lint
+npm run test:server
 npm test
-npm run preview
+# Opt-in hosted integration tests create and remove disposable confirmed test users:
+RUN_LIVE_TESTS=true PLAYWRIGHT_BASE_URL=http://localhost:5173 npx playwright test tests/live-account.spec.ts --workers=1
 ```
 
-Playwright tests cover desktop and mobile navigation, local persistence, routine checklists, journal upserts, product CRUD and filtering, goal progress, profile changes, recommendations, image validation, simulated reports/downloads, reset, unknown routes, and automated WCAG A/AA checks. Tests automatically start the production preview when port 3000 is free. To test an existing deployment, set `PLAYWRIGHT_BASE_URL=https://your-production-domain` before `npm test`.
+Hosted tests require server credentials in `.env.local`. They do not prove delivery of verification/recovery emails: their test accounts are admin-confirmed. Browser traces can contain test credentials and must stay private; test output directories are excluded from Git. The second browser context tests separate session storage, not a physical second device.
 
-Launch regression checks also cover direct-link entry and refresh, sign-out/re-entry, dialog keyboard focus, damaged or blocked localStorage, crawler-visible sharing metadata, and image/card layout at 320, 375, 390, 430, 768, 1024, 1440 and 1920 pixels. These are Chromium desktop and mobile emulations, not physical-device certification.
+## Architecture
 
-GitHub Actions runs lint, the TypeScript/production build, and both browser test projects on pushes to `main` and pull requests.
+- `src/data/workspace.ts` selects the independent demo or authenticated account store. Account records are held in memory and never cached in localStorage; Supabase persists session credentials only. Guest data uses its own storage key.
+- `src/data/accountStore.ts` queues writes, applies validated results after server confirmation and discards in-flight results after account changes. All existing product, journal, goal, routine, assessment and preference screens use this interface.
+- `api/v1/[...path].ts` routes requests to `server/` modules for authentication, validation, relational data access, image handling and recommendations.
+- `supabase/migrations/` defines profiles, concerns, products, daily logs, goals, goal history, routine completion history, progress reflections, saved guidance, cached recommendations, notifications and bounded request counters.
+- Account dashboards and analytics derive real counts and lifestyle averages from saved history. Guest-only illustrative scores never appear in account dashboards.
+- Recommendations use a replaceable `RecommendationProvider`. The default rules explain their inputs, cache results for up to 24 hours, and refresh after relevant changes. No external AI provider is enabled. Photos are personal references, not inputs to a diagnostic model.
 
-## Workflows
+## API
 
-- **Overview:** actual demo activity, illustrative skin-score baseline, trend chart, morning/evening product checklists, and quick actions. Checklists reset on a new local calendar day.
-- **Skin analysis:** JPG/PNG/WebP selection and drag/drop, 8 MB limit, decoding validation, sample profile, simulated loading, fixed sample report, analysis history, and downloadable report.
-- **Daily journal:** editable date-based entries with skin condition, water, sleep, stress, diet, and personal notes. Saving the same date updates the entry.
-- **Product shelf:** add, edit, search, filter, pause/reactivate, and remove products; retain brands, ingredients, start dates, usage frequency, and notes.
-- **Insights:** illustrative score chart augmented by journal values, actual tracked-day counts, lifestyle averages, and CSV export.
-- **Goals:** custom goals, incremental progress, undo, completion state, and confirmed removal.
-- **For you:** four-week morning/evening routine templates, skin-type variations, saved care notes, and scripted educational responses.
-- **Profile:** name, skin type, concerns, JSON export, confirmed reset, and local session logout.
+All routes except `GET /api/v1/health` require a Supabase bearer token validated with `auth.getUser()`. Request bodies are strictly validated; ownership always comes from the verified session. RLS remains effective for direct Data API access.
 
-## Demo boundaries & privacy
+| Route | Methods | Purpose |
+| --- | --- | --- |
+| `/api/v1/workspace` | GET | Bounded account snapshot; optional `date=YYYY-MM-DD` for the local routine day |
+| `/api/v1/profile` | PUT | Name, skin type and concerns, in one database transaction |
+| `/api/v1/preferences` | PUT | Atomic preference update |
+| `/api/v1/assessment` | PUT | Save or clear onboarding draft |
+| `/api/v1/products`, `/logs`, `/goals` | GET, PUT | List or create/update owned records |
+| `/api/v1/products/:id`, `/logs/:date`, `/goals/:id` | GET, DELETE | Read/delete owned records |
+| `/api/v1/goals/:id/progress` | GET | Actual progress history recorded by database trigger |
+| `/api/v1/routine` | GET, PUT | Daily morning/evening completion records |
+| `/api/v1/saved` | GET, PUT | Saved recommendation identifiers |
+| `/api/v1/notifications` | GET, PUT | List or mark read/unread |
+| `/api/v1/notifications/:id` | DELETE | Dismiss notification |
+| `/api/v1/recommendations` | GET | Cached personalised rule-based guidance |
+| `/api/v1/advice` | POST | Bounded educational response, explicitly not AI |
+| `/api/v1/analyses` | POST | Consented reflection, optional private image, saved rule guidance |
+| `/api/v1/analyses/:id/image` | GET | Owner-checked image URL valid for 60 seconds |
+| `/api/v1/analyses/:id` | DELETE | Remove photo and associated reflection/guidance |
+| `/api/v1/export` | GET | Account JSON export, including history and consent metadata |
+| `/api/v1/account` | DELETE | Permanent account/data/photo deletion; recent login and typed confirmation required |
 
-All scores, reports, and recommendations are illustrative. No AI model evaluates photos. The sample analysis always uses the same scores; the journal chart maps self-reported conditions to example values. This product does not diagnose or assess medical conditions.
+## Security and free limits
 
-Photos stay in browser memory, are never uploaded, and disappear when the page is refreshed. Only report dates/sample scores are saved. Journal, profile, product, goal, and routine data are stored in this browser's localStorage. Anyone sharing the browser can access that data; this is not secure account authentication or encrypted medical storage. No real passwords, payments, external tracking, remote fonts, or external image services are used. When browser storage is restricted, the session remains usable in memory but changes cannot survive a reload.
+RLS protects every application table. Composite owner/record foreign keys prevent cross-account references. Fixed-search-path functions, strict schema validation, database constraints, private buckets and no public storage policies protect data. The service secret is used only for validated image operations and account deletion; it never enters the browser build. No request bodies, tokens or personal records are logged by application code.
 
-Sample product names are examples for demonstrating the shelf, not endorsements or a medical prescription. Consult a qualified professional about persistent or concerning skin changes.
+Photos require explicit per-upload consent, verified bytes, full decoding and metadata-stripping re-encoding. Inputs are limited to JPEG/PNG/WebP, 2 MB, 16 million pixels; stored WebP output is at most 1 MB. Accounts can store 20 photos and 100 reflections. Direct client mutation of image records and profile deletion are denied to prevent orphaned private objects. Removing an account removes stored objects before cascading relational deletion.
 
-## Architecture & backend reconnection
+Per-user limits: 100 products, 730 journal dates, 50 goals, 5,000 goal-history rows, 5,000 routine rows, 100 saved recommendations and 100 notifications. API read/write limits are 120/60 per minute. Database mutations have an additional 180/minute limit; reflections are limited to 10/day. Quota checks serialize writes against the owner's profile. At a record cap, export/remove old records; automatic silent data deletion is not implemented. History limits bound long-lived records, so a heavily used account may need old goals/products removed before continuing.
 
-- React 18, TypeScript, React Router, Zustand persistence, Vite, Tailwind, and Lucide icons.
-- `src/demo/store.ts` is the standalone data model and local persistence layer.
-- `src/demo/ui.tsx` contains shared page headings, accessible native dialogs, and file exports.
-- Pages are lazy loaded; visuals are local SVG/CSS assets and the trend is a small accessible SVG.
-- Page descriptions and titles follow navigation. Canonical, Open Graph, Twitter card and structured metadata are present in the initial HTML; `public/social-share.jpg` is the original 1200 × 630 sharing image. Only the public welcome URL appears in the sitemap.
-- Existing typed API services under `src/services/` are preserved for future backend integration. Configure `VITE_API_BASE_URL` in a private environment file before wiring those services into the UI. They are deliberately not invoked by the demo. Secure server authentication, consent, authorization, validation, and image handling must be implemented before enabling a real backend; do not treat local demo sessions as server credentials.
-- `vercel.json` declares Vite build/output, SPA deep-link rewrites, and basic browser security headers.
+Global vendor limits still apply. Supabase Free currently includes 500 MB database, 1 GB storage, 50,000 monthly active users and 5 GB egress, with inactivity pauses and no automatic backups/SLA. Vercel Hobby is for personal, non-commercial use and can stop serving features after usage exhaustion. Brevo Free allows 300 emails/day; email delivery requires a verified sender and provider approval. No paid services or trials are needed or enabled. See [Supabase pricing](https://supabase.com/pricing), [Vercel Hobby](https://vercel.com/docs/plans/hobby), and [Brevo transactional email](https://www.brevo.com/products/transactional-email/).
 
-## Official destinations
+## Authentication setup and release gates
 
-- GitHub: https://github.com/Saad4Dev/SkinAlyze.new
-- Existing Vercel project: https://vercel.com/saad4devs-projects/skinalyze.new
+Email confirmation remains required. Production registration/recovery stay gated by `VITE_EMAIL_AUTH_ENABLED=false` until custom SMTP is configured and inbox delivery is tested with independent external addresses. Existing verified accounts can sign in. Google stays gated by `VITE_GOOGLE_AUTH_ENABLED=false` until its OAuth client and public consent screen are configured. These build-time flags require a new deployment after changing.
 
-The attached source history and the destination's initial README history are retained. The former upstream is no longer the push remote. Obfuscated executable additions in the supplied `init`, Vite/Tailwind configuration, and oversized ignore file were removed; dev/build now invoke standard tooling directly.
-
-## Editorial experience refinement
-
-The second improvement pass preserves the standalone data model and adds:
-
-- Original, locally hosted WebP skincare portrait and still-life imagery; see [asset provenance and prompts](docs/visual-assets.md).
-- A mouse-responsive facial explorer with touch/keyboard-accessible hydration, texture, and balance markers. The full map explains each sample region.
-- Four animated simulated scanning stages, progress, cancellation, and animated result scores. No image model or upload service is used.
-- A resumable three-step skin questionnaire. Drafts persist locally and completion updates the existing skin profile and recommendations.
-- A four-stop guided tour navigating the real dashboard, journal, product shelf, and analysis workflow.
-- Interactive trend exploration by pointer or range slider, expandable analytics explanations, and morning/evening ritual completion feedback.
-- Filterable illustrative product concepts with expandable information and an add-to-shelf action; expanded usage notes on existing products.
-- A recent-date journal picker, goal inspirations, profile passport, and individually styled page sections.
-- Transform-based visual motion and intersection-triggered entry transitions, with static equivalents for reduced-motion preferences.
-
-Additional Playwright journeys cover the new controls, assessment recovery, cancellation, recommendation-to-shelf integration, tour navigation, reduced motion, and open-dialog accessibility.
+See [operations](docs/operations.md) for the remaining sender/OAuth setup and deployment procedure. All pages disclose that SkinAlyze is not a medical diagnostic service. The public privacy page explains consent, providers, retention, export and deletion. The guest preview remains fully usable without cloud configuration.

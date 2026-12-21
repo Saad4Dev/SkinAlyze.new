@@ -1,3 +1,5 @@
+import AccountAnalysisPage from "./AccountAnalysisPage";
+import { useIsDemo } from "../data/workspace";
 import { ChangeEvent, useEffect, useRef, useState } from "react";
 import {
   Upload,
@@ -14,9 +16,9 @@ import { skinMetrics, profileFocus, SAMPLE_SCORE } from "../demo/skinInsights";
 import FacialMap from "../components/FacialMap";
 import FacialStudio from "../components/FacialStudio";
 import { AnimatedNumber } from "../demo/motion";
-import { useDemo } from "../demo/store";
+import { useWorkspace as useDemo } from "../data/workspace";
 import { PageHeading, DemoNotice, downloadFile } from "../demo/ui";
-export default function AnalysisPage() {
+function DemoAnalysisPage() {
   const s = useDemo();
   const focus = profileFocus(s.concerns);
   const [image, setImage] = useState("");
@@ -372,3 +374,5 @@ export default function AnalysisPage() {
     </>
   );
 }
+
+export default function AnalysisPage(){return useIsDemo() ? <DemoAnalysisPage/> : <AccountAnalysisPage/>;}

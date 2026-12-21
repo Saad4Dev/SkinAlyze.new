@@ -1,3 +1,5 @@
+import { useIsDemo } from "../data/workspace";
+import { useAccount } from "../data/accountStore";
 import { useState, useEffect, useLayoutEffect, useRef } from "react";
 import { NavLink, Outlet, Link, useLocation } from "react-router-dom";
 import {
@@ -18,7 +20,7 @@ import {
 import { Brand } from "./Brand";
 import Walkthrough from "./Walkthrough";
 import { Reveal } from "../demo/motion";
-import { profileInitials, useDemo } from "../demo/store";
+import { profileInitials, useWorkspace as useDemo } from "../data/workspace";
 const navigation = [
   { to: "/", label: "Overview", icon: LayoutDashboard },
   { to: "/analysis", label: "Skin analysis", icon: ScanFace },
@@ -29,6 +31,8 @@ const navigation = [
   { to: "/recommendations", label: "For you", icon: Sparkles },
 ];
 export default function Layout() {
+  const isDemo = useIsDemo();
+  const account = useAccount();
   const [tour, setTour] = useState(false);
   const [open, setOpen] = useState(false);
   const [mobile, setMobile] = useState(
@@ -161,7 +165,7 @@ export default function Layout() {
             <span className="avatar">{profileInitials(name)}</span>
             <span>
               <strong>{name}</strong>
-              <small>Preview Workspace</small>
+              <small>{isDemo ? "Preview Workspace" : "Private account"}</small>
             </span>
             <ArrowUpRight size={16} />
           </Link>
@@ -204,14 +208,42 @@ export default function Layout() {
           </div>
         </header>
         <main ref={main} id="main" key={location.pathname}>
-          <Reveal>
-            <Outlet />
-          </Reveal>
+          {isDemo ? (
+            <p className="workspace-status">
+              Guest preview · Saved on this device.{" "}
+              <Link to="/register">Create a private account</Link>
+            </p>
+          ) : (
+            <div aria-live="polite">
+              {account.pending > 0 && (
+                <p className="workspace-status" role="status">
+                  Saving to your account…
+                </p>
+              )}
+              {account.error && (
+                <p className="workspace-status error" role="alert">
+                  {account.error} Your last confirmed records are shown.
+                </p>
+              )}
+            </div>
+          )}
+          <fieldset
+            className="workspace-fieldset"
+            disabled={!isDemo && account.pending > 0}
+          >
+            <Reveal>
+              <Outlet />
+            </Reveal>
+          </fieldset>
         </main>
         <footer>
           <span>Made for your skin. Designed for your wellbeing.</span>
           <span>
-            <ShieldCheck size={13} /> Your data stays on this device
+            <ShieldCheck size={13} />{" "}
+            {isDemo
+              ? "Your data stays on this device"
+              : "Private account storage"}{" "}
+            · <Link to="/privacy">Privacy</Link>
           </span>
         </footer>
       </div>

@@ -1,3 +1,5 @@
+import AccountOverview from "../components/AccountOverview";
+import { useIsDemo } from "../data/workspace";
 import { SkinMetricCard } from "../components/SkinMetricCard";
 import { skinMetrics, profileFocus, SAMPLE_SCORE } from "../demo/skinInsights";
 import { useState, CSSProperties } from "react";
@@ -17,7 +19,7 @@ import {
   Plus,
   CalendarDays,
 } from "lucide-react";
-import { useDemo, today, logScore } from "../demo/store";
+import { useWorkspace as useDemo, today, logScore } from "../data/workspace";
 import { PageHeading, SectionLink } from "../demo/ui";
 import FacialStudio from "../components/FacialStudio";
 import Assessment from "../components/Assessment";
@@ -31,6 +33,7 @@ import { usePreference } from "../demo/preferences";
 import Trend from "../demo/Trend";
 export default function DashboardPage() {
   const s = useDemo();
+  const isDemo = useIsDemo();
   const [assessment, setAssessment] = useState(false);
   const [period, setPeriod] = usePreference(
     "ritual-period",
@@ -47,6 +50,7 @@ export default function DashboardPage() {
   const recent = s.analyses[0];
   const focus = profileFocus(s.concerns);
   const displayedScore = useAnimatedValue(score);
+  if (!isDemo) return <AccountOverview />;
   return (
     <>
       <PageHeading

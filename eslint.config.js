@@ -14,7 +14,7 @@ export default [
         sourceType: "module",
         ecmaFeatures: { jsx: true },
       },
-      globals: globals.browser,
+      globals: {...globals.browser, RequestInit: "readonly"},
     },
     plugins: { "@typescript-eslint": ts, "react-hooks": hooks },
     rules: {
