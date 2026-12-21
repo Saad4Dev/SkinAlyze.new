@@ -4,7 +4,7 @@
 
 Use GitHub account `Saad4Dev`. Verify `gh api user --jq .login` and the `origin` URL before pushing. Commit author is repository-local; global Git settings must remain untouched.
 
-Vercel: `saad4devs-projects/skinalyze.new`, project `prj_6DbSjUP7zgxFQF0E3UjJb6j8kGbK`, team `team_LuF8mPwdpYiqxPc16LinzmA1`. Production domain stays `skinalyzenew.vercel.app`.
+Vercel: `saad4devs-projects/skinalyze.new`, project `prj_6DbSjUP7zgxFQF0E3UjJb6j8kGbK`, team `team_LuF8mPwdpYiqxPc16LinzmA1`. Production domain stays `skinalyzenew.vercel.app`. The single Vercel function region is `bom1` (Mumbai), colocated with Supabase `ap-south-1` to reduce latency and execution time; this uses the single-region Hobby allowance.
 
 Supabase: `ngtnegpnmbixnlnqqhzg` in the SkinAlyze organization `qvxlnfjswqpllaclghwd`. The new organization/project were created without enabling a paid plan, paid instance size or trial, and without adding a payment method.
 
