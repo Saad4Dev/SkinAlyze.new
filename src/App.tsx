@@ -7,6 +7,7 @@ import { useAccount, loadAccount } from "./data/accountStore";
 import PrivacyPage from "./pages/PrivacyPage";
 import Layout from "./components/Layout";
 const Login = lazy(() => import("./pages/auth/LoginPage"));
+const Callback = lazy(() => import("./pages/auth/CallbackPage"));
 const Dashboard = lazy(() => import("./pages/DashboardPage"));
 const Analysis = lazy(() => import("./pages/AnalysisPage"));
 const Journal = lazy(() => import("./pages/dailylog/DailyLogPage"));
@@ -125,7 +126,7 @@ function App() {
           <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Login />} />
-          <Route path="/auth/callback" element={<Login />} />
+          <Route path="/auth/callback" element={<Callback />} />
           <Route element={<Protected />}>
             <Route path="/" element={<Dashboard />} />
             <Route path="/analysis" element={<Analysis />} />

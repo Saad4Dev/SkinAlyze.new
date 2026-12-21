@@ -1,3 +1,4 @@
+import { clearRecovery } from "../../lib/recovery";
 import { useState, useEffect } from "react";
 import { useNavigate, Link, useLocation } from "react-router-dom";
 import { ArrowRight, Leaf, ShieldCheck } from "lucide-react";
@@ -19,6 +20,7 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [consent, setConsent] = useState(false);
   const [pending, setPending] = useState(false);
+  const [repeatPassword, setRepeatPassword] = useState("");
   const [feedback, setFeedback] = useState("");
   const [error, setError] = useState(
     new URLSearchParams(location.search).get("error_description") || "",
@@ -40,8 +42,11 @@ export default function LoginPage() {
     setFeedback("");
     try {
       if (auth.recovering) {
+        if (password !== repeatPassword)
+          throw new Error("The passwords do not match.");
         const { error } = await supabase.auth.updateUser({ password });
         if (error) throw error;
+        clearRecovery();
         useAuthStore.setState({ recovering: false });
         setFeedback("Password updated.");
         navigate("/", { replace: true });
@@ -79,6 +84,31 @@ export default function LoginPage() {
       }
     } catch (e) {
       setError(e instanceof Error ? e.message : "Sign-in failed. Try again.");
+    } finally {
+      setPending(false);
+    }
+  }
+  async function resendVerification() {
+    if (!supabase || !emailAuthEnabled || !email) return;
+    setPending(true);
+    setError("");
+    setFeedback("");
+    try {
+      const { error } = await supabase.auth.resend({
+        type: "signup",
+        email: email.trim(),
+        options: { emailRedirectTo: window.location.origin + "/auth/callback" },
+      });
+      if (error) throw error;
+      setFeedback(
+        "If an account is awaiting verification, a new link has been sent. Open it in this browser.",
+      );
+    } catch (e) {
+      setError(
+        e instanceof Error
+          ? e.message
+          : "The verification email could not be sent. Try again later.",
+      );
     } finally {
       setPending(false);
     }
@@ -176,7 +206,7 @@ export default function LoginPage() {
                 void submit();
               }}
             >
-              {register && (
+              {register && !auth.recovering && (
                 <label>
                   Your name
                   <input
@@ -216,17 +246,33 @@ export default function LoginPage() {
                   }
                 />
               </label>
-              <label className="consent-control">
-                <input
-                  type="checkbox"
-                  checked={consent}
-                  required={register}
-                  onChange={(e) => setConsent(e.target.checked)}
-                />
-                I have read the <Link to="/privacy">privacy information</Link>{" "}
-                and consent to storing my skincare and lifestyle information.
-                Photos require separate consent.
-              </label>
+              {auth.recovering && (
+                <label>
+                  Repeat new password
+                  <input
+                    type="password"
+                    required
+                    minLength={10}
+                    maxLength={128}
+                    autoComplete="new-password"
+                    value={repeatPassword}
+                    onChange={(e) => setRepeatPassword(e.target.value)}
+                  />
+                </label>
+              )}
+              {!auth.recovering && (
+                <label className="consent-control">
+                  <input
+                    type="checkbox"
+                    checked={consent}
+                    required={register}
+                    onChange={(e) => setConsent(e.target.checked)}
+                  />
+                  I have read the <Link to="/privacy">privacy information</Link>{" "}
+                  and consent to storing my skincare and lifestyle information.
+                  Photos require separate consent.
+                </label>
+              )}
               {error && (
                 <p role="alert" className="error">
                   {error}
@@ -261,16 +307,28 @@ export default function LoginPage() {
                   Forgot password?
                 </button>
               )}
-              <button
-                type="button"
-                className="button secondary"
-                disabled={
-                  pending || !googleAuthEnabled || !supabase || !consent
-                }
-                onClick={() => void google()}
-              >
-                Continue with Google
-              </button>
+              {!auth.recovering && (
+                <>
+                  <button
+                    type="button"
+                    className="text-link"
+                    disabled={pending || !emailAuthEnabled || !email}
+                    onClick={() => void resendVerification()}
+                  >
+                    Resend verification email
+                  </button>
+                  <button
+                    type="button"
+                    className="button secondary"
+                    disabled={
+                      pending || !googleAuthEnabled || !supabase || !consent
+                    }
+                    onClick={() => void google()}
+                  >
+                    Continue with Google
+                  </button>
+                </>
+              )}
             </form>
             {(!supabase || !emailAuthEnabled || !googleAuthEnabled) && (
               <p className="muted" role="status">

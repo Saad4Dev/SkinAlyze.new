@@ -1,3 +1,8 @@
+import {
+  rememberRecovery,
+  isRecoverySession,
+  clearRecovery,
+} from "../lib/recovery";
 import { useEffect } from "react";
 import { supabase } from "../lib/supabase";
 import { useAuthStore } from "../context/authStore";
@@ -16,6 +21,9 @@ export function useAccountSession() {
         const changed =
           previous.user?.id !== owner || previous.token === "local-demo";
         if (changed) clearAccount();
+        if (event === "PASSWORD_RECOVERY") rememberRecovery(owner);
+        if (event === "PASSWORD_RECOVERY" || isRecoverySession(owner))
+          useAuthStore.setState({ recovering: true });
         previous.login(
           {
             id: owner,
@@ -35,6 +43,7 @@ export function useAccountSession() {
             if (active) void loadAccount(owner);
           });
       } else if (event === "SIGNED_OUT" || previous.token !== "local-demo") {
+        clearRecovery();
         clearAccount();
         previous.logout();
       }
