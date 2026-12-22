@@ -374,18 +374,22 @@ export default function DailyLogPage() {
                 : "Fields reviewed · a gentle guide, not a requirement."}
             </p>
           </section>
-          <section className="panel">
+          <section
+            className="panel recent-checkins"
+            aria-label="Recent check-ins"
+          >
             <h2>Recent check-ins</h2>
             {s.logs.length ? (
               s.logs.slice(0, 7).map((l) => (
                 <button
-                  className="history-row full-width"
+                  className="recent-checkin-row"
+                  aria-pressed={form.date === l.date}
                   key={l.date}
                   onClick={() => {
                     selectDate(l.date);
                   }}
                 >
-                  <span>{l.date}</span>
+                  <time dateTime={l.date}>{l.date}</time>
                   <strong>{l.condition}</strong>
                 </button>
               ))

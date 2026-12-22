@@ -1917,4 +1917,73 @@
 }
 
 /* Completed sample goals must retain readable text on their tinted cards. */
-.goal-achieved > p { color: #485c3d; }
+.goal-achieved > p {
+  color: #485c3d;
+}
+
+.app-shell .journal-sidebar > .recent-checkins {
+  display: block;
+  padding: 16px;
+  background: #fffefa;
+  border: 1px solid #dce3d5;
+  border-radius: 16px;
+  min-width: 0;
+}
+.app-shell .recent-checkins h2 {
+  font-size: 15px;
+  margin: 0 0 10px;
+}
+.recent-checkin-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 9px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  text-align: left;
+  color: #465b43;
+  font:
+    500 11px/1.5 var(--font-interface),
+    sans-serif;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+.recent-checkin-row + .recent-checkin-row {
+  margin-top: 3px;
+}
+.recent-checkin-row time {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.recent-checkin-row strong {
+  font-size: 11px;
+  font-weight: 600;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.recent-checkin-row:hover {
+  background: #f0f3eb;
+}
+.recent-checkin-row[aria-pressed="true"] {
+  background: #e1e7d9;
+  color: #2b4438;
+}
+.recent-checkin-row:focus-visible {
+  outline: 2px solid #2b4438;
+  outline-offset: 2px;
+}
+.recent-checkins .empty-text {
+  margin: 0;
+  font-size: 12px;
+}
+@media (max-width: 1000px) {
+  .app-shell .journal-sidebar > .recent-checkins {
+    grid-column: 1/-1;
+  }
+}
