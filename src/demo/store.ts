@@ -1,3 +1,4 @@
+import { createSampleWorkspace, conditionScore } from "./sampleWorkspace";
 import { SAMPLE_SCORE } from "./skinInsights";
 import { create } from "zustand";
 import { persist, createJSONStorage } from "zustand/middleware";
@@ -26,6 +27,9 @@ export interface Log {
   stress: string;
   diet: string;
   notes: string;
+  mood?: string;
+  habits?: string[];
+  productIds?: string[];
 }
 export interface Goal {
   id: string;
@@ -34,6 +38,9 @@ export interface Goal {
   target: number;
 }
 export interface Analysis {
+  source?: string;
+  skinType?: string;
+  concerns?: string[];
   id: string;
   date: string;
   score: number;
@@ -85,58 +92,7 @@ export function profileInitials(name: string) {
   ).toUpperCase();
 }
 
-const initial = () => ({
-  preferences: {} as Record<string, string | number>,
-  assessmentDraft: null as AssessmentDraft | null,
-  name: DEFAULT_DEMO_NAME,
-  email: "",
-  skinType: "Combination",
-  concerns: ["Hydration", "Uneven texture"],
-  products: [
-    {
-      id: "p1",
-      name: "Hydrating Facial Cleanser",
-      brand: "CeraVe",
-      category: "Cleanser",
-      ingredients: "Ceramides, hyaluronic acid",
-      active: true,
-    },
-    {
-      id: "p2",
-      name: "Niacinamide 10% + Zinc 1%",
-      brand: "The Ordinary",
-      category: "Serum",
-      ingredients: "Niacinamide, zinc",
-      active: true,
-    },
-    {
-      id: "p3",
-      name: "Daily Facial Moisturizer",
-      brand: "Cetaphil",
-      category: "Moisturizer",
-      ingredients: "Glycerin, vitamin E",
-      active: true,
-    },
-    {
-      id: "p4",
-      name: "Anthelios SPF 50",
-      brand: "La Roche-Posay",
-      category: "Sunscreen",
-      ingredients: "Broad spectrum UV filters",
-      active: true,
-    },
-  ],
-  logs: [] as Log[],
-  goals: [
-    { id: "g1", name: "Build a consistent routine", current: 5, target: 7 },
-    { id: "g2", name: "Make time for daily check-ins", current: 3, target: 7 },
-  ],
-  analyses: [] as Analysis[],
-  routine: {},
-  routineDate: today(),
-  routineHistory: {} as Record<string, number>,
-  saved: [] as string[],
-});
+const initial = createSampleWorkspace;
 // Storage can be unavailable in private/restricted browsers. Keep the session usable.
 export const safeStorage = {
   getItem: (key: string) => {
@@ -228,7 +184,8 @@ export const useDemo = create<DemoState>()(
             b.date.localeCompare(a.date),
           ),
         })),
-      removeLog: (date) => set((s) => ({ logs: s.logs.filter(l => l.date !== date) })),
+      removeLog: (date) =>
+        set((s) => ({ logs: s.logs.filter((l) => l.date !== date) })),
       saveGoal: (g) =>
         set((s) => ({
           goals: s.goals.some((x) => x.id === g.id)
@@ -281,8 +238,4 @@ export const useDemo = create<DemoState>()(
     },
   ),
 );
-export const seedScores = [
-  62, 67, 65, 73, 70, 76, 74, 80, 78, 84, 81, 86, 83, 84,
-];
-export const logScore = (condition: string) =>
-  ({ Clear: 92, Balanced: 80, Sensitive: 65, Breakout: 55 })[condition] ?? 80;
+export const logScore = conditionScore;

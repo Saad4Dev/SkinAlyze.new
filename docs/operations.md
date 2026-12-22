@@ -109,3 +109,12 @@ Private photo browsing fetches one owned signed link on demand. Newer/earlier na
 The application interface uses Manrope headings, concise page labels and content-sized panels. The dashboard is a shared guest/account presentation over the existing isolated workspace stores: metrics and the chart lead, with a portrait/action sidebar and routines/history below. Promotional hero panels were removed. Guest simulated reports remain on the clearly labelled skin explorer page rather than being presented as dashboard measurements.
 
 The old privacy/account controls, profile editor, migrations, authentication configuration and server APIs are unchanged. Visual refinements remove filler panels in products, journal, goals and profile without hiding account management. Dataset, chart and form regression tests remain in place; test headings and navigation selectors were updated to the new public labels.
+
+
+## Guest portfolio showcase (23 December 2026)
+
+First-time guest previews receive a locally generated Saad Shaikh workspace with 60 date-relative journal entries (mood, habits, sleep, water and stress), seven scheduled products, four goals, six illustrative self-reported check-ins, routine history, and saved reading. Existing persisted guest workspaces remain authoritative, even when visitors intentionally delete all records. Use Settings & profile → Reset Preview → Restore sample preview to replace local edits with a fresh dataset.
+
+Guest notifications and personalised weekly prompts are derived from the same workspace records. Notification read/dismiss preferences persist locally. Charts use saved journal records rather than a separate fixed baseline. Skin illustrations and scores remain explicitly simulated. Registered accounts continue to load their own server-backed records through the existing account store; no seed data is copied into an account or sent to the API.
+
+Run `npx playwright test tests/preview-showcase.spec.ts tests/launch.spec.ts tests/accessibility.spec.ts --workers=2` for first-visitor, cross-page data, CRUD, persistence, reset, migration and accessibility coverage. The opt-in hosted-account test verifies that new real accounts start empty and enforces isolation. Resetting the guest preview does not clear registered-account records.

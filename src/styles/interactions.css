@@ -1915,3 +1915,6 @@
 .app-shell .empty-state h2 {
   margin: 12px 0 8px;
 }
+
+/* Completed sample goals must retain readable text on their tinted cards. */
+.goal-achieved > p { color: #485c3d; }

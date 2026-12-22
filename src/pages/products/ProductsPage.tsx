@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Plus, Pencil, Trash2, FlaskConical, Search } from "lucide-react";
 import {
+  useIsDemo,
   useWorkspace as useDemo,
   Product,
   today,
@@ -21,6 +22,7 @@ const categories = [
 ];
 export default function ProductsPage() {
   const s = useDemo();
+  const isDemo = useIsDemo();
   const [edit, setEdit] = useState<Product | null>(null);
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
@@ -164,6 +166,18 @@ export default function ProductsPage() {
                 <p>
                   <strong>Started:</strong> {p.startedDate || "Not recorded"}
                 </p>
+                {isDemo && (
+                  <p>
+                    <strong>Sample usage history:</strong>{" "}
+                    {
+                      s.logs.filter((log) => log.productIds?.includes(p.id))
+                        .length
+                    }{" "}
+                    journal days
+                    {s.logs.find((log) => log.productIds?.includes(p.id)) &&
+                      ` · Last recorded ${s.logs.find((log) => log.productIds?.includes(p.id))!.date}`}
+                  </p>
+                )}
                 <p>
                   {p.notes ||
                     "Add your own observations, texture preferences, or reminders when editing this product."}

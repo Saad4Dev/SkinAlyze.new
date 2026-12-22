@@ -226,6 +226,57 @@ export default function DailyLogPage() {
               </select>
             </label>
           </div>
+          {isDemo && (
+            <>
+              <label>
+                Mood
+                <select
+                  aria-label="Mood"
+                  value={form.mood || "Content"}
+                  onChange={(e) => {
+                    setForm({ ...form, mood: e.target.value });
+                    setSaved(false);
+                  }}
+                >
+                  {["Upbeat", "Content", "Tired", "Low", "Energetic"].map(
+                    (mood) => (
+                      <option key={mood}>{mood}</option>
+                    ),
+                  )}
+                </select>
+              </label>
+              <fieldset>
+                <legend>Skincare habits</legend>
+                <div className="concern-options">
+                  {[
+                    "Morning cleanse",
+                    "Moisturizer",
+                    "Morning SPF",
+                    "Evening cleanse",
+                  ].map((habit) => (
+                    <label key={habit}>
+                      <input
+                        type="checkbox"
+                        checked={form.habits?.includes(habit) || false}
+                        onChange={(e) => {
+                          setForm({
+                            ...form,
+                            habits: e.target.checked
+                              ? [...(form.habits || []), habit]
+                              : (form.habits || []).filter(
+                                  (item) => item !== habit,
+                                ),
+                          });
+                          setSaved(false);
+                        }}
+                      />
+                      {habit}
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
+            </>
+          )}
           <label>
             A note for yourself
             <textarea

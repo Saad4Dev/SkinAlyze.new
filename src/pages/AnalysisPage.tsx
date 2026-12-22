@@ -22,7 +22,7 @@ function DemoAnalysisPage() {
   const s = useDemo();
   const focus = profileFocus(s.concerns);
   const [image, setImage] = useState("");
-  const [sample, setSample] = useState(false);
+  const [sample, setSample] = useState(true);
   const [phase, setPhase] = useState<"ready" | "running" | "done">("ready");
   const [scanProgress, setScanProgress] = useState(0);
   const [error, setError] = useState("");
@@ -363,10 +363,10 @@ function DemoAnalysisPage() {
             <div className="history-row" key={a.id}>
               <span>
                 <ScanFace size={18} />
-                Simulated analysis
+                {a.source || "Simulated analysis"}
               </span>
               <span>{new Date(a.date).toLocaleString()}</span>
-              <strong>{a.score}/100</strong>
+              <strong>{a.score}/100 illustrative</strong>
             </div>
           ))}
         </section>
@@ -375,4 +375,6 @@ function DemoAnalysisPage() {
   );
 }
 
-export default function AnalysisPage(){return useIsDemo() ? <DemoAnalysisPage/> : <AccountAnalysisPage/>;}
+export default function AnalysisPage() {
+  return useIsDemo() ? <DemoAnalysisPage /> : <AccountAnalysisPage />;
+}

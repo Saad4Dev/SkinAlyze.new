@@ -180,7 +180,7 @@ export default function ProfilePage() {
                 onClick={() => setReset(true)}
               >
                 <Trash2 size={16} />
-                Reset workspace
+                Reset Preview
               </button>
               <button
                 className="text-link"
@@ -195,7 +195,7 @@ export default function ProfilePage() {
               </button>
               <small className="muted">
                 Leaving keeps your local activity for your next visit. Reset
-                removes it.
+                Preview restores the original sample workspace.
               </small>
             </section>
           ) : (
@@ -204,10 +204,11 @@ export default function ProfilePage() {
         </div>
       </div>
       {reset && (
-        <Modal title="Start fresh?" onClose={() => setReset(false)}>
+        <Modal title="Reset Preview?" onClose={() => setReset(false)}>
           <p>
-            This clears your journal, goals, reports, routine history and
-            preferences and restores the sample shelf on this device.
+            This replaces your preview changes with a fresh, date-relative
+            sample profile, journal, goals, reports and product shelf on this
+            device. Private accounts are not affected.
           </p>
           <div className="dialog-actions">
             <button
@@ -229,7 +230,7 @@ export default function ProfilePage() {
                 setReset(false);
               }}
             >
-              Clear workspace data
+              Restore sample preview
             </button>
           </div>
         </Modal>

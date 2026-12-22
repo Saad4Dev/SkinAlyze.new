@@ -114,7 +114,7 @@ export default function AnalyticsPage() {
           s.analyses.slice(0, 5).map((report) => (
             <div className="history-row" key={report.id}>
               <span>
-                <ScanFace size={16} /> Simulated analysis
+                <ScanFace size={16} /> {report.source || "Simulated analysis"}
               </span>
               <time dateTime={report.date}>
                 {new Date(report.date).toLocaleDateString()}

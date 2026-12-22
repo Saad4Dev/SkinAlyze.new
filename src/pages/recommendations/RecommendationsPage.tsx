@@ -1,3 +1,4 @@
+import PreviewGuidance from "../../components/PreviewGuidance";
 import PersonalGuidance from "../../components/PersonalGuidance";
 import { useIsDemo } from "../../data/workspace";
 import { accountRequest } from "../../data/accountStore";
@@ -160,7 +161,7 @@ export default function RecommendationsPage() {
           </Link>
         }
       />
-      {!isDemo && <PersonalGuidance />}
+      {isDemo ? <PreviewGuidance /> : <PersonalGuidance />}
       <details className="care-framework" open={isDemo || undefined}>
         <summary>
           <span>Explore a four-week routine framework</span>

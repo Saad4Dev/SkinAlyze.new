@@ -1,6 +1,6 @@
 import { CSSProperties, useEffect, useId, useRef, useState } from "react";
 import { AnimatedNumber } from "./motion";
-import { seedScores, useWorkspace as useDemo, logScore } from "../data/workspace";
+import { useWorkspace as useDemo, logScore } from "../data/workspace";
 export default function Trend({ period = 14 }: { period?: number }) {
   const { logs } = useDemo();
   const id = useId();
@@ -20,11 +20,6 @@ export default function Trend({ period = 14 }: { period?: number }) {
     return () => observer.disconnect();
   }, []);
   const pointsData = [
-    ...seedScores.map((score, i) => ({
-      score,
-      label: `Sample ${i + 1}`,
-      source: "Illustrative baseline",
-    })),
     ...logs
       .slice()
       .reverse()
@@ -34,6 +29,10 @@ export default function Trend({ period = 14 }: { period?: number }) {
         source: `Journal · ${x.condition}`,
       })),
   ].slice(-period);
+  if (!pointsData.length)
+    return (
+      <p className="empty-text">Save a journal check-in to start your trend.</p>
+    );
   const activeIndex = Math.min(
     selected ?? pointsData.length - 1,
     pointsData.length - 1,

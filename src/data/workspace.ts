@@ -1,7 +1,7 @@
 import { useDemo } from "../demo/store";
 import { useAccount, mutate } from "./accountStore";
 import { useAuthStore } from "../context/authStore";
-export { today, logScore, seedScores, profileInitials } from "../demo/store";
+export { today, logScore, profileInitials } from "../demo/store";
 export type { Product, Goal, Log, Analysis, DemoState } from "../demo/store";
 export function useIsDemo() {
   return useAuthStore((s) => s.token === "local-demo");

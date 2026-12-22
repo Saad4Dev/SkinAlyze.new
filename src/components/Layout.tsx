@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { Brand } from "./Brand";
 import Walkthrough from "./Walkthrough";
+import PreviewNotifications from "./PreviewNotifications";
 import { Reveal } from "../demo/motion";
 import { profileInitials, useWorkspace as useDemo } from "../data/workspace";
 const navigation = [
@@ -191,6 +192,7 @@ export default function Layout() {
             </strong>
           </div>
           <div className="topbar-right">
+            {isDemo && <PreviewNotifications />}
             <time
               className="topbar-date"
               dateTime={new Date().toLocaleDateString("en-CA")}
@@ -213,7 +215,7 @@ export default function Layout() {
         <main ref={main} id="main" key={location.pathname}>
           {isDemo ? (
             <p className="workspace-status">
-              Guest preview · Saved on this device.{" "}
+              Guest preview · Sample data · Changes saved on this device.{" "}
               <Link to="/register">Create a private account</Link>
             </p>
           ) : (
