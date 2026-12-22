@@ -34,14 +34,19 @@ export default function PersonalGuidance() {
     };
   }, [fingerprint, attempt]);
   return (
-    <section className="panel">
+    <section className="panel personal-guidance">
       <p className="eyebrow">PERSONALISED FROM YOUR RECORDS</p>
       <h2>Your care guidance</h2>
       <p>
-        Rule-based education, not medical advice. No image diagnosis or external
-        AI service is used. Results are cached for up to 24 hours and refresh
-        when relevant records change.
+        Every suggestion has a reason. These are educational prompts from your
+        own records, not a diagnosis or a treatment plan.
       </p>
+      <div className="guidance-sources">
+        <span>{s.skinType || "Skin type not set"}</span>
+        <span>{s.concerns.length} selected concerns</span>
+        <span>{s.products.filter((p) => p.active).length} active products</span>
+        <span>{s.logs.length} journal entries</span>
+      </div>
       {loading ? (
         <p role="status">Preparing your guidance…</p>
       ) : error ? (
@@ -64,6 +69,15 @@ export default function PersonalGuidance() {
       ) : (
         <RuleCards items={items} />
       )}
+      <details className="guidance-method">
+        <summary>How this guidance is created</summary>
+        <p>
+          Simple rules consider your selected concerns, skin profile, shelf,
+          goals and recent lifestyle records. Photos are not evaluated. Guidance
+          updates when those inputs change; no external AI service receives your
+          information.
+        </p>
+      </details>
     </section>
   );
 }

@@ -3,7 +3,11 @@ import { useIsDemo } from "../../data/workspace";
 import { ScoreNumber, useAnimatedValue } from "../../demo/motion";
 import { useState } from "react";
 import { Plus, Target, Check, Trash2 } from "lucide-react";
-import { useWorkspace as useDemo, Goal } from "../../data/workspace";
+import {
+  useWorkspace as useDemo,
+  Goal,
+  saveWorkspace,
+} from "../../data/workspace";
 import { Modal, PageHeading } from "../../demo/ui";
 function GoalProgress({
   current,
@@ -35,6 +39,15 @@ export default function GoalsPage() {
   const isDemo = useIsDemo();
   const [edit, setEdit] = useState<Goal | null>(null);
   const [remove, setRemove] = useState<Goal | null>(null);
+  const [filter, setFilter] = useState("All");
+  const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState("");
+  const completed = s.goals.filter((g) => g.current >= g.target).length;
+  const visible = s.goals.filter(
+    (g) =>
+      filter === "All" ||
+      (filter === "Completed" ? g.current >= g.target : g.current < g.target),
+  );
   return (
     <>
       <PageHeading
@@ -58,6 +71,29 @@ export default function GoalsPage() {
           </button>
         }
       />
+      <section className="goals-compass">
+        <div>
+          <span className="stat-icon sage">
+            <Target />
+          </span>
+          <div>
+            <p className="eyebrow">DIRECTION, WITHOUT PRESSURE</p>
+            <h2>
+              {s.goals.length
+                ? `${completed} intentions brought to life.`
+                : "Choose one small intention."}
+            </h2>
+            <p>
+              {s.goals.length - completed} active ·{" "}
+              {s.goals.reduce((sum, g) => sum + g.current, 0)} total check-ins.
+              Progress comes from what you log, never an automatic score.
+            </p>
+          </div>
+        </div>
+        <div className="goal-orbit" aria-hidden="true">
+          <Target size={72} />
+        </div>
+      </section>
       <div className="goal-intentions">
         <span className="eyebrow">BORROW A LITTLE INSPIRATION</span>
         {[
@@ -76,8 +112,20 @@ export default function GoalsPage() {
           </button>
         ))}
       </div>
+      <div className="care-filters" role="group" aria-label="Goal status">
+        {["All", "In progress", "Completed"].map((value) => (
+          <button
+            key={value}
+            aria-pressed={filter === value}
+            className={filter === value ? "active" : ""}
+            onClick={() => setFilter(value)}
+          >
+            {value}
+          </button>
+        ))}
+      </div>
       <div className="three-col goal-grid">
-        {s.goals.map((g) => (
+        {visible.map((g) => (
           <section
             className={`panel goal-card ${g.current >= g.target ? "goal-achieved" : ""}`}
             key={g.id}
@@ -125,6 +173,20 @@ export default function GoalsPage() {
           </section>
         ))}
       </div>
+      {!!s.goals.length && !visible.length && (
+        <section className="panel empty-state">
+          <Check size={30} />
+          <h2>
+            {filter === "Completed"
+              ? "The little wins are on their way."
+              : "A little space for your next intention."}
+          </h2>
+          <p>Choose another view to see your goals.</p>
+          <button className="button secondary" onClick={() => setFilter("All")}>
+            Show all goals
+          </button>
+        </section>
+      )}
       {!s.goals.length && (
         <section className="panel empty-state">
           <Target size={36} />
@@ -141,14 +203,28 @@ export default function GoalsPage() {
         </p>
       </div>
       {edit && (
-        <Modal title="Set a little intention" onClose={() => setEdit(null)}>
+        <Modal
+          title="Set a little intention"
+          onClose={() => {
+            setSaveError("");
+            setEdit(null);
+          }}
+        >
           <form
             className="form-stack"
-            onSubmit={(e) => {
+            onSubmit={async (e) => {
               e.preventDefault();
               if (!edit.name.trim()) return;
-              s.saveGoal({ ...edit, name: edit.name.trim() });
-              setEdit(null);
+              setSaving(true);
+              setSaveError("");
+              const goal = { ...edit, name: edit.name.trim() };
+              if (await saveWorkspace("goals", goal, () => s.saveGoal(goal)))
+                setEdit(null);
+              else
+                setSaveError(
+                  "Your goal could not be saved. Your entries are still here; please try again.",
+                );
+              setSaving(false);
             }}
           >
             <label>
@@ -174,11 +250,16 @@ export default function GoalsPage() {
                 onChange={(e) => setEdit({ ...edit, target: +e.target.value })}
               />
             </label>
-            <button className="button primary" type="submit">
+            <button className="button primary" type="submit" disabled={saving}>
               {s.goals.some((g) => g.id === edit.id)
                 ? "Save goal"
                 : "Create goal"}
             </button>
+            {saveError && (
+              <p role="alert" className="error">
+                {saveError}
+              </p>
+            )}
           </form>
         </Modal>
       )}

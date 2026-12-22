@@ -68,11 +68,9 @@ export async function accountRequest<T = unknown>(
       ...options.headers,
     },
   });
-  const result = await response
-    .json()
-    .catch(() => ({
-      error: "The service returned an unexpected response. Try again.",
-    }));
+  const result = await response.json().catch(() => ({
+    error: "The service returned an unexpected response. Try again.",
+  }));
   if (!response.ok) {
     if (response.status === 401) {
       await supabase.auth.signOut({ scope: "local" });
@@ -142,7 +140,7 @@ export function mutate(path: string, body?: unknown, method = "PUT") {
       !owner ||
       useAuthStore.getState().user?.id !== owner
     )
-      return;
+      return false;
     try {
       const result = await accountRequest<{ data: unknown }>(path, {
         method,
@@ -152,14 +150,19 @@ export function mutate(path: string, body?: unknown, method = "PUT") {
       applyConfirmed(path, result.data, method);
       if (method === "DELETE" && path.startsWith("products/"))
         await loadAccount(owner);
+      return true;
     } catch (error) {
       if (g === generation) useAccount.setState({ error: message(error) });
+      return false;
     } finally {
       if (g === generation)
         useAccount.setState((s) => ({ pending: Math.max(0, s.pending - 1) }));
     }
   });
-  tail = task.catch(() => {});
+  tail = task.then(
+    () => {},
+    () => {},
+  );
   return task;
 }
 export const useAccount = create<AccountState>(() => ({

@@ -18,6 +18,7 @@ export default function RecommendationsPage() {
   );
   const [question, setQuestion] = useState("");
   const [answer, setAnswer] = useState("");
+  const [reading, setReading] = useState("All notes");
   async function ask() {
     if (!isDemo) {
       setAsking(true);
@@ -88,7 +89,7 @@ export default function RecommendationsPage() {
       id: "barrier",
       title: "A softer approach to your barrier",
       category: "ROUTINE NOTE",
-      text: `For your ${s.skinType.toLowerCase()} profile, explore a simple cleanser and moisturiser routine. ${s.skinType === "Dry" ? "Look for a richer, fragrance-free moisturiser." : s.skinType === "Oily" ? "A lightweight moisturiser may feel more comfortable." : "Choose textures that feel comfortable on your skin."}`,
+      text: `For your ${s.skinType.toLowerCase() || "personal"} profile, explore a simple cleanser and moisturiser routine. ${s.skinType === "Dry" ? "Look for a richer, fragrance-free moisturiser." : s.skinType === "Oily" ? "A lightweight moisturiser may feel more comfortable." : "Choose textures that feel comfortable on your skin."}`,
     },
     {
       id: "sun",
@@ -160,103 +161,109 @@ export default function RecommendationsPage() {
         }
       />
       {!isDemo && <PersonalGuidance />}
-      <section className="recommendation-banner">
-        <Sparkles size={28} />
-        <div>
-          <p className="eyebrow">YOUR FOUR-WEEK CARE PLAN</p>
-          <h2>A thoughtful routine, one week at a time.</h2>
-          <p>
-            Build a simple morning and evening ritual, then reflect on how it
-            feels.
-          </p>
-        </div>
-      </section>
-      <div className="week-tabs" role="group" aria-label="Plan week">
-        {plans.map((_, i) => (
-          <button
-            className={week === i + 1 ? "active" : ""}
-            key={i}
-            aria-pressed={week === i + 1}
-            onClick={() => setWeek(i + 1)}
-          >
-            Week 0{i + 1}
-            <span>
-              {
-                [
-                  "Build a base",
-                  "Stay consistent",
-                  "Reflect & refine",
-                  "Keep growing",
-                ][i]
-              }
-            </span>
-          </button>
-        ))}
-      </div>
-      <div className="two-col">
-        <section className="panel">
-          <div className="panel-heading">
-            <div>
-              <p className="eyebrow">WEEK 0{week}</p>
-              <h2>{plans[week - 1].title}</h2>
-            </div>
-            <span className="tag">{s.skinType}</span>
+      <details className="care-framework" open={isDemo || undefined}>
+        <summary>
+          <span>Explore a four-week routine framework</span>
+          <small>Optional reading · not a prescribed care plan</small>
+        </summary>
+        <section className="recommendation-banner">
+          <Sparkles size={28} />
+          <div>
+            <p className="eyebrow">AN OPTIONAL ROUTINE FRAMEWORK</p>
+            <h2>A thoughtful routine, one week at a time.</h2>
+            <p>
+              Build a simple morning and evening ritual, then reflect on how it
+              feels.
+            </p>
           </div>
-          <p>{plans[week - 1].focus}</p>
-          <div
-            className="segmented"
-            role="group"
-            aria-label="Routine time of day"
-          >
-            {["Morning", "Evening"].map((p) => (
-              <button
-                key={p}
-                aria-pressed={period === p}
-                className={period === p ? "selected" : ""}
-                onClick={() => setPeriod(p)}
-              >
-                {p === "Morning" ? <Sun size={16} /> : <Moon size={16} />} {p}
-              </button>
-            ))}
-          </div>
-          {steps.map((step, i) => (
-            <div className="routine-step" key={step}>
-              <span className="step-number">0{i + 1}</span>
+        </section>
+        <div className="week-tabs" role="group" aria-label="Plan week">
+          {plans.map((_, i) => (
+            <button
+              className={week === i + 1 ? "active" : ""}
+              key={i}
+              aria-pressed={week === i + 1}
+              onClick={() => setWeek(i + 1)}
+            >
+              Week 0{i + 1}
               <span>
-                <strong>{step}</strong>
-                <small>
-                  {
-                    [
-                      period === "Morning"
-                        ? "Begin with water or a gentle cleanser."
-                        : "Wash away sunscreen, makeup and the day’s residue.",
-                      "Apply after cleansing, while skin is slightly damp.",
-                      "Finish with sunscreen. Follow the label for reapplication.",
-                    ][i]
-                  }
-                </small>
+                {
+                  [
+                    "Build a base",
+                    "Stay consistent",
+                    "Reflect & refine",
+                    "Keep growing",
+                  ][i]
+                }
               </span>
-            </div>
+            </button>
           ))}
-        </section>
-        <section className="soft-panel">
-          <p className="eyebrow">YOUR FOCUS THIS WEEK</p>
-          <h2>
-            Small habits.
-            <br />
-            Lasting intention.
-          </h2>
-          <p>{plans[week - 1].tip}</p>
-          <p>
-            <strong>Your interests:</strong>{" "}
-            {s.concerns.join(", ") || "Building a simple routine"}
-          </p>
-          <Link className="button secondary" to="/goals">
-            Make it a goal
-            <ArrowRight size={16} />
-          </Link>
-        </section>
-      </div>
+        </div>
+        <div className="two-col">
+          <section className="panel">
+            <div className="panel-heading">
+              <div>
+                <p className="eyebrow">WEEK 0{week}</p>
+                <h2>{plans[week - 1].title}</h2>
+              </div>
+              <span className="tag">{s.skinType}</span>
+            </div>
+            <p>{plans[week - 1].focus}</p>
+            <div
+              className="segmented"
+              role="group"
+              aria-label="Routine time of day"
+            >
+              {["Morning", "Evening"].map((p) => (
+                <button
+                  key={p}
+                  aria-pressed={period === p}
+                  className={period === p ? "selected" : ""}
+                  onClick={() => setPeriod(p)}
+                >
+                  {p === "Morning" ? <Sun size={16} /> : <Moon size={16} />} {p}
+                </button>
+              ))}
+            </div>
+            {steps.map((step, i) => (
+              <div className="routine-step" key={step}>
+                <span className="step-number">0{i + 1}</span>
+                <span>
+                  <strong>{step}</strong>
+                  <small>
+                    {
+                      [
+                        period === "Morning"
+                          ? "Begin with water or a gentle cleanser."
+                          : "Wash away sunscreen, makeup and the day’s residue.",
+                        "Apply after cleansing, while skin is slightly damp.",
+                        "Finish with sunscreen. Follow the label for reapplication.",
+                      ][i]
+                    }
+                  </small>
+                </span>
+              </div>
+            ))}
+          </section>
+          <section className="soft-panel">
+            <p className="eyebrow">YOUR FOCUS THIS WEEK</p>
+            <h2>
+              Small habits.
+              <br />
+              Lasting intention.
+            </h2>
+            <p>{plans[week - 1].tip}</p>
+            <p>
+              <strong>Your interests:</strong>{" "}
+              {s.concerns.join(", ") || "Building a simple routine"}
+            </p>
+            <Link className="button secondary" to="/goals">
+              Make it a goal
+              <ArrowRight size={16} />
+            </Link>
+          </section>
+        </div>
+      </details>
       {isDemo && (
         <section className="recommendation-shelf">
           <div className="section-title">
@@ -434,43 +441,76 @@ export default function RecommendationsPage() {
         <h2>Consider this your care edit.</h2>
         <span className="muted">{s.saved.length} saved for later</span>
       </div>
-      <div className="three-col care-editorials">
-        {cards.map((c, i) => (
-          <article className="panel advice-card" key={c.id}>
-            <div className={`advice-art tone-${i}`}>
-              <img
-                src={`/images/${["barrier-care", "sun-care", "simple-ritual"][i]}.webp`}
-                alt={
-                  [
-                    "Moisturiser ribbon on an ivory dish with a sage leaf",
-                    "Ivory sun hat and olive branch in soft sunlight",
-                    "Cotton washcloth and ceramic water bowl for a gentle ritual",
-                  ][i]
-                }
-                decoding="async"
-                width="900"
-                height="600"
-                loading="lazy"
-              />
-            </div>
-            <p className="eyebrow">{c.category}</p>
-            <h2>{c.title}</h2>
-            <p>{c.text}</p>
-            <button
-              className="text-link"
-              aria-pressed={s.saved.includes(c.id)}
-              onClick={() => s.toggleSaved(c.id)}
-            >
-              {s.saved.includes(c.id) ? (
-                <Check size={16} />
-              ) : (
-                <Bookmark size={16} />
-              )}{" "}
-              {s.saved.includes(c.id) ? "Saved to your edit" : "Save for later"}
-            </button>
-          </article>
+      <div className="care-filters" role="group" aria-label="Reading list">
+        {["All notes", "Saved notes"].map((value) => (
+          <button
+            key={value}
+            aria-pressed={reading === value}
+            className={reading === value ? "active" : ""}
+            onClick={() => setReading(value)}
+          >
+            {value}
+          </button>
         ))}
       </div>
+      <div className="three-col care-editorials">
+        {cards
+          .filter((c) => reading === "All notes" || s.saved.includes(c.id))
+          .map((c) => {
+            const i = cards.findIndex((card) => card.id === c.id);
+            return (
+              <article className="panel advice-card" key={c.id}>
+                <div className={`advice-art tone-${i}`}>
+                  <img
+                    src={`/images/${["barrier-care", "sun-care", "simple-ritual"][i]}.webp`}
+                    alt={
+                      [
+                        "Moisturiser ribbon on an ivory dish with a sage leaf",
+                        "Ivory sun hat and olive branch in soft sunlight",
+                        "Cotton washcloth and ceramic water bowl for a gentle ritual",
+                      ][i]
+                    }
+                    decoding="async"
+                    width="900"
+                    height="600"
+                    loading="lazy"
+                  />
+                </div>
+                <p className="eyebrow">{c.category}</p>
+                <h2>{c.title}</h2>
+                <p>{c.text}</p>
+                <button
+                  className="text-link"
+                  aria-pressed={s.saved.includes(c.id)}
+                  onClick={() => s.toggleSaved(c.id)}
+                >
+                  {s.saved.includes(c.id) ? (
+                    <Check size={16} />
+                  ) : (
+                    <Bookmark size={16} />
+                  )}{" "}
+                  {s.saved.includes(c.id)
+                    ? "Saved to your edit"
+                    : "Save for later"}
+                </button>
+              </article>
+            );
+          })}
+      </div>
+      {reading === "Saved notes" &&
+        !cards.some((c) => s.saved.includes(c.id)) && (
+          <section className="panel empty-state">
+            <Bookmark size={30} />
+            <h2>A place for the notes you come back to.</h2>
+            <p>Save an article from All notes to collect it here.</p>
+            <button
+              className="button secondary"
+              onClick={() => setReading("All notes")}
+            >
+              Browse all notes
+            </button>
+          </section>
+        )}
     </>
   );
 }

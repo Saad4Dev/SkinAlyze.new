@@ -1,7 +1,11 @@
 import { useState, useRef, useEffect } from "react";
 import { ArrowLeft, ArrowRight, Check, Droplets, Sparkles } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import { useWorkspace as useDemo } from "../data/workspace";
+import {
+  useWorkspace as useDemo,
+  useIsDemo,
+  saveWorkspace,
+} from "../data/workspace";
 import { Modal } from "../demo/ui";
 const skinTypes = [
   ["Combination", "A little oily here, a little dry there"],
@@ -12,6 +16,9 @@ const skinTypes = [
 ];
 export default function Assessment({ onClose }: { onClose: () => void }) {
   const s = useDemo();
+  const isDemo = useIsDemo();
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState("");
   const draft = s.assessmentDraft;
   const [step, setStep] = useState(draft?.step ?? 0);
   const [skinType, setSkinType] = useState(draft?.skinType ?? s.skinType);
@@ -27,6 +34,9 @@ export default function Assessment({ onClose }: { onClose: () => void }) {
   }
   return (
     <Modal title="Your skin, in a few thoughtful steps" onClose={onClose}>
+      <p className="assessment-intro">
+        A self-reported profile, not a clinical assessment. No photo needed.
+      </p>
       <div className="assessment-progress">
         <span>0{step + 1} / 03</span>
         <progress aria-label="Assessment progress" value={step + 1} max={3} />
@@ -137,18 +147,39 @@ export default function Assessment({ onClose }: { onClose: () => void }) {
           Back
         </button>
         {step < 2 ? (
-          <button className="button primary" disabled={step === 0 && !skinType} onClick={() => save(step + 1)}>
+          <button
+            className="button primary"
+            disabled={step === 0 && !skinType}
+            onClick={() => save(step + 1)}
+          >
             Continue
             <ArrowRight size={16} />
           </button>
         ) : (
           <button
             className="button primary"
-            onClick={() => {
-              s.setProfile({ skinType, concerns });
-              s.setAssessmentDraft(null);
-              onClose();
-              navigate("/recommendations");
+            disabled={saving}
+            onClick={async () => {
+              setSaving(true);
+              const profile = { name: s.name, skinType, concerns };
+              if (
+                await saveWorkspace("profile", profile, () =>
+                  s.setProfile(profile),
+                )
+              ) {
+                if (
+                  await saveWorkspace("assessment", { draft: null }, () =>
+                    s.setAssessmentDraft(null),
+                  )
+                ) {
+                  onClose();
+                  navigate("/recommendations");
+                }
+              } else
+                setError(
+                  "Your profile could not be saved. Your answers are still here; please try again.",
+                );
+              setSaving(false);
             }}
           >
             See my care edit
@@ -156,8 +187,16 @@ export default function Assessment({ onClose }: { onClose: () => void }) {
           </button>
         )}
       </div>
+      {error && (
+        <p className="error" role="alert">
+          {error}
+        </p>
+      )}
       <small className="assessment-note">
-        You can return to your saved answers on this device.
+        {isDemo
+          ? "Your draft stays on this device."
+          : "Your draft is saved privately to your account."}{" "}
+        You can change your answers anytime.
       </small>
     </Modal>
   );

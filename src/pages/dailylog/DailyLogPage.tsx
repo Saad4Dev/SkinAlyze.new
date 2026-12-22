@@ -1,24 +1,42 @@
 import { useIsDemo } from "../../data/workspace";
 import { useState } from "react";
-import { CheckCircle2, Save, Droplets, Moon } from "lucide-react";
-import { useWorkspace as useDemo, today, Log } from "../../data/workspace";
+import { CheckCircle2, Save, Droplets, Moon, BookOpen } from "lucide-react";
+import { useSearchParams } from "react-router-dom";
+import {
+  useWorkspace as useDemo,
+  today,
+  Log,
+  saveWorkspace,
+} from "../../data/workspace";
+import { recentLogs } from "../../lib/workspaceInsights";
 import { PageHeading } from "../../demo/ui";
 export default function DailyLogPage() {
   const s = useDemo();
   const isDemo = useIsDemo();
+  const [params] = useSearchParams();
+  const requested = params.get("date") || today();
+  const initialDate =
+    /^\d{4}-\d{2}-\d{2}$/.test(requested) && requested <= today()
+      ? requested
+      : today();
   const blank: Log = {
     date: today(),
     condition: "Balanced",
-    water: 6,
-    sleep: 7,
+    water: 0,
+    sleep: 0,
     stress: "Moderate",
     diet: "Balanced",
     notes: "",
   };
   const [form, setForm] = useState<Log>(
-    s.logs.find((x) => x.date === today()) || blank,
+    s.logs.find((x) => x.date === initialDate) || {
+      ...blank,
+      date: initialDate,
+    },
   );
   const [saved, setSaved] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const week = recentLogs(s.logs, 7);
   function update<K extends keyof Log>(key: K, value: Log[K]) {
     setForm({ ...form, [key]: value });
     setSaved(false);
@@ -80,16 +98,19 @@ export default function DailyLogPage() {
       <div className="two-col journal-layout">
         <form
           className="panel form-stack"
-          onSubmit={(e) => {
+          onSubmit={async (e) => {
             e.preventDefault();
-            s.saveLog(form);
-            setSaved(true);
+            setSaving(true);
+            setSaved(await saveWorkspace("logs", form, () => s.saveLog(form)));
+            setSaving(false);
           }}
         >
-          {saved && isDemo && (
+          {saved && (
             <p role="status" className="success">
               <CheckCircle2 size={18} />
-              Your check-in is saved on this device.
+              {isDemo
+                ? "Your check-in is saved on this device."
+                : "Your check-in is saved to your private account."}
             </p>
           )}
           <label>
@@ -182,15 +203,47 @@ export default function DailyLogPage() {
           <label>
             A note for yourself
             <textarea
+              aria-label="A note for yourself"
               maxLength={1500}
               placeholder="A new product, a busy day, a little win…"
               value={form.notes}
               onChange={(e) => update("notes", e.target.value)}
             />
           </label>
-          <button className="button primary" type="submit">
+          <div
+            className="journal-prompts"
+            role="group"
+            aria-label="Journal writing prompts"
+          >
+            {[
+              "What felt different?",
+              "A change in my routine",
+              "A little win today",
+            ].map((prompt) => (
+              <button
+                type="button"
+                key={prompt}
+                onClick={() =>
+                  update(
+                    "notes",
+                    `${form.notes}${form.notes ? "\n" : ""}${prompt}: `.slice(
+                      0,
+                      1500,
+                    ),
+                  )
+                }
+              >
+                {prompt}
+              </button>
+            ))}
+          </div>
+          <small className="muted">
+            Water and sleep start at zero for a new entry. Adjust them to
+            reflect your day; the values shown are what you save.
+          </small>
+          <button className="button primary" type="submit" disabled={saving}>
             <Save size={17} />
-            Save daily check-in
+            {saving ? "Saving check-in…" : "Save daily check-in"}
           </button>
           {s.logs.some((l) => l.date === form.date) && (
             <button
@@ -212,6 +265,26 @@ export default function DailyLogPage() {
           </small>
         </form>
         <div>
+          <section className="journal-fieldnote">
+            <img
+              src="/images/simple-ritual.webp"
+              alt="A quiet still life of a cotton cloth and ceramic water bowl"
+              loading="lazy"
+              width="900"
+              height="600"
+            />
+            <div>
+              <p className="eyebrow">ONE MINUTE, JUST FOR YOU</p>
+              <h2>Notice the small things.</h2>
+              <p>
+                Not every day needs a revelation. A simple observation is
+                enough.
+              </p>
+              <span className="tag">
+                <BookOpen size={14} /> {week.length} check-ins this week
+              </span>
+            </div>
+          </section>
           <section className="soft-panel">
             <p className="eyebrow">JOURNAL GUIDE</p>
             <h2>Make your notes useful later</h2>

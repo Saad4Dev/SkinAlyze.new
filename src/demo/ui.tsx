@@ -59,11 +59,15 @@ export function Modal({
   useEffect(() => {
     const previous = document.activeElement as HTMLElement;
     const overflow = document.body.style.overflow;
+    const dialog = ref.current;
     document.body.style.overflow = "hidden";
-    ref.current?.showModal();
+    dialog?.showModal();
     return () => {
+      dialog?.close();
       document.body.style.overflow = overflow;
-      if (previous?.isConnected) previous.focus();
+      requestAnimationFrame(() => {
+        if (previous?.isConnected) previous.focus();
+      });
     };
   }, []);
   return (

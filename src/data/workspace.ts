@@ -1,5 +1,5 @@
 import { useDemo } from "../demo/store";
-import { useAccount } from "./accountStore";
+import { useAccount, mutate } from "./accountStore";
 import { useAuthStore } from "../context/authStore";
 export { today, logScore, seedScores, profileInitials } from "../demo/store";
 export type { Product, Goal, Log, Analysis, DemoState } from "../demo/store";
@@ -19,3 +19,16 @@ useWorkspace.getState = () =>
   useAuthStore.getState().token === "local-demo"
     ? useDemo.getState()
     : useAccount.getState();
+
+// Keep forms open until an account write is confirmed; demo writes remain local.
+export async function saveWorkspace(
+  path: string,
+  body: unknown,
+  demoWrite: () => void,
+) {
+  if (useAuthStore.getState().token === "local-demo") {
+    demoWrite();
+    return true;
+  }
+  return (await mutate(path, body)) === true;
+}

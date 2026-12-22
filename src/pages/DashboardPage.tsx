@@ -31,6 +31,7 @@ import {
 } from "../demo/motion";
 import { usePreference } from "../demo/preferences";
 import Trend from "../demo/Trend";
+import { routineProducts } from "../lib/workspaceInsights";
 export default function DashboardPage() {
   const s = useDemo();
   const isDemo = useIsDemo();
@@ -42,9 +43,7 @@ export default function DashboardPage() {
   );
   const [range, setRange] = usePreference("overview-period", [7, 14], 14);
   const checked = s.routineDate === today() ? s.routine : {};
-  const products = s.products.filter(
-    (x) => x.active && (period === "Morning" || x.category !== "Sunscreen"),
-  );
+  const products = routineProducts(s.products, s.preferences, period);
   const done = products.filter((x) => checked[period + x.id]).length;
   const score = s.logs.length ? logScore(s.logs[0].condition) : SAMPLE_SCORE;
   const recent = s.analyses[0];
@@ -145,12 +144,15 @@ export default function DashboardPage() {
             <strong>
               <AnimatedNumber
                 value={
-                  s.products.filter(
-                    (x) => x.active && checked["Morning" + x.id],
+                  routineProducts(s.products, s.preferences, "Morning").filter(
+                    (x) => checked["Morning" + x.id],
                   ).length
                 }
               />
-              <em>/ {s.products.filter((x) => x.active).length} steps</em>
+              <em>
+                / {routineProducts(s.products, s.preferences, "Morning").length}{" "}
+                steps
+              </em>
             </strong>
             <span>Make a little time for you</span>
           </div>

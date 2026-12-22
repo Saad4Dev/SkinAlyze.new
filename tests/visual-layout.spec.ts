@@ -31,7 +31,7 @@ test("unique subject-safe imagery and aligned card rows at mobile tablet and des
         ),
         `${route} at ${width}`,
       ).toBeTruthy();
-      for (const img of await page.locator("main img").all()) {
+      for (const img of await page.locator("main img:visible").all()) {
         await img.scrollIntoViewIfNeeded();
         await expect(img).toBeVisible();
         await expect

@@ -223,7 +223,7 @@ test("hosted auth, isolated CRUD, private images and independent browser persist
     .fill("Browser moisturiser");
   await page
     .getByRole("dialog")
-    .getByRole("combobox")
+    .getByRole("combobox", { name: "Category", exact: true })
     .selectOption("Moisturizer");
   await page.getByRole("button", { name: "Save product", exact: true }).click();
   await expect(
@@ -279,7 +279,14 @@ test("hosted auth, isolated CRUD, private images and independent browser persist
     .filter({ hasText: "Browser progress check" });
   await expect(reflection).toBeVisible();
   await reflection.getByRole("button", { name: "View private photo" }).click();
-  await expect(page.getByRole("dialog").getByRole("img", {name: "Your private progress reference", exact:true})).toBeVisible();
+  await expect(
+    page
+      .getByRole("dialog")
+      .getByRole("img", {
+        name: "Your private progress reference",
+        exact: true,
+      }),
+  ).toBeVisible();
   await page.getByRole("button", { name: "Close dialog" }).click();
   await reflection
     .getByRole("button", { name: "Delete record & photo" })

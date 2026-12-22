@@ -77,3 +77,13 @@ PLAYWRIGHT_BASE_URL=https://skinalyzenew.vercel.app RUN_LIVE_TESTS=true npx play
 For a one-off public-registration/SMTP-request check, also set `RUN_AUTH_EMAIL_REQUESTS=true` and privately supply an owner-controlled `EMAIL_TEST_ADDRESS`. This sends two emails to a fresh inbox alias, verifies confirmation enforcement and exercises production confirmation/recovery callbacks using generated single-use tokens. It does not assert inbox delivery. Run it only when necessary to conserve the free email allowance. Traces are disabled and disposable users are deleted.
 
 No paid services or trials are required. Brevo sender reputation and free-plan quotas remain operational constraints. Physical-device checks and a second independent inbox remain additional acceptance coverage rather than proof supplied by automated browser contexts.
+
+## Workspace design and interaction refinement
+
+The workspace uses the existing local image library and a shared `studio.css` theme; no external font, image API or UI dependency was added. Authenticated journal charts plot only saved water/sleep observations, with an accessible data table and date links back to the journal. Guest simulations remain labelled and isolated.
+
+Per-product routine schedules use the existing owner-scoped preferences (`routine-time-<product ID>`: Morning, Evening or Both). Existing products keep their prior schedule by default: sunscreen in the morning and other categories in both periods. Pausing a product removes it from checklists. Schedules are organisational preferences, not product-use instructions.
+
+Forms retain their inputs until the API confirms a save. The onboarding view keeps account administration on the full profile page. Optional routine-framework reading is separate from personalised, rule-based guidance. The existing database, authentication configuration, private image policies and deployment destinations are unchanged.
+
+`tests/studio.spec.ts` covers guest schedules/saved notes and opt-in hosted-account onboarding, failed-save recovery, schedules, journal/date links, goals and layouts at mobile, tablet and desktop sizes. It creates and removes isolated test users; it sends no authentication emails. Existing delivery verification remains valid because email configuration and callbacks are unchanged.
