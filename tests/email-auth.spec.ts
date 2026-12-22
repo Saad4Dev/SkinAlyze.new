@@ -103,8 +103,12 @@ test("real delivered signup and recovery links, verification enforcement and per
       .getByRole("button", { name: "Confirm email address", exact: true })
       .click();
     await expect(
-      page.getByRole("heading", { name: "Good to see you, Email." }),
+      page.getByRole("heading", { name: "A profile as unique as you." }),
     ).toBeVisible({ timeout: 20000 });
+    await page.goto("/");
+    await expect(
+      page.getByRole("heading", { name: "Good to see you, Email." }),
+    ).toBeVisible();
     const login = await publicClient.auth.signInWithPassword({
       email,
       password,

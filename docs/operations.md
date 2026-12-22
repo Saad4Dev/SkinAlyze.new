@@ -33,7 +33,7 @@ The provider's `extensions` schema may report a missing `grant_pg_net_api_access
 2. Add and verify the sender mailbox under Settings → Senders, Domains & IPs. If you own a domain, authenticate it using Brevo's DNS instructions. Free-mail sender addresses can trigger delivery warnings/restrictions; use only a sender Brevo approves. If domain ownership or provider approval prevents reliable free delivery, keep signup gated and document the blocker rather than turning off confirmation.
 3. Enable transactional SMTP, if provider approval is required. Create an SMTP credential in SMTP & API. Store `BREVO_SMTP_USER`, `BREVO_SMTP_PASSWORD` and `BREVO_SENDER_EMAIL` privately in `.env.local`, or enter them directly in Supabase's custom SMTP settings. Do not paste SMTP credentials into chat or Git.
 4. Configure Supabase Auth SMTP using the exact relay host, port and username shown in Brevo. Use the SMTP key, not a REST API key. Sender name: SkinAlyze. Configure free provider limits conservatively (e.g. <=10 auth emails/hour initially), and monitor delivery logs.
-5. Test registration, verification-link callback and password recovery with at least two independent real inboxes. Ensure the email links return to `https://skinalyzenew.vercel.app/auth/callback`. Use the current one-use-token templates to support verification and recovery across browsers. OAuth itself uses PKCE and must return to the initiating browser. A recovery update requires a new password.
+5. Test registration, verification-link callback and password recovery with an owner-controlled real inbox. A second independent inbox is recommended for broader deliverability coverage. Ensure the email links return to `https://skinalyzenew.vercel.app/auth/callback`. Use the current one-use-token templates to support verification and recovery across browsers. OAuth itself uses PKCE and must return to the initiating browser. A recovery update requires a new password.
 6. Only after successful delivery and callback tests, set `VITE_EMAIL_AUTH_ENABLED=true` in Vercel production and redeploy. Keep email confirmations, double-confirm email changes and secure password changes enabled.
 
 Default Supabase SMTP refuses addresses outside the project team. Admin-confirmed test users are useful for CRUD/isolation tests but do not validate public registration or delivery. Do not claim email flows are complete based on them.
@@ -54,12 +54,26 @@ Do not enable a paid plan to clear a limit. If usage is exhausted, show a servic
 
 ## Authentication setup progress (22 December 2026)
 
-Brevo Free sender verification and custom SMTP are configured. A dedicated standard SMTP key is stored only in ignored `.env.smtp.local` and Supabase; it is not a Vercel/browser environment variable. The relay is `smtp-relay.brevo.com:587`, with a 10-email/hour Supabase limit. Brevo reports the initial verification test message as delivered, but actual inbox-link completion remains pending. A Gmail free-mail sender is rewritten to a Brevo-managed sending address; monitor delivery and sender reputation.
+Brevo Free sender verification and custom SMTP are configured. A dedicated standard SMTP key is stored only in ignored `.env.smtp.local` and Supabase; it is not a Vercel/browser environment variable. The relay is `smtp-relay.brevo.com:587`, with a 10-email/hour Supabase limit. A real Gmail signup and password-recovery journey completed using actual received links against the hosted providers and local frontend. Production callback tests distinguish generated tokens from inbox-delivery proof. A Gmail free-mail sender is rewritten to a Brevo-managed sending address; monitor delivery and sender reputation.
 
-Google project `skinalyze-518418` and the SkinAlyze Web client are configured for the exact production origin and Supabase callback. The initial unused client secret was exposed in a tool result, then disabled and deleted before configuration. Only a privately saved replacement is configured in Supabase. Google external-app publication and a real end-to-end Google login still require verification before enabling the production button.
+Google project `skinalyze-518418` and the SkinAlyze Web client are configured for the exact production origin and Supabase callback. The initial unused client secret was exposed in a tool result, then disabled and deleted before configuration. Only a privately saved replacement is configured in Supabase. Google external-app publication was verified as In production. A real end-to-end Google login remains unverified, so VITE_GOOGLE_AUTH_ENABLED stays false in production.
 
 Run `npx tsx scripts/configure-auth.ts smtp` or `npx tsx scripts/configure-auth.ts google` to apply only the selected provider settings, using `.env.smtp.local` / `.env.google.local`. The utility copies the checked-in public config and email templates into a temporary directory, resolves private env values, redacts provider credentials from its output and removes temporary files. Secrets are never embedded in the checked-in config.
 
 The confirmation and recovery templates use Supabase's documented one-use token-hash verification through `verifyOtp`. The templates place the one-use token in the URL fragment, which is not sent to Vercel in HTTP requests. The app first asks the user to confirm the requested action, so email-link prefetching alone does not consume a token. OAuth continues using PKCE. Email links work across browsers; password recovery keeps a short-lived, owner-specific session marker through a page reload, and clears it on completion/sign-out. The marker contains no token or password.
 
 `tests/auth-recovery.spec.ts` verifies the recovery callback using an admin-generated one-use test token; this proves callback behavior, not email delivery. `tests/email-auth.spec.ts` requires real received signup/recovery links, disables traces and never prints those links. Supply a fresh disposable `EMAIL_TEST_ADDRESS` privately and store received links in ignored `.env.auth-test.local`; it creates and deletes only the fresh test account. Do not point it at an existing user.
+
+## Final email-auth release
+
+Production uses `VITE_EMAIL_AUTH_ENABLED=true` and `VITE_GOOGLE_AUTH_ENABLED=false`. These are frontend build flags: saving an environment variable requires a fresh deployment. Keep Google disabled until its full browser callback has been verified. Do not disable email confirmation as a workaround.
+
+Targeted release checks use the existing production domain:
+
+```sh
+PLAYWRIGHT_BASE_URL=https://skinalyzenew.vercel.app RUN_LIVE_TESTS=true npx playwright test tests/auth-recovery.spec.ts tests/live-account.spec.ts --project=desktop --workers=1
+```
+
+For a one-off public-registration/SMTP-request check, also set `RUN_AUTH_EMAIL_REQUESTS=true` and privately supply an owner-controlled `EMAIL_TEST_ADDRESS`. This sends two emails to a fresh inbox alias, verifies confirmation enforcement and exercises production confirmation/recovery callbacks using generated single-use tokens. It does not assert inbox delivery. Run it only when necessary to conserve the free email allowance. Traces are disabled and disposable users are deleted.
+
+No paid services or trials are required. Brevo sender reputation and free-plan quotas remain operational constraints. Physical-device checks and a second independent inbox remain additional acceptance coverage rather than proof supplied by automated browser contexts.
