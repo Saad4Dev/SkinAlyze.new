@@ -169,7 +169,7 @@
 }
 .overview-middle {
   grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-  align-items: stretch;
+  align-items: start;
 }
 .app-shell .overview-middle > .journal-chart {
   background: #fffefa;
