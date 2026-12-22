@@ -37,6 +37,10 @@ export default function LoginPage() {
   }, [auth.ready, auth.isAuthenticated, auth.token, auth.recovering, navigate]);
   async function submit(recover = false) {
     if (!supabase) return;
+    if (recover && !email.trim()) {
+      setError("Enter your email address above to request a password reset.");
+      return;
+    }
     setPending(true);
     setError("");
     setFeedback("");
@@ -191,8 +195,26 @@ export default function LoginPage() {
               Track daily habits, organise your essentials and explore sample
               skin insights in one personal workspace.
             </p>
+            {!auth.recovering && (
+              <nav className="account-access" aria-label="Account access">
+                <Link
+                  className="button secondary"
+                  to="/login"
+                  aria-current={!register ? "page" : undefined}
+                >
+                  Sign in
+                </Link>
+                <Link
+                  className="button primary"
+                  to="/register"
+                  aria-current={register ? "page" : undefined}
+                >
+                  Create account
+                </Link>
+              </nav>
+            )}
             <button
-              className="button primary full-width"
+              className="button secondary full-width"
               onClick={() => enter()}
             >
               Explore preview
@@ -301,7 +323,7 @@ export default function LoginPage() {
                 <button
                   type="button"
                   className="text-link"
-                  disabled={pending || !emailAuthEnabled || !email}
+                  disabled={pending || !emailAuthEnabled}
                   onClick={() => void submit(true)}
                 >
                   Forgot password?
@@ -358,7 +380,7 @@ export default function LoginPage() {
                 />
               </label>
               <button type="submit" className="button secondary full-width">
-                Create a personal profile
+                Personalise guest preview
                 <ArrowRight size={17} />
               </button>
             </form>
@@ -368,9 +390,9 @@ export default function LoginPage() {
               privately with Supabase.
             </p>
             <p className="auth-bottom">
-              {register ? "Already explored?" : "New to thoughtful skincare?"}{" "}
+              {register ? "Already have an account?" : "New to SkinAlyze?"}{" "}
               <Link to={register ? "/login" : "/register"}>
-                {register ? "Enter your workspace" : "Start your journey"}
+                {register ? "Sign in" : "Create account"}
               </Link>
             </p>
             <div className="demo-disclaimer">

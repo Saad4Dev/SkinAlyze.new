@@ -1646,6 +1646,14 @@ progress::-moz-progress-bar {
 .auth-form-inner {
   max-width: 370px;
 }
+.account-access {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.account-access .button {
+  flex: 1;
+}
 .auth-form h2 {
   font-size: 30px;
   letter-spacing: -1px;
