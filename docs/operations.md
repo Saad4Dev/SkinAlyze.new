@@ -95,3 +95,11 @@ The UI uses warm ivory `#F7F5EF`, soft sage `#E1E7D9`, deep forest `#2B4438`, te
 `/onboarding` is a dedicated three-step experience. It uses the existing profile and assessment-draft endpoints; continuing saves the selected skin profile/draft, and the final confirmation clears the draft. Settings and account administration remain at `/profile`. No schema or authentication changes are needed.
 
 The dashboard's weekly arc counts real journal days, never skin health. Product/routine photographs illustrate categories rather than a user's exact products. The journal month calendar, hydration controls, stress choices and reviewed-field indicator operate on the existing log model; the indicator is not a wellbeing score. Analytics supports custom dates, keyboard/touch exploration of observed points and comparisons with the immediately preceding equal-length calendar period. Averages use only logged days; insufficient history is explicitly identified.
+
+## Interactive consumer workspace
+
+The account dashboard shows water intake, sleep and journal coverage with lightweight SVG sparklines/rings. These use only saved observations; empty history is explicit. There are no image-derived skin measurements. Dashboard Daily/Weekly/Monthly filters select the last 1/7/30 calendar days, and detailed analytics retain custom date ranges.
+
+Chart curves are bounded cubic connectors between recorded points, not predictions or invented intermediate measurements. A visible callout follows the nearest saved observation on mouse movement/tap; an accessible slider and data table provide keyboard/nonvisual alternatives. Transitions respect reduced motion. Content remains visible without waiting for a scroll observer.
+
+Private photo browsing fetches one owned signed link on demand. Newer/earlier navigation and refresh use the same ownership-checked endpoint and 60-second expiry. History can be filtered to photographs or written notes. No automatic mass thumbnail fetch or external image provider was added. Skeleton loading states are decorative and announce a text status without showing pretend values.

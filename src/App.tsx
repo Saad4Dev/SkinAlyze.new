@@ -6,6 +6,7 @@ import { useAccountSession } from "./components/AccountSession";
 import { useAccount, loadAccount } from "./data/accountStore";
 import PrivacyPage from "./pages/PrivacyPage";
 import Layout from "./components/Layout";
+import LoadingSkeleton from "./components/LoadingSkeleton";
 const Login = lazy(() => import("./pages/auth/LoginPage"));
 const Callback = lazy(() => import("./pages/auth/CallbackPage"));
 const Dashboard = lazy(() => import("./pages/DashboardPage"));
@@ -76,7 +77,7 @@ function Protected() {
             <Link to="/login">Back to sign in</Link>
           </>
         ) : (
-          <p role="status">Loading your saved records…</p>
+          <LoadingSkeleton/>
         )}
       </div>
     );

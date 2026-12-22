@@ -280,6 +280,19 @@ test("hosted auth, isolated CRUD, private images and independent browser persist
   await expect(reflection).toBeVisible();
   await reflection.getByRole("button", { name: "View private photo" }).click();
   await expect(
+    page.getByRole("dialog").getByRole("img", {
+      name: "Your private progress reference",
+      exact: true,
+    }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Earlier", exact: true }).click();
+  await expect(
+    page.getByRole("dialog").locator(".photo-caption"),
+  ).toContainText("Progress reference");
+  await page
+    .getByRole("button", { name: "Refresh private link", exact: true })
+    .click();
+  await expect(
     page
       .getByRole("dialog")
       .getByRole("img", {
@@ -287,7 +300,16 @@ test("hosted auth, isolated CRUD, private images and independent browser persist
         exact: true,
       }),
   ).toBeVisible();
+  await page.getByRole("button", { name: "Newer", exact: true }).click();
+  await expect(
+    page.getByRole("dialog").locator(".photo-caption"),
+  ).toContainText("Browser progress check");
   await page.getByRole("button", { name: "Close dialog" }).click();
+  await page.getByRole("button", { name: "Notes only", exact: true }).click();
+  await expect(
+    page.getByText("There are no reflections in this view.", { exact: false }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "With photos", exact: true }).click();
   await reflection
     .getByRole("button", { name: "Delete record & photo" })
     .click();

@@ -1,5 +1,11 @@
-import { useState, useEffect } from "react";
-import { Camera, ShieldCheck, BookOpen } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
+import {
+  Camera,
+  ShieldCheck,
+  BookOpen,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
 import { Link } from "react-router-dom";
 import {
   useAccount,
@@ -19,6 +25,24 @@ export default function AccountAnalysisPage() {
   const [remove, setRemove] = useState<string | null>(null);
   const [image, setImage] = useState("");
   const [preview, setPreview] = useState("");
+  const [filter, setFilter] = useState("All reflections");
+  const [selectedPhoto, setSelectedPhoto] = useState("");
+  const [imageLoading, setImageLoading] = useState(false);
+  const [imageError, setImageError] = useState("");
+  const imageRequest = useRef(0);
+  const photos = s.photos.filter((p) => p.imagePath);
+  const visible = s.photos.filter(
+    (p) =>
+      filter === "All reflections" ||
+      (filter === "With photos" ? p.imagePath : !p.imagePath),
+  );
+  const photoIndex = photos.findIndex((p) => p.id === selectedPhoto);
+  useEffect(
+    () => () => {
+      imageRequest.current++;
+    },
+    [],
+  );
   useEffect(() => {
     if (!file) {
       setPreview("");
@@ -82,14 +106,22 @@ export default function AccountAnalysisPage() {
     }
   }
   async function view(id: string) {
+    const request = ++imageRequest.current;
     setError("");
+    setSelectedPhoto(id);
+    setImage("");
+    setImageError("");
+    setImageLoading(true);
     try {
       const result = await accountRequest<{ signedUrl: string }>(
         `analyses/${id}/image`,
       );
-      setImage(result.signedUrl);
+      if (request === imageRequest.current) setImage(result.signedUrl);
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Unable to open photo.");
+      if (request === imageRequest.current)
+        setImageError(e instanceof Error ? e.message : "Unable to open photo.");
+    } finally {
+      if (request === imageRequest.current) setImageLoading(false);
     }
   }
   return (
@@ -200,9 +232,31 @@ export default function AccountAnalysisPage() {
         <section className="panel reflection-history">
           <p className="eyebrow">YOUR PRIVATE FIELD NOTES</p>
           <h2>Your progress and guidance history</h2>
-          {s.photos.length ? (
-            s.photos.map((a) => (
+          <div
+            className="care-filters"
+            role="group"
+            aria-label="Reflection history filter"
+          >
+            {["All reflections", "With photos", "Notes only"].map((value) => (
+              <button
+                key={value}
+                aria-pressed={filter === value}
+                className={filter === value ? "active" : ""}
+                onClick={() => setFilter(value)}
+              >
+                {value}
+              </button>
+            ))}
+          </div>
+          {visible.length ? (
+            visible.map((a) => (
               <article className="insight-disclosure" key={a.id}>
+                <span className="reflection-kind">
+                  {a.imagePath ? <Camera size={14} /> : <BookOpen size={14} />}{" "}
+                  {a.imagePath
+                    ? "Private photo & note"
+                    : "A written reflection"}
+                </span>
                 <h3>{new Date(a.date).toLocaleString()}</h3>
                 <p>{a.notes}</p>
                 <details>
@@ -234,20 +288,81 @@ export default function AccountAnalysisPage() {
               <BookOpen size={34} />
               <h3>Every change has a little context.</h3>
               <p>
-                Your saved reflections and optional photos will appear here.
-                Start with what you noticed; a photo is never required.
+                {s.photos.length
+                  ? "There are no reflections in this view. Choose another filter to see your history."
+                  : "Your saved reflections and optional photos will appear here. Start with what you noticed; a photo is never required."}
               </p>
             </div>
           )}
         </section>
       </div>
-      {image && (
-        <Modal title="Your private progress photo" onClose={() => setImage("")}>
-          <img
-            className="account-photo"
-            src={image}
-            alt="Your private progress reference"
-          />
+      {selectedPhoto && (
+        <Modal
+          title="Your private progress photo"
+          onClose={() => {
+            imageRequest.current++;
+            setImage("");
+            setSelectedPhoto("");
+          }}
+        >
+          {imageLoading && <p role="status">Opening your private photo…</p>}
+          {imageError && (
+            <p role="alert" className="error">
+              {imageError}
+            </p>
+          )}
+          {image && (
+            <div className="photo-lightbox">
+              <img
+                className="account-photo"
+                src={image}
+                alt="Your private progress reference"
+                onError={() =>
+                  setImageError(
+                    "This photo link could not load or has expired. Refresh the private link to try again.",
+                  )
+                }
+              />
+            </div>
+          )}
+          <div className="photo-history-navigation">
+            <button
+              className="button secondary"
+              disabled={imageLoading || photoIndex <= 0}
+              onClick={() => void view(photos[photoIndex - 1].id)}
+            >
+              <ChevronLeft size={16} />
+              Newer
+            </button>
+            <span>
+              {photoIndex + 1} / {photos.length}
+            </span>
+            <button
+              className="button secondary"
+              disabled={
+                imageLoading ||
+                photoIndex < 0 ||
+                photoIndex >= photos.length - 1
+              }
+              onClick={() => void view(photos[photoIndex + 1].id)}
+            >
+              Earlier
+              <ChevronRight size={16} />
+            </button>
+          </div>
+          {photos[photoIndex] && (
+            <p className="photo-caption">
+              {new Date(photos[photoIndex].date).toLocaleDateString()} ·{" "}
+              {photos[photoIndex].notes}
+            </p>
+          )}
+          <button
+            className="text-link"
+            disabled={imageLoading}
+            onClick={() => void view(selectedPhoto)}
+          >
+            Refresh private link
+          </button>
           <p>
             This link expires in one minute. Save a copy to your device before
             deleting this record.

@@ -82,37 +82,5 @@ export function Reveal({
   children: ReactNode;
   className?: string;
 }) {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = ref.current;
-    if (
-      !el ||
-      !("IntersectionObserver" in window) ||
-      window.matchMedia("(prefers-reduced-motion:reduce)").matches
-    )
-      return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("revealed");
-            observer.unobserve(entry.target);
-          }
-        }
-      },
-      { threshold: 0, rootMargin: "0px 0px -20px 0px" },
-    );
-    for (const section of el.querySelectorAll("section")) {
-      if (section.getBoundingClientRect().top > window.innerHeight - 20) {
-        section.classList.add("reveal-wait");
-        observer.observe(section);
-      }
-    }
-    return () => observer.disconnect();
-  }, []);
-  return (
-    <div ref={ref} className={`reveal ${className}`}>
-      {children}
-    </div>
-  );
+  return <div className={`reveal ${className}`}>{children}</div>;
 }

@@ -1,20 +1,12 @@
 import { Link } from "react-router-dom";
-import {
-  ArrowUpRight,
-  Check,
-  Droplets,
-  Flame,
-  BookOpen,
-  Sparkles,
-  Target,
-} from "lucide-react";
+import { ArrowUpRight, Check, Sparkles } from "lucide-react";
 import { useAccount } from "../data/accountStore";
 import { today } from "../demo/store";
 import { PageHeading, SectionLink } from "../demo/ui";
 import WeeklyCompass from "./WeeklyCompass";
 import RoutineChecklist from "./RoutineChecklist";
 import JournalChart from "./JournalChart";
-import { journalStreak, recentLogs } from "../lib/workspaceInsights";
+import HabitInsights from "./HabitInsights";
 export default function AccountOverview() {
   const s = useAccount();
   const recent = s.logs[0];
@@ -53,7 +45,7 @@ export default function AccountOverview() {
         }
       />
       <div className="account-opening">
-        <section className="studio-cover">
+        <section className="studio-cover portrait-cover">
           <div className="studio-cover-copy">
             <span className="tag">YOUR EVERYDAY, WITH INTENTION</span>
             <h2>
@@ -75,7 +67,7 @@ export default function AccountOverview() {
             </Link>
           </div>
           <img
-            src="/images/skincare-still-life.webp"
+            src="/images/welcome-portrait-960.webp"
             alt=""
             width="900"
             height="600"
@@ -84,45 +76,7 @@ export default function AccountOverview() {
         </section>
         <WeeklyCompass />
       </div>
-      <div className="stats-row studio-stats">
-        {[
-          {
-            icon: BookOpen,
-            label: "Journal entries",
-            value: s.logs.length,
-            caption: "Moments you’ve noticed",
-          },
-          {
-            icon: Flame,
-            label: "Current journal streak",
-            value: journalStreak(s.logs),
-            caption: "Consecutive days · no pressure",
-          },
-          {
-            icon: Droplets,
-            label: "Water today",
-            value: loggedToday ? `${loggedToday.water} glasses` : "Not logged",
-            caption: "Your own reported intake",
-          },
-          {
-            icon: Target,
-            label: "Goals complete",
-            value: `${s.goals.filter((g) => g.current >= g.target).length} / ${s.goals.length}`,
-            caption: "Small intentions, made real",
-          },
-        ].map(({ icon: Icon, label, value, caption }) => (
-          <div key={label}>
-            <span className="stat-icon sage">
-              <Icon size={20} />
-            </span>
-            <div>
-              <small>{label}</small>
-              <strong>{value}</strong>
-              <span>{caption}</span>
-            </div>
-          </div>
-        ))}
-      </div>
+      <HabitInsights />
       {steps.some((step) => !step.done) && (
         <section className="panel starting-points">
           <div className="panel-heading">
@@ -154,7 +108,7 @@ export default function AccountOverview() {
         </section>
       )}
       <div className="overview-middle">
-        <JournalChart logs={recentLogs(s.logs, 14)} />
+        <JournalChart logs={s.logs} ranges />
         <RoutineChecklist />
       </div>
       {recent && (

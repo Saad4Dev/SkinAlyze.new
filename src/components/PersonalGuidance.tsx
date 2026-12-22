@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useAccount, accountRequest, type Rule } from "../data/accountStore";
+import LoadingSkeleton from "./LoadingSkeleton";
 import { RuleCards } from "../pages/AccountAnalysisPage";
 export default function PersonalGuidance() {
   const s = useAccount();
@@ -48,7 +49,7 @@ export default function PersonalGuidance() {
         <span>{s.logs.length} journal entries</span>
       </div>
       {loading ? (
-        <p role="status">Preparing your guidance…</p>
+        <LoadingSkeleton compact />
       ) : error ? (
         <>
           <p role="alert" className="error">

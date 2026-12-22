@@ -239,6 +239,11 @@ test("account studio uses real records, preserves failed forms and works at thre
     await expect(page.locator(".observation-inspector strong")).toContainText(
       "7",
     );
+    const chart = page.locator(".journal-svg");
+    if (test.info().project.name === "mobile")
+      await chart.tap({ position: { x: 50, y: 80 } });
+    else await chart.click({ position: { x: 50, y: 80 } });
+    await expect(page.locator(".chart-tooltip")).toBeVisible();
     await page
       .getByRole("button", { name: "Choose dates", exact: true })
       .click();
@@ -255,6 +260,34 @@ test("account studio uses real records, preserves failed forms and works at thre
     await expect(
       page.getByLabel("Journal date", { exact: true }),
     ).not.toHaveValue(new Date().toISOString().slice(0, 10));
+    await page.goto("/");
+    await expect(page.locator(".habit-tile")).toHaveCount(3);
+    await expect(page.locator(".hydration-tile strong")).toContainText("1");
+    const chartRange = page.getByRole("group", {
+      name: "Chart date range",
+      exact: true,
+    });
+    await chartRange
+      .getByRole("button", { name: "Daily", exact: true })
+      .click();
+    await expect(page.locator(".journal-svg")).toHaveAttribute(
+      "aria-label",
+      /from 1 saved observations/,
+    );
+    await chartRange
+      .getByRole("button", { name: "Monthly", exact: true })
+      .click();
+    await expect(page.locator(".journal-svg")).toHaveAttribute(
+      "aria-label",
+      /from 2 saved observations/,
+    );
+    await chartRange
+      .getByRole("button", { name: "Weekly", exact: true })
+      .click();
+    await expect(page.locator(".journal-svg")).toHaveAttribute(
+      "aria-label",
+      /from 2 saved observations/,
+    );
     await page.goto("/goals");
     await page.getByRole("button", { name: "Set a goal", exact: true }).click();
     await page
@@ -330,6 +363,7 @@ test("account studio uses real records, preserves failed forms and works at thre
       }
     }
     await page.goto("/");
+    await expect(page.locator(".habit-insights")).toBeVisible();
     await page.screenshot({
       path: `/tmp/skinalyze-studio-account-${test.info().project.name}.png`,
       fullPage: true,

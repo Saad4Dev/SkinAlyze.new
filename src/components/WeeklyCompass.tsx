@@ -1,10 +1,12 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { useWorkspace } from "../data/workspace";
+import { useAnimatedValue } from "../demo/motion";
 import { dateKey, recentLogs } from "../lib/workspaceInsights";
 export default function WeeklyCompass() {
   const s = useWorkspace();
   const days = recentLogs(s.logs, 7).length;
+  const displayed = useAnimatedValue((days * 100) / 7);
   return (
     <section className="weekly-compass">
       <div className="compass-heading">
@@ -22,7 +24,7 @@ export default function WeeklyCompass() {
             cy="80"
             r="67"
             pathLength="100"
-            strokeDasharray={`${(days / 7) * 100} 100`}
+            strokeDasharray={`${displayed} 100`}
           />
         </svg>
         <div>

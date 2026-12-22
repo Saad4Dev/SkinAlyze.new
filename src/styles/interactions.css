@@ -1,0 +1,771 @@
+/* A tactile consumer workspace: visible data, gentle motion, quiet chrome. */
+.app-shell .topbar {
+  background: #f7f5efdc;
+}
+.app-shell .workspace main {
+  padding-top: 26px;
+}
+.app-shell .page-heading {
+  margin-bottom: 24px;
+}
+.app-shell .page-heading h1 {
+  font-size: clamp(34px, 2.8vw, 45px);
+}
+.account-opening {
+  grid-template-columns: minmax(0, 1.8fr) minmax(255px, 0.8fr);
+}
+.studio-cover.portrait-cover {
+  min-height: 305px;
+  background: #e6eadc;
+}
+.portrait-cover > img {
+  width: 58%;
+  left: auto;
+  object-fit: cover;
+  object-position: 50% 35%;
+}
+.portrait-cover::after {
+  background: linear-gradient(
+    90deg,
+    #e1e7d9 0%,
+    #e1e7d9 36%,
+    #e1e7d9b8 52%,
+    #e1e7d900 68%
+  );
+}
+.portrait-cover .studio-cover-copy {
+  width: 65%;
+  padding: 28px 30px;
+}
+.portrait-cover h2 {
+  font-size: clamp(36px, 3vw, 47px);
+  margin-top: 20px;
+}
+.portrait-cover p {
+  max-width: 255px;
+  font-size: 11px;
+  line-height: 1.8;
+}
+.weekly-compass {
+  padding: 20px;
+}
+.compass-circle {
+  width: 147px;
+  height: 147px;
+}
+.habit-insights {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 17px;
+  margin: 23px 0;
+}
+.habit-tile {
+  display: block;
+  border-radius: 19px;
+  border: 1px solid #dde3d3;
+  padding: 21px;
+  background: #fffefa;
+  color: #2b4438;
+  text-decoration: none;
+  overflow: hidden;
+  transition:
+    transform 0.2s,
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.habit-tile:hover {
+  transform: translateY(-3px);
+  border-color: #a5b59a;
+  box-shadow: 0 8px 20px #2b443810;
+}
+.hydration-tile {
+  background: #e9eee2;
+}
+.rest-tile {
+  background: #f0e8df;
+  border-color: #e0d6ca;
+}
+.consistency-tile {
+  background: #fffefa;
+}
+.habit-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.habit-top > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.habit-middle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 95px;
+  padding-top: 14px;
+}
+.habit-middle strong {
+  font:
+    500 39px/1.1 var(--font-heading),
+    serif;
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+}
+.habit-middle strong small {
+  display: block;
+  font:
+    10px/1.8 var(--font-interface),
+    sans-serif;
+  letter-spacing: 0;
+  margin-top: 6px;
+  color: #4e6046;
+}
+.habit-sparkline {
+  width: 43%;
+  max-width: 150px;
+  height: 64px;
+  color: #526f45;
+}
+.rest-tile .habit-sparkline {
+  color: #875944;
+}
+.habit-tile p {
+  margin: 15px 0 0;
+  color: #46563e;
+  font-size: 10px;
+  line-height: 1.8;
+}
+.habit-tile p > span {
+  display: block;
+  font-size: 9px;
+  color: #55634e;
+}
+.spark-empty {
+  font-size: 9px;
+  color: #506047;
+  line-height: 1.7;
+  text-align: right;
+  max-width: 100px;
+}
+.habit-ring {
+  width: 77px;
+  height: 77px;
+  transform: rotate(-90deg);
+  flex-shrink: 0;
+}
+.habit-ring circle {
+  stroke: #e2e8da;
+  stroke-width: 5;
+  fill: none;
+}
+.habit-ring .habit-ring-value {
+  stroke: #7b593f;
+  stroke-linecap: round;
+}
+.overview-middle {
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  align-items: stretch;
+}
+.app-shell .overview-middle > .journal-chart {
+  background: #fffefa;
+  padding: 25px;
+  border: 1px solid #e1e4d8;
+  border-radius: 19px;
+}
+.app-shell .journal-chart h2 {
+  font-size: 30px;
+}
+.app-shell .journal-chart .panel-heading {
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.chart-range {
+  display: flex;
+  gap: 4px;
+  margin-block: 12px 4px;
+  background: #f2f3e9;
+  border-radius: 25px;
+  width: fit-content;
+  padding: 3px;
+}
+.chart-range button {
+  min-width: 67px;
+  padding: 8px 13px;
+  border-radius: 22px;
+  font-size: 10px;
+  color: #4c5e42;
+  border: 0;
+  background: transparent;
+  transition: background 0.18s;
+}
+.chart-range button.selected {
+  background: #2b4438;
+  color: #f7f5ef;
+}
+.journal-svg {
+  margin: 14px 0 5px;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+.chart-tooltip rect {
+  fill: #2b4438;
+}
+.app-shell .journal-svg .chart-tooltip text {
+  fill: #f7f5ef;
+  font-size: 10px;
+  font-family: var(--font-interface), sans-serif;
+}
+.app-shell .journal-svg .chart-tooltip text:last-child {
+  font-weight: 600;
+}
+.app-shell .observation-inspector {
+  background: #eef1e7;
+  padding: 12px 16px;
+  gap: 18px;
+}
+.observation-inspector strong {
+  font-size: 30px;
+}
+.app-shell .journal-chart > .muted {
+  font-size: 10px;
+  margin: 13px 0;
+}
+.chart-data {
+  margin-top: 12px;
+  font-size: 10px;
+}
+.chart-empty {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr);
+  align-items: start;
+  column-gap: 17px;
+  padding-top: 22px;
+}
+.chart-empty-art {
+  position: relative;
+  grid-row: 1/4;
+  height: 140px;
+  border-radius: 48px 48px 12px 12px;
+  overflow: hidden;
+  background: #e1e7d9;
+}
+.chart-empty-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.chart-empty-art > svg {
+  position: absolute;
+  bottom: 9px;
+  left: 10px;
+  padding: 4px;
+  background: #f7f5ef;
+  border-radius: 5px;
+}
+.chart-empty h3 {
+  font-size: 26px;
+  margin: 2px 0 10px;
+}
+.chart-empty p {
+  font-size: 11px;
+  margin-bottom: 15px;
+}
+.chart-empty .button {
+  justify-self: start;
+  font-size: 10px;
+  min-height: 36px;
+}
+.app-shell .studio-routine {
+  border: 1px solid #dbe1d1;
+  padding: 24px;
+  background: #e7ecdf;
+}
+.illustrated-ritual .routine-step {
+  border-radius: 10px;
+  padding-inline: 5px;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+.illustrated-ritual .routine-step:hover {
+  background: #f7f5ef90;
+}
+.illustrated-ritual .routine-step.done {
+  background: #f7f5efa0;
+}
+.illustrated-ritual .routine-step .checkbox {
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+.illustrated-ritual .routine-step.done .checkbox {
+  background: #2b4438;
+  color: #fff;
+  border-color: #2b4438;
+}
+.ritual-thumbnail {
+  width: 54px;
+  height: 59px;
+}
+.ritual-finished {
+  background: #f7f5ef;
+  border-radius: 9px;
+  padding: 10px;
+  font-size: 11px;
+}
+.reflection-history .care-filters {
+  gap: 5px;
+  margin-top: 16px;
+}
+.app-shell .reflection-history .care-filters button {
+  font-size: 10px;
+  padding: 7px 11px;
+}
+.reflection-history article {
+  background: #fffefa;
+  padding: 18px;
+  border: 1px solid #dce3d2;
+  border-radius: 13px;
+  margin-bottom: 12px;
+}
+.reflection-history article.insight-disclosure > h3 {
+  font:
+    25px var(--font-heading),
+    serif;
+  margin: 12px 0;
+}
+.reflection-kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  color: #53634a;
+}
+.photo-lightbox {
+  background: #e9ede2;
+  border-radius: 12px;
+  overflow: hidden;
+  min-height: 140px;
+}
+.photo-lightbox .account-photo {
+  display: block;
+  max-height: 55dvh;
+  width: 100%;
+  object-fit: contain;
+}
+.photo-history-navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 17px 0;
+}
+.photo-history-navigation > span {
+  font-size: 11px;
+  color: #526346;
+}
+.photo-history-navigation .button {
+  font-size: 11px;
+  min-height: 38px;
+}
+.photo-caption {
+  font-size: 12px;
+  line-height: 1.8;
+  color: #45543d;
+  overflow-wrap: anywhere;
+}
+.reflection-empty {
+  border-radius: 18px;
+  background: #e1e7d970;
+  padding: 30px 22px;
+}
+.app-shell .product-card {
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
+}
+.app-shell .product-card:hover {
+  transform: translateY(-3px);
+}
+.app-shell .product-card .shelf-product-image {
+  transition: transform 0.35s;
+}
+.app-shell .product-card:hover .shelf-product-image {
+  transform: scale(1.025);
+}
+.app-shell .care-editorials .advice-art img {
+  transition: filter 0.25s;
+}
+.app-shell .care-editorials .advice-card:hover img {
+  filter: saturate(1.07);
+}
+.app-shell .goal-actions .button {
+  transition:
+    transform 0.15s,
+    background 0.15s;
+}
+.app-shell
+  :is(.button, .care-filters button, .journey-type-options button):active {
+  transform: translateY(1px);
+}
+.loading-skeleton {
+  padding: 15px;
+  width: min(100%, 1100px);
+  margin: 15px auto;
+}
+.skeleton-heading {
+  width: min(70%, 350px);
+  height: 28px;
+  border-radius: 8px;
+  margin: 0 0 24px;
+}
+.skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.skeleton-grid > div {
+  padding: 22px;
+  border-radius: 15px;
+  background: #f6f5ec;
+}
+.skeleton-grid i {
+  display: block;
+  height: 45px;
+  width: 45px;
+  border-radius: 50%;
+  margin-bottom: 15px;
+}
+.skeleton-grid span {
+  display: block;
+  height: 12px;
+  width: 80%;
+  margin-block: 10px;
+  border-radius: 6px;
+}
+.skeleton-grid span:last-child {
+  width: 60%;
+}
+.skeleton-feature {
+  height: 220px;
+  border-radius: 17px;
+  margin-top: 20px;
+}
+.skeleton-heading,
+.skeleton-grid :is(i, span),
+.skeleton-feature {
+  background: linear-gradient(100deg, #e3e7db 20%, #f5f6ed 45%, #e3e7db 70%);
+  background-size: 220% 100%;
+  animation: skeleton-light 1.5s linear infinite;
+}
+.loading-skeleton.compact {
+  padding: 0;
+  margin: 20px 0;
+}
+.compact .skeleton-heading {
+  height: 16px;
+}
+.app-shell
+  .workspace-fieldset
+  > .reveal
+  > :is(
+    section,
+    .habit-insights,
+    .account-opening,
+    .overview-middle,
+    .two-col
+  ) {
+  animation: content-arrive 0.3s ease-out both;
+}
+.app-shell .workspace-fieldset > .reveal > :nth-child(3) {
+  animation-delay: 0.035s;
+}
+.app-shell .workspace-fieldset > .reveal > :nth-child(4) {
+  animation-delay: 0.07s;
+}
+.app-shell .workspace-fieldset > .reveal > :nth-child(5) {
+  animation-delay: 0.1s;
+}
+.chart-line-entrance {
+  animation: chart-appear 0.32s ease-out;
+}
+.chart-area-entrance {
+  animation: chart-wash 0.32s ease-out;
+}
+.modal[open] {
+  animation: modal-arrive 0.18s ease-out;
+}
+:is(.app-shell, .modal) .success {
+  background: #e6eddd;
+  border: 1px solid #cddcc0;
+  padding: 12px 15px;
+  border-radius: 10px;
+  color: #35512d;
+  font-size: 12px;
+  animation: feedback-arrive 0.22s ease-out;
+}
+:is(.app-shell, .modal) .error {
+  border-left: 3px solid #9c523b;
+  padding: 9px 12px;
+  border-radius: 3px;
+  animation: feedback-arrive 0.2s ease-out;
+}
+.assessment-stage,
+.journey-form form {
+  animation: content-arrive 0.2s ease-out;
+}
+@keyframes content-arrive {
+  from {
+    transform: translateY(5px);
+    opacity: 0.85;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+@keyframes chart-appear {
+  from {
+    opacity: 0.3;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes chart-wash {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes skeleton-light {
+  to {
+    background-position: -220% 0;
+  }
+}
+@keyframes modal-arrive {
+  from {
+    transform: translateY(7px) scale(0.99);
+  }
+  to {
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes feedback-arrive {
+  from {
+    transform: translateY(3px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@media (max-width: 1200px) {
+  .habit-tile {
+    padding: 17px;
+  }
+  .habit-middle {
+    flex-wrap: wrap;
+    gap: 2px;
+    min-height: 125px;
+  }
+  .habit-middle strong {
+    font-size: 36px;
+  }
+  .habit-sparkline {
+    width: 100%;
+    max-width: none;
+    height: 45px;
+  }
+  .consistency-tile .habit-middle {
+    flex-wrap: nowrap;
+  }
+  .habit-ring {
+    width: 58px;
+    height: 58px;
+  }
+  .habit-insights {
+    gap: 12px;
+  }
+  .overview-middle {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  }
+}
+@media (max-width: 1000px) {
+  .account-opening {
+    grid-template-columns: 1fr;
+  }
+  .studio-cover.portrait-cover {
+    min-height: 300px;
+  }
+  .portrait-cover .studio-cover-copy {
+    width: 65%;
+  }
+  .compass-circle {
+    width: 135px;
+    height: 135px;
+  }
+  .overview-middle {
+    grid-template-columns: 1fr;
+  }
+  .habit-middle strong {
+    font-size: 34px;
+  }
+  .habit-ring {
+    width: 50px;
+    height: 50px;
+  }
+  .habit-tile p {
+    min-height: 38px;
+  }
+}
+@media (max-width: 760px) {
+  .habit-insights {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+  .habit-tile {
+    padding: 16px;
+  }
+  .habit-top > span {
+    font-size: 10px;
+    gap: 6px;
+  }
+  .habit-middle strong {
+    font-size: 34px;
+  }
+  .habit-tile p {
+    font-size: 9px;
+  }
+  .consistency-tile {
+    grid-column: 1/-1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px 12px;
+  }
+  .consistency-tile .habit-top {
+    grid-column: 1/-1;
+  }
+  .consistency-tile .habit-middle {
+    min-height: 80px;
+    padding: 10px 0 0;
+  }
+  .consistency-tile p {
+    align-self: center;
+    margin: 8px 0 0;
+  }
+  .habit-ring {
+    width: 60px;
+    height: 60px;
+  }
+  .portrait-cover .studio-cover-copy {
+    width: 72%;
+    padding: 25px;
+  }
+  .portrait-cover > img {
+    width: 60%;
+    object-position: 60% 35%;
+  }
+  .portrait-cover h2 {
+    font-size: 42px;
+  }
+  .portrait-cover p {
+    max-width: 190px;
+    font-size: 11px;
+  }
+  .app-shell .overview-middle > .journal-chart {
+    padding: 20px;
+  }
+  .app-shell .journal-svg .chart-tooltip text {
+    font-size: 14px;
+  }
+  .app-shell .journal-svg .chart-tooltip text:first-of-type {
+    display: none;
+  }
+  .app-shell .journal-svg .chart-tooltip text:last-child {
+    transform: translateY(-8px);
+  }
+  .chart-empty {
+    grid-template-columns: 70px minmax(0, 1fr);
+    gap: 12px;
+  }
+  .chart-empty h3 {
+    font-size: 25px;
+  }
+  .chart-empty-art {
+    height: 130px;
+  }
+  .chart-empty .button {
+    padding-inline: 14px;
+  }
+  .skeleton-grid {
+    gap: 10px;
+    grid-template-columns: 1fr;
+  }
+  .skeleton-grid > div {
+    padding: 15px;
+  }
+  .skeleton-grid > div:last-child {
+    display: none;
+  }
+  .photo-history-navigation .button {
+    font-size: 10px;
+    padding-inline: 14px;
+  }
+}
+@media (max-width: 380px) {
+  .habit-tile {
+    padding: 13px;
+  }
+  .habit-top > span > svg {
+    display: none;
+  }
+  .habit-middle strong {
+    font-size: 31px;
+  }
+  .habit-top > svg {
+    width: 13px;
+  }
+  .consistency-tile {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  }
+  .consistency-tile .habit-middle {
+    gap: 7px;
+  }
+  .habit-ring {
+    width: 44px;
+    height: 44px;
+  }
+  .portrait-cover .studio-cover-copy {
+    width: 83%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-shell *,
+  .modal,
+  .modal *,
+  .loading-skeleton * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .habit-tile:hover,
+  .app-shell .product-card:hover {
+    transform: none;
+  }
+}
+/* Content stays visible before, during and after motion. */
+.app-shell .reveal-wait {
+  opacity: 1;
+  transform: none;
+}
+.app-shell .studio-routine .ritual-count small,
+.app-shell .studio-routine .segmented button {
+  color: #43543c;
+}

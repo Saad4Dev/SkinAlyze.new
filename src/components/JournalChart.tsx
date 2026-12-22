@@ -1,9 +1,20 @@
-import { useState, useId } from "react";
+import { useState, useId, type PointerEvent } from "react";
 import { Droplets, Moon, BookOpen } from "lucide-react";
 import { Link } from "react-router-dom";
 import type { Log } from "../demo/store";
+import { recentLogs } from "../lib/workspaceInsights";
 
-export default function JournalChart({ logs }: { logs: Log[] }) {
+export default function JournalChart({
+  logs: source,
+  ranges = false,
+}: {
+  logs: Log[];
+  ranges?: boolean;
+}) {
+  const [range, setRange] = useState(7);
+  const logs = (ranges ? recentLogs(source, range) : [...source]).sort((a, b) =>
+    a.date.localeCompare(b.date),
+  );
   const [metric, setMetric] = useState<"water" | "sleep">("water");
   const [selected, setSelected] = useState<number | null>(null);
   const gradient = useId().replace(/:/g, "");
@@ -31,6 +42,25 @@ export default function JournalChart({ logs }: { logs: Log[] }) {
           Math.max(1, end - start)) *
           672;
   const y = (l: Log) => 172 - (l[metric] / max) * 132;
+  // Horizontal cubic handles keep curves within observed neighbouring values.
+  // The smoothed line is a visual connector; only circles represent observations.
+  const line = logs
+    .map((l, i) =>
+      i === 0
+        ? `M${x(l)},${y(l)}`
+        : `C${(x(logs[i - 1]) + x(l)) / 2},${y(logs[i - 1])} ${(x(logs[i - 1]) + x(l)) / 2},${y(l)} ${x(l)},${y(l)}`,
+    )
+    .join(" ");
+  function selectAt(event: PointerEvent<SVGSVGElement>) {
+    const box = event.currentTarget.getBoundingClientRect();
+    const position = ((event.clientX - box.left) / box.width) * 760;
+    let nearest = 0;
+    logs.forEach((l, i) => {
+      if (Math.abs(x(l) - position) < Math.abs(x(logs[nearest]) - position))
+        nearest = i;
+    });
+    setSelected(nearest);
+  }
   return (
     <section className="panel journal-chart">
       <div className="panel-heading">
@@ -56,11 +86,35 @@ export default function JournalChart({ logs }: { logs: Log[] }) {
           ))}
         </div>
       </div>
+      {ranges && (
+        <div className="chart-range" role="group" aria-label="Chart date range">
+          {[
+            [1, "Daily"],
+            [7, "Weekly"],
+            [30, "Monthly"],
+          ].map(([days, label]) => (
+            <button
+              key={days}
+              aria-pressed={range === days}
+              className={range === days ? "selected" : ""}
+              onClick={() => {
+                setRange(Number(days));
+                setSelected(null);
+              }}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      )}
       {logs.length ? (
         <>
           <svg
             className="journal-svg"
-            viewBox="0 0 760 215"
+            key={`${metric}-${range}-${logs.map((l) => l.date).join()}`}
+            viewBox="0 0 760 245"
+            onPointerMove={selectAt}
+            onPointerDown={selectAt}
             role="img"
             aria-label={`${label}, from ${logs.length} saved observations`}
           >
@@ -86,19 +140,30 @@ export default function JournalChart({ logs }: { logs: Log[] }) {
               </g>
             ))}
             {logs.length > 1 && (
-              <polygon
+              <path
+                className="chart-area-entrance"
                 fill={`url(#${gradient})`}
-                points={`${x(logs[0])},172 ${logs.map((l) => `${x(l)},${y(l)}`).join(" ")} ${x(logs[logs.length - 1])},172`}
+                d={`${line} L${x(logs[logs.length - 1])},172 L${x(logs[0])},172 Z`}
               />
             )}
             {logs.length > 1 && (
-              <polyline
+              <path
+                className="chart-line-entrance"
+                d={line}
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="2.5"
-                points={logs.map((l) => `${x(l)},${y(l)}`).join(" ")}
               />
             )}
+            <line
+              x1={x(observation)}
+              x2={x(observation)}
+              y1="30"
+              y2="172"
+              stroke="currentColor"
+              strokeDasharray="3 5"
+              opacity=".3"
+            />
             {logs.map((l, i) => (
               <circle
                 key={l.date}
@@ -116,10 +181,23 @@ export default function JournalChart({ logs }: { logs: Log[] }) {
                 </title>
               </circle>
             ))}
-            <text x="44" y="205">
+            <g
+              className="chart-tooltip"
+              transform={`translate(${Math.min(635, Math.max(44, x(observation) - 65))},4)`}
+              aria-hidden="true"
+            >
+              <rect width="128" height="38" rx="10" />
+              <text x="64" y="16" textAnchor="middle">
+                {observation.date}
+              </text>
+              <text x="64" y="30" textAnchor="middle">
+                {observation[metric]} {metric === "water" ? "glasses" : "hours"}
+              </text>
+            </g>
+            <text x="44" y="225">
               {logs[0].date}
             </text>
-            <text x="716" y="205" textAnchor="end">
+            <text x="716" y="225" textAnchor="end">
               {logs[logs.length - 1].date}
             </text>
           </svg>
@@ -148,7 +226,7 @@ export default function JournalChart({ logs }: { logs: Log[] }) {
           </div>
           <p className="muted">
             {label} · Only saved observations are plotted. Missing days are not
-            zero values.
+            zero values. Curves connect observations; they are not predictions.
           </p>
           <details className="chart-data">
             <summary>View chart data</summary>
@@ -176,7 +254,16 @@ export default function JournalChart({ logs }: { logs: Log[] }) {
         </>
       ) : (
         <div className="chart-empty">
-          <BookOpen size={30} />
+          <div className="chart-empty-art" aria-hidden="true">
+            <img
+              src="/images/simple-ritual.webp"
+              alt=""
+              width="900"
+              height="600"
+              loading="lazy"
+            />
+            <BookOpen size={24} />
+          </div>
           <h3>Your patterns need a starting point.</h3>
           <p>
             A few journal entries will turn this space into a view of your
