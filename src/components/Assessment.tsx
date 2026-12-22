@@ -134,6 +134,17 @@ export default function Assessment({ onClose }: { onClose: () => void }) {
               Your choices will update your profile and shape your suggested
               routine.
             </p>
+            <div className="assessment-meaning">
+              <h4>What your answers change</h4>
+              <p>
+                Your {skinType.toLowerCase()} preference shapes the texture
+                suggestions in your care edit.{" "}
+                {concerns.length
+                  ? `${concerns.length} selected topics help prioritise the guidance you see.`
+                  : "Your edit will focus on everyday routine basics."}{" "}
+                This is your description of your skin, not an automated finding.
+              </p>
+            </div>
           </>
         )}
       </div>

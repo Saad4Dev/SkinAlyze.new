@@ -25,10 +25,11 @@ export async function saveWorkspace(
   path: string,
   body: unknown,
   demoWrite: () => void,
+  method = "PUT",
 ) {
   if (useAuthStore.getState().token === "local-demo") {
     demoWrite();
     return true;
   }
-  return (await mutate(path, body)) === true;
+  return (await mutate(path, body, method)) === true;
 }

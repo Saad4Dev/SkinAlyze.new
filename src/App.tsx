@@ -18,6 +18,7 @@ const Recommendations = lazy(
   () => import("./pages/recommendations/RecommendationsPage"),
 );
 const Profile = lazy(() => import("./pages/ProfilePage"));
+const Onboarding = lazy(() => import("./pages/OnboardingPage"));
 class ErrorBoundary extends Component<
   { children: ReactNode },
   { failed: boolean }
@@ -105,6 +106,7 @@ function App() {
           "/goals": "Skin goals",
           "/recommendations": "For you",
           "/profile": "My profile",
+          "/onboarding": "Your starting point",
           "/login": "Welcome",
           "/register": "Get started",
         } as Record<string, string>
@@ -136,7 +138,7 @@ function App() {
             <Route path="/goals" element={<Goals />} />
             <Route path="/recommendations" element={<Recommendations />} />
             <Route path="/profile" element={<Profile />} />
-            <Route path="/onboarding" element={<Profile />} />
+            <Route path="/onboarding" element={<Onboarding />} />
             <Route
               path="*"
               element={

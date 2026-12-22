@@ -1,12 +1,19 @@
 /* The SkinAlyze field journal: warm paper, botanical ink, deliberate contrast. */
 :root {
-  --studio-ink: #243e37;
+  --font-heading: "Cormorant Garamond";
+  --font-interface: "Manrope";
+  --wellness-ivory: #f7f5ef;
+  --wellness-sage: #e1e7d9;
+  --wellness-forest: #2b4438;
+  --wellness-terracotta: #c7947d;
+  --wellness-charcoal: #242b27;
+  --studio-ink: var(--wellness-forest);
   --studio-muted: #63736b;
   --studio-paper: #fffef9;
-  --studio-canvas: #f4f2ec;
+  --studio-canvas: var(--wellness-ivory);
   --studio-line: #dedfd5;
-  --studio-accent: #285849;
-  --studio-clay: #95614e;
+  --studio-accent: var(--wellness-forest);
+  --studio-clay: var(--wellness-terracotta);
 }
 body {
   color: var(--studio-ink);
@@ -73,14 +80,14 @@ body {
   margin-bottom: 26px;
 }
 .app-shell .page-heading h1 {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-heading), "Times New Roman", serif;
   font-size: clamp(30px, 2.7vw, 43px);
   font-weight: 400;
   line-height: 1.13;
   letter-spacing: -1.2px;
 }
 .app-shell h2 {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-heading), "Times New Roman", serif;
   font-size: clamp(23px, 1.9vw, 28px);
   font-weight: 400;
   letter-spacing: -0.5px;
@@ -300,7 +307,7 @@ body {
   padding: 8px 0 8px 14px;
   border-left: 2px solid #cbd4bc;
   font:
-    italic 15px/1.6 Georgia,
+    italic 15px/1.6 var(--font-heading),
     serif;
   color: #52684c;
   display: -webkit-box;
@@ -324,7 +331,7 @@ body {
   box-shadow: none;
 }
 .app-shell .studio-stats strong {
-  font-family: Georgia, serif;
+  font-family: var(--font-heading), serif;
   font-size: clamp(21px, 2vw, 29px);
   font-weight: 400;
   line-height: 1.35;
@@ -368,7 +375,7 @@ body {
 .starting-step > span {
   color: #7e8d6c;
   font:
-    22px Georgia,
+    22px var(--font-heading),
     serif;
 }
 .starting-step > strong {
@@ -402,7 +409,7 @@ body {
 }
 .studio-routine .ritual-count {
   font:
-    28px Georgia,
+    28px var(--font-heading),
     serif;
 }
 .ritual-count small {
@@ -483,7 +490,7 @@ body {
 }
 .chart-empty h3 {
   margin: 15px 0 5px;
-  font-family: Georgia, serif;
+  font-family: var(--font-heading), serif;
   font-size: 23px;
   font-weight: 400;
 }
@@ -527,7 +534,7 @@ body {
 }
 .app-shell .activity-grid strong {
   font:
-    31px Georgia,
+    31px var(--font-heading),
     serif;
 }
 .app-shell .activity-grid p {
@@ -594,7 +601,7 @@ body {
   color: #7f9473;
 }
 .insight-totals .large-number {
-  font-family: Georgia, serif;
+  font-family: var(--font-heading), serif;
   font-weight: 400;
   color: #304f3f;
 }
@@ -804,7 +811,7 @@ body {
 .app-shell .passport-monogram {
   background: #35543f;
   color: #f9f8eb;
-  font-family: Georgia, serif;
+  font-family: var(--font-heading), serif;
   border-radius: 50%;
 }
 .onboarding-welcome {
@@ -1171,7 +1178,7 @@ body {
 }
 .reflection-principle p {
   max-width: 850px;
-  color: #5b7051;
+  color: #43543c;
   font-size: 12px;
   line-height: 1.75;
 }
@@ -1195,7 +1202,7 @@ body {
 }
 .reflection-empty h3 {
   font:
-    25px Georgia,
+    25px var(--font-heading),
     serif;
 }
 .reflection-empty p {
@@ -1224,14 +1231,14 @@ body {
 .rule-index {
   display: inline-flex;
   font:
-    25px Georgia,
+    25px var(--font-heading),
     serif;
   color: #779166;
   margin-bottom: 15px;
 }
 .rule-card h3 {
   font:
-    22px/1.2 Georgia,
+    22px/1.2 var(--font-heading),
     serif;
   letter-spacing: -0.4px;
   margin-bottom: 12px;
@@ -1276,7 +1283,7 @@ body {
   cursor: pointer;
   color: #3d5d39;
   font:
-    24px Georgia,
+    24px var(--font-heading),
     serif;
 }
 .care-framework > summary small {
@@ -1386,5 +1393,1442 @@ body {
   .app-shell .activity-grid p {
     grid-column: 1 / -1;
     margin: 0;
+  }
+}
+
+/* Wellness edition. Locally hosted, OFL-licensed type; no third-party requests. */
+@font-face {
+  font-family: "Manrope";
+  src: url("/fonts/manrope.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  src: url("/fonts/cormorant-garamond.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+}
+body,
+button,
+input,
+select,
+textarea {
+  font-family: var(--font-interface), sans-serif;
+}
+body {
+  color: var(--wellness-charcoal);
+  background: var(--wellness-ivory);
+}
+.app-shell .workspace {
+  background:
+    radial-gradient(ellipse at 100% 0, #e1e7d960, transparent 45%),
+    var(--wellness-ivory);
+}
+.app-shell .sidebar,
+.app-shell .topbar {
+  background: #f7f5ef;
+}
+.app-shell .topbar {
+  min-height: 66px;
+}
+.topbar-date {
+  font-size: 11px;
+  color: #596454;
+  margin-right: 18px;
+}
+.app-shell .nav-item.active {
+  border-radius: 30px;
+  box-shadow: none;
+  background: var(--wellness-sage);
+  color: var(--wellness-forest);
+}
+.app-shell .nav-item {
+  font-size: 12px;
+}
+.app-shell .page-heading h1 {
+  font-size: clamp(36px, 3.1vw, 49px);
+  font-weight: 500;
+  letter-spacing: -0.025em;
+}
+.app-shell h2 {
+  font-weight: 500;
+  font-size: 31px;
+  letter-spacing: -0.02em;
+}
+.app-shell .subtitle {
+  color: #566052;
+  font-size: 12px;
+}
+.app-shell .panel {
+  border: 0;
+  box-shadow: none;
+  background: #fffefb;
+}
+.app-shell .soft-panel,
+.app-shell .workspace-status {
+  background: var(--wellness-sage);
+  border: 0;
+}
+.app-shell .button.primary,
+.app-shell .button.dark {
+  background: var(--wellness-forest);
+  box-shadow: none;
+  border-color: var(--wellness-forest);
+}
+.app-shell .eyebrow {
+  color: #4f5e46;
+  letter-spacing: 0.15em;
+}
+.app-shell .tag {
+  color: #3c5137;
+  background: #e1e7d9;
+  border-color: #ced7c3;
+}
+.app-shell .button {
+  border-radius: 30px;
+}
+.app-shell .segmented {
+  border-radius: 30px;
+  background: #e1e7d970;
+}
+.app-shell .segmented button {
+  border-radius: 24px;
+}
+.account-opening {
+  grid-template-columns: minmax(0, 2fr) minmax(260px, 0.85fr);
+  gap: 20px;
+}
+.studio-cover {
+  position: relative;
+  display: block;
+  min-height: 345px;
+  background: var(--wellness-sage);
+  border: 0;
+}
+.studio-cover > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 65% center;
+  mix-blend-mode: normal;
+  opacity: 1;
+}
+.studio-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #e1e7d9 0%, #e1e7d9ed 37%, #e1e7d900 80%);
+}
+.studio-cover-copy {
+  padding: 34px;
+  width: 64%;
+  max-width: none;
+}
+.studio-cover h2 {
+  font-size: clamp(38px, 3.3vw, 54px);
+  line-height: 0.98;
+  margin: 24px 0 18px;
+}
+.studio-cover h2 em {
+  color: var(--wellness-forest);
+  font-weight: 400;
+}
+.studio-cover p {
+  max-width: 290px;
+  color: #44543c;
+  font-size: 12px;
+}
+.studio-cover .tag {
+  background: #f7f5efc9;
+  color: #43513c;
+  font-size: 8px;
+}
+.weekly-compass {
+  border-radius: 18px;
+  background:
+    radial-gradient(ellipse at 100% 0, #566c4e, transparent 85%),
+    var(--wellness-forest);
+  color: #f7f5ef;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.compass-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+.app-shell .weekly-compass .eyebrow {
+  color: #e1e7d9;
+  margin: 0;
+  font-size: 9px;
+}
+.compass-heading a {
+  color: #e1e7d9;
+  padding: 7px;
+}
+.compass-circle {
+  position: relative;
+  width: 165px;
+  height: 165px;
+  margin: 9px 0;
+}
+.compass-circle svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+.compass-circle circle {
+  fill: none;
+  stroke: #e1e7d930;
+  stroke-width: 5px;
+}
+.compass-circle circle.compass-fill {
+  stroke: var(--wellness-terracotta);
+  stroke-linecap: round;
+  transition: stroke-dasharray 0.4s ease;
+}
+.compass-circle > div {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.compass-circle strong {
+  font:
+    60px/1 var(--font-heading),
+    serif;
+}
+.compass-circle strong small {
+  font:
+    16px var(--font-interface),
+    sans-serif;
+  margin-left: 5px;
+  color: #e1e7d9;
+}
+.compass-circle span {
+  font-size: 10px;
+  color: #e1e7d9;
+  margin-top: 5px;
+}
+.compass-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  width: 100%;
+  gap: 5px;
+}
+.compass-days a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  color: #e1e7d9;
+  text-decoration: none;
+}
+.compass-days small {
+  font-size: 9px;
+}
+.compass-days span {
+  display: grid;
+  place-items: center;
+  border: 1px solid #e1e7d950;
+  border-radius: 50%;
+  width: 27px;
+  height: 27px;
+  font-size: 12px;
+}
+.compass-days .recorded span {
+  background: var(--wellness-sage);
+  color: var(--wellness-forest);
+}
+.weekly-compass > p {
+  margin: 14px 0 0;
+  font-size: 10px;
+  text-align: center;
+  color: #e1e7d9;
+  line-height: 1.7;
+}
+.app-shell .stats-row {
+  border-block: 1px solid #d6ddcd;
+  padding: 18px 0;
+  gap: 0;
+  background: transparent;
+  border-radius: 0;
+  margin-block: 22px;
+}
+.app-shell .stats-row > div {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  border-right: 1px solid #d6ddcd;
+  border-radius: 0;
+  padding: 10px 20px;
+}
+.app-shell .stats-row > div:last-child {
+  border-right: 0;
+}
+.app-shell .studio-stats .stat-icon {
+  display: none;
+}
+.app-shell .studio-stats strong {
+  font:
+    40px/1.2 var(--font-heading),
+    serif;
+  letter-spacing: -0.02em;
+}
+.app-shell .starting-points {
+  background: transparent;
+  border-top: 1px solid #d4dccb;
+  border-bottom: 1px solid #d4dccb;
+  border-radius: 0;
+  padding-inline: 0;
+  padding-block: 22px;
+}
+.starting-step,
+.starting-step.completed {
+  background: transparent;
+  border: 0;
+  border-left: 2px solid #c7947d;
+  border-radius: 0;
+  padding-block: 7px;
+}
+.starting-step:hover {
+  background: #e1e7d970;
+}
+.app-shell .overview-middle > .journal-chart {
+  background: transparent;
+  padding-inline: 0;
+}
+.latest-observation {
+  display: flex;
+  justify-content: space-between;
+  gap: 22px;
+  align-items: center;
+  margin-block: 10px 24px;
+  padding: 22px 26px;
+  border-left: 3px solid var(--wellness-terracotta);
+  background: #e1e7d950;
+}
+.latest-observation p {
+  font-size: 12px;
+  max-width: 680px;
+  line-height: 1.7;
+}
+.latest-observation h2 {
+  margin-bottom: 9px;
+}
+.care-invitation {
+  border: 0;
+  background: var(--wellness-sage);
+  grid-template-columns: 170px 1fr;
+}
+.illustrated-ritual .routine-step {
+  gap: 14px;
+  padding-block: 13px;
+}
+.ritual-thumbnail {
+  position: relative;
+  width: 61px;
+  height: 65px;
+  flex-shrink: 0;
+  border-radius: 11px;
+  overflow: hidden;
+  background: #f7f5ef;
+}
+.ritual-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.ritual-thumbnail small {
+  position: absolute;
+  right: 3px;
+  bottom: 2px;
+  font-size: 8px;
+  background: #f7f5efe6;
+  padding: 1px 4px;
+  color: #42523d;
+}
+.app-shell .studio-routine {
+  background: #e1e7d955;
+}
+.app-shell .studio-routine .checkbox {
+  border-radius: 50%;
+}
+.app-shell .routine-step.done {
+  background: #e1e7d980;
+}
+.app-shell .shelf-intro {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid #d6ddcc;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  min-height: 180px;
+}
+.shelf-intro > div {
+  padding: 18px 20px 24px 0;
+}
+.shelf-intro img {
+  border-radius: 15px;
+  height: 165px;
+  mix-blend-mode: normal;
+}
+.app-shell .product-card {
+  padding: 0;
+  background: #fffefb;
+  border: 0;
+  box-shadow: none;
+}
+.app-shell .product-card:hover {
+  box-shadow: 0 6px 18px #2b443810;
+}
+.app-shell .product-card .product-visual {
+  margin: 0;
+  border-radius: 16px 16px 0 0;
+  height: 220px;
+  padding: 0;
+  overflow: hidden;
+  background: var(--wellness-sage);
+}
+.shelf-product-image {
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+}
+.app-shell .product-card > :not(.product-visual) {
+  margin-inline: 20px;
+}
+.app-shell .product-card > .eyebrow {
+  margin-top: 19px;
+}
+.app-shell .product-card h2 {
+  font-size: 30px;
+}
+.app-shell .product-card .product-actions {
+  border-top: 1px solid #e0e4d7;
+  padding-block: 13px;
+}
+.app-shell .product-status {
+  background: #f7f5efeb;
+  color: var(--wellness-forest);
+  font-size: 10px;
+}
+.app-shell .product-status.paused {
+  background: #eee5df;
+  color: #674633;
+}
+.journal-date-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #d3dcc9;
+  padding-bottom: 16px;
+}
+.journal-date-caption p {
+  font:
+    28px var(--font-heading),
+    serif;
+  margin: 0;
+}
+.journal-date-caption span {
+  font-size: 10px;
+  color: #55634d;
+}
+.app-shell .journal-layout {
+  grid-template-columns: 295px minmax(0, 1fr);
+  gap: 28px;
+}
+.journal-layout > form {
+  grid-column: 2;
+  grid-row: 1;
+  padding: 26px 30px;
+}
+.journal-sidebar {
+  grid-column: 1;
+  grid-row: 1;
+}
+.journal-calendar {
+  background: var(--wellness-sage);
+  border-radius: 16px;
+  padding: 22px;
+}
+.calendar-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  margin-bottom: 22px;
+}
+.app-shell .calendar-heading h2 {
+  font-size: 27px;
+  margin: 0;
+}
+.calendar-heading > div {
+  display: flex;
+}
+.calendar-heading .icon-button {
+  width: 25px;
+  height: 32px;
+  padding: 3px;
+}
+.month-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+  text-align: center;
+}
+.month-days > small {
+  color: #4b5b43;
+  padding-block: 4px 10px;
+  font-size: 10px;
+}
+.month-days button {
+  position: relative;
+  height: 34px;
+  border-radius: 50%;
+  color: var(--wellness-forest);
+  font-size: 11px;
+  background: transparent;
+  border: 0;
+}
+.month-days button:disabled {
+  opacity: 0.4;
+}
+.month-days button:hover:not(:disabled) {
+  background: #f7f5ef;
+}
+.month-days button.selected {
+  background: var(--wellness-forest);
+  color: #f7f5ef;
+}
+.month-days i {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: currentColor;
+  border-radius: 50%;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.calendar-key {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 9px;
+  color: #4f5c47;
+  margin: 17px 0 0;
+}
+.calendar-key i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #2b4438;
+}
+.entry-progress {
+  padding: 23px 2px;
+  margin-bottom: 6px;
+}
+.entry-progress > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.entry-progress h3 {
+  font:
+    27px var(--font-heading),
+    serif;
+  margin: 0 0 14px;
+}
+.entry-progress span {
+  color: #53634b;
+  font-size: 11px;
+}
+.entry-progress progress {
+  width: 100%;
+}
+.entry-progress p {
+  font-size: 10px;
+  color: #56624f;
+  line-height: 1.7;
+  margin-top: 9px;
+}
+.app-shell .journal-fieldnote {
+  border: 0;
+  border-radius: 15px;
+  background: #e1e7d950;
+}
+.journal-fieldnote img {
+  height: 155px;
+}
+.journal-fieldnote > div {
+  padding: 19px;
+}
+.app-shell .journal-fieldnote h2 {
+  font-size: 28px;
+}
+.journal-fieldnote > div > p:not(.eyebrow) {
+  display: none;
+}
+.app-shell .journal-sidebar > .panel {
+  background: transparent;
+  padding-inline: 0;
+}
+.app-shell .condition-options button {
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: #f7f5ef;
+  border-radius: 12px;
+  padding-block: 18px;
+}
+.app-shell .condition-options button.selected {
+  background: var(--wellness-sage);
+  border-color: var(--wellness-terracotta);
+  box-shadow: none;
+}
+.hydration-dial {
+  background: linear-gradient(120deg, #2b4438, #476048);
+  padding: 20px 24px;
+  border-radius: 15px;
+  color: #f7f5ef;
+}
+.app-shell .hydration-dial .eyebrow {
+  color: #e1e7d9;
+}
+.hydration-dial > div:not(.glass-markers) {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-block: 12px;
+}
+.hydration-dial .icon-button {
+  border: 1px solid #e1e7d960;
+  width: 42px;
+  height: 42px;
+  color: #f7f5ef;
+  font:
+    24px var(--font-interface),
+    sans-serif;
+  border-radius: 50%;
+}
+.hydration-dial strong {
+  font:
+    55px/1 var(--font-heading),
+    serif;
+  text-align: center;
+}
+.hydration-dial strong small {
+  display: block;
+  font:
+    10px var(--font-interface),
+    sans-serif;
+  color: #e1e7d9;
+  margin-top: 4px;
+}
+.glass-markers {
+  display: grid;
+  grid-template-columns: repeat(15, minmax(0, 1fr));
+  gap: 5px;
+}
+.glass-markers i {
+  height: 18px;
+  border: 1px solid #e1e7d960;
+  border-radius: 2px 2px 5px 5px;
+}
+.glass-markers i.filled {
+  background: #e1e7d9;
+}
+.pace-selector > div {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 9px;
+}
+.pace-selector button {
+  border: 1px solid #d2dac9;
+  background: #f7f5ef;
+  color: #4f6145;
+  border-radius: 20px;
+  padding: 9px 12px;
+  font-size: 10px;
+}
+.pace-selector button.selected {
+  background: #e1e7d9;
+  border-color: #a2b098;
+}
+.custom-dates {
+  display: flex;
+  align-items: end;
+  gap: 18px;
+  margin: 0 0 24px;
+  padding: 20px;
+  border-radius: 13px;
+  background: #e1e7d970;
+}
+.custom-dates label {
+  font-size: 11px;
+  min-width: 150px;
+}
+.custom-dates p {
+  font-size: 11px;
+  line-height: 1.7;
+  color: #53644a;
+  max-width: 400px;
+}
+.app-shell .insight-totals {
+  border-block: 1px solid #d7dece;
+  padding-block: 18px;
+  gap: 0;
+}
+.app-shell .insight-totals .panel {
+  border-radius: 0;
+  background: transparent;
+  border-right: 1px solid #d7dece;
+  padding: 10px 22px;
+}
+.app-shell .insight-totals .panel:last-child {
+  border-right: 0;
+}
+.app-shell .insight-totals .panel > svg {
+  display: none;
+}
+.app-shell .insight-totals .large-number {
+  font-size: 55px;
+  line-height: 1.1;
+}
+.app-shell .journal-chart {
+  background: #fffefb;
+}
+.observation-inspector {
+  padding: 16px 20px;
+  background: #e1e7d970;
+  border-radius: 12px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  align-items: center;
+}
+.observation-inspector > div {
+  display: flex;
+  gap: 3px;
+  flex-direction: column;
+}
+.observation-inspector span,
+.observation-inspector label {
+  font-size: 10px;
+  color: #4f6147;
+}
+.observation-inspector strong {
+  font:
+    34px var(--font-heading),
+    serif;
+}
+.observation-inspector strong small {
+  font:
+    11px var(--font-interface),
+    sans-serif;
+}
+.app-shell .journal-svg text {
+  font-family: var(--font-interface), sans-serif;
+}
+.app-shell .insight-disclosure {
+  border: 0;
+  border-left: 1px solid #c8d3bd;
+  border-bottom: 1px solid #dce2d2;
+  border-radius: 0;
+  padding: 17px 0 17px 23px;
+  background: transparent;
+}
+.app-shell .insight-disclosure summary {
+  position: relative;
+}
+.app-shell .insight-disclosure summary::before {
+  content: "";
+  position: absolute;
+  left: -28px;
+  top: 5px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--wellness-terracotta);
+}
+.app-shell .goals-compass {
+  border: 0;
+  background: linear-gradient(115deg, #e1e7d9, #f7f5ef);
+  padding-inline: 0;
+}
+.app-shell .goal-card {
+  background: #fffefb;
+  border-top: 3px solid var(--wellness-terracotta);
+}
+.app-shell .goal-card .goal-number {
+  font-family: var(--font-heading), serif;
+  font-size: 70px;
+  font-weight: 500;
+}
+.app-shell .goal-card.goal-achieved {
+  background: var(--wellness-sage);
+  border-top-color: var(--wellness-forest);
+}
+.app-shell .rule-card {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid #d3dcc8;
+  border-radius: 0;
+  padding: 22px 0;
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  column-gap: 15px;
+}
+.rule-card .rule-index {
+  grid-column: 1;
+  grid-row: 1/4;
+  font-size: 39px;
+  color: #81553f;
+  margin: 0;
+}
+.rule-card > :not(.rule-index) {
+  grid-column: 2;
+}
+.app-shell .rule-card h3 {
+  font-size: 29px;
+}
+.app-shell .care-editorials {
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr);
+}
+.app-shell .care-editorials .advice-card:first-child .advice-art {
+  height: 245px;
+}
+.app-shell .care-editorials .advice-card {
+  background: transparent;
+  padding: 0;
+}
+.app-shell .care-editorials .advice-art {
+  border-radius: 15px;
+}
+.app-shell .care-editorials h2 {
+  font-size: 30px;
+}
+.app-shell .profile-passport {
+  border: 0;
+  background: linear-gradient(100deg, #e1e7d9, #f7f5ef);
+  border-radius: 0;
+  padding: 26px 0;
+  border-block: 1px solid #d3dcc8;
+}
+.reflection-principle {
+  background: var(--wellness-sage);
+  border: 0;
+}
+.app-shell .reflection-history {
+  background: transparent;
+  padding-inline: 6px;
+}
+.assessment-meaning {
+  padding: 18px;
+  border-left: 3px solid #c7947d;
+  background: #e1e7d970;
+  font-size: 12px;
+  line-height: 1.8;
+}
+.assessment-meaning h4 {
+  font-size: 11px;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  margin: 0 0 8px;
+}
+.onboarding-title {
+  margin-bottom: 26px;
+}
+.onboarding-title h1 {
+  font:
+    500 clamp(36px, 3vw, 48px)/1.1 var(--font-heading),
+    serif;
+  margin: 10px 0;
+}
+.onboarding-title > p:last-child {
+  font-size: 12px;
+  color: #55634d;
+}
+.welcome-journey {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  min-height: 600px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #fffefb;
+}
+.journey-portrait {
+  position: relative;
+  min-height: 100%;
+  background: var(--wellness-sage);
+  overflow: hidden;
+}
+.journey-portrait > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 55% center;
+}
+.journey-portrait::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, #182c24ed, transparent 80%);
+}
+.journey-portrait > div {
+  position: relative;
+  z-index: 1;
+  padding: 32px;
+  color: #f7f5ef;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100%;
+}
+.app-shell .journey-portrait h2 {
+  color: #f7f5ef;
+  font-size: 54px;
+  line-height: 1;
+  margin: 20px 0;
+}
+.journey-portrait p {
+  font-size: 11px;
+  color: #f7f5ef;
+  line-height: 1.8;
+  max-width: 260px;
+}
+.journey-form {
+  padding: 30px;
+}
+.journey-steps {
+  display: flex;
+  gap: 15px;
+  justify-content: space-between;
+  padding-bottom: 24px;
+  margin-bottom: 26px;
+  border-bottom: 1px solid #dfe4d6;
+}
+.journey-steps > span {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  text-align: center;
+  font-size: 9px;
+  color: #5d6855;
+}
+.journey-steps b {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #f7f5ef;
+  border: 1px solid #cfd8c5;
+  font-size: 10px;
+  font-weight: 500;
+}
+.journey-steps .current b,
+.journey-steps .complete b {
+  background: #2b4438;
+  color: #f7f5ef;
+}
+.app-shell .journey-form h2 {
+  font-size: 36px;
+  line-height: 1.05;
+  margin: 0 0 9px;
+}
+.journey-type-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  margin-top: 12px;
+}
+.journey-type-options button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+  padding: 12px;
+  border: 1px solid #dce2d3;
+  border-radius: 10px;
+  color: #2b4438;
+  background: #f7f5ef;
+}
+.journey-type-options button:last-child {
+  grid-column: 1/-1;
+}
+.journey-type-options button.selected {
+  background: #e1e7d9;
+  border-color: #97a58b;
+}
+.journey-type-options strong {
+  font-size: 12px;
+  font-weight: 600;
+}
+.journey-type-options small {
+  display: block;
+  font-size: 10px;
+  line-height: 1.6;
+  margin-top: 5px;
+  color: #53634b;
+}
+.journey-concerns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-block: 10px 25px;
+}
+.journey-concerns label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 15px 12px;
+  border: 1px solid #dce2d2;
+  border-radius: 10px;
+  background: #f7f5ef;
+  font-size: 12px;
+  cursor: pointer;
+}
+.journey-concerns label.selected {
+  background: #e1e7d9;
+  border-color: #9bab8d;
+}
+.journey-concerns input {
+  accent-color: #2b4438;
+  width: 14px;
+  height: 14px;
+}
+.journey-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  padding-top: 20px;
+  border-top: 1px solid #dce3d2;
+  margin-top: 14px;
+}
+.journey-review {
+  background: #e1e7d970;
+  padding: 25px;
+  border-radius: 15px;
+}
+.review-type {
+  font:
+    italic 60px/1 var(--font-heading),
+    serif;
+  color: #2b4438;
+}
+.journey-review h3 {
+  font:
+    30px var(--font-heading),
+    serif;
+  margin-block: 18px 12px;
+}
+.journey-review p,
+.journey-form form > p:not(.eyebrow) {
+  font-size: 12px;
+  line-height: 1.9;
+  color: #53634b;
+}
+.journey-finish {
+  padding-block: 35px;
+}
+.finish-seal {
+  display: grid;
+  place-items: center;
+  border: 1px solid #bdcbae;
+  background: #e1e7d9;
+  color: #2b4438;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  margin-bottom: 24px;
+}
+.journey-finish p {
+  font-size: 12px;
+  line-height: 1.8;
+  color: #53634b;
+}
+.journey-finish .button {
+  margin-top: 20px;
+}
+@media (max-width: 1200px) {
+  .studio-cover-copy {
+    width: 77%;
+  }
+  .account-opening {
+    grid-template-columns: minmax(0, 1.7fr) minmax(230px, 1fr);
+  }
+  .app-shell .journal-layout {
+    grid-template-columns: 250px minmax(0, 1fr);
+    gap: 20px;
+  }
+  .journal-calendar {
+    padding: 17px;
+  }
+  .welcome-journey {
+    grid-template-columns: minmax(0, 0.65fr) minmax(0, 1.35fr);
+  }
+  .app-shell .journey-portrait h2 {
+    font-size: 44px;
+  }
+}
+@media (max-width: 1000px) {
+  .account-opening {
+    grid-template-columns: 1fr;
+  }
+  .studio-cover-copy {
+    width: 67%;
+  }
+  .weekly-compass {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 0 20px;
+    padding: 23px;
+  }
+  .compass-heading {
+    grid-column: 1/-1;
+  }
+  .compass-circle {
+    grid-row: 2/4;
+    width: 145px;
+    height: 145px;
+  }
+  .weekly-compass > p {
+    margin: 0;
+  }
+  .app-shell .journal-layout {
+    grid-template-columns: 1fr;
+  }
+  .journal-layout > form {
+    grid-column: 1;
+    grid-row: 2;
+    padding: 24px;
+  }
+  .journal-sidebar {
+    grid-column: 1;
+    grid-row: 1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    align-items: start;
+  }
+  .journal-sidebar > .journal-fieldnote,
+  .journal-sidebar > .panel {
+    display: none;
+  }
+  .journal-sidebar .entry-progress {
+    align-self: center;
+  }
+  .welcome-journey {
+    grid-template-columns: 1fr;
+  }
+  .journey-portrait {
+    height: 220px;
+    min-height: 220px;
+  }
+  .journey-portrait > img {
+    object-position: center 30%;
+  }
+  .journey-portrait > div {
+    padding: 24px;
+  }
+  .app-shell .journey-portrait h2 {
+    font-size: 40px;
+    margin: 7px 0;
+  }
+  .journey-portrait p {
+    max-width: 300px;
+    font-size: 10px;
+  }
+  .journey-portrait svg {
+    display: none;
+  }
+  .custom-dates {
+    flex-wrap: wrap;
+  }
+  .custom-dates p {
+    flex-basis: 100%;
+    margin: 0;
+  }
+}
+@media (max-width: 760px) {
+  .app-shell .page-heading h1 {
+    font-size: 39px;
+  }
+  .app-shell h2 {
+    font-size: 30px;
+  }
+  .topbar-date {
+    display: none;
+  }
+  .studio-cover {
+    min-height: 340px;
+  }
+  .studio-cover-copy {
+    width: 78%;
+    padding: 25px;
+  }
+  .studio-cover h2 {
+    font-size: 45px;
+  }
+  .studio-cover > img {
+    width: 100%;
+    opacity: 1;
+    object-position: 60%;
+  }
+  .studio-cover p {
+    max-width: 205px;
+    font-size: 11px;
+  }
+  .weekly-compass {
+    grid-template-columns: 115px minmax(0, 1fr);
+    gap: 0 12px;
+    padding: 20px;
+  }
+  .compass-circle {
+    width: 115px;
+    height: 125px;
+  }
+  .compass-circle strong {
+    font-size: 48px;
+  }
+  .compass-circle strong small {
+    font-size: 12px;
+  }
+  .compass-circle span {
+    font-size: 8px;
+  }
+  .compass-days {
+    gap: 2px;
+  }
+  .compass-days span {
+    width: 22px;
+    height: 25px;
+  }
+  .weekly-compass > p {
+    font-size: 9px;
+  }
+  .app-shell .studio-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .app-shell .stats-row > div {
+    padding: 13px 15px;
+  }
+  .app-shell .stats-row > div:nth-child(2n) {
+    border-right: 0;
+  }
+  .app-shell .studio-stats strong {
+    font-size: 37px;
+  }
+  .latest-observation {
+    flex-direction: column;
+    align-items: start;
+  }
+  .journal-date-caption {
+    align-items: start;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .journal-date-caption p {
+    font-size: 29px;
+  }
+  .journal-sidebar {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .journal-calendar {
+    padding: 20px;
+  }
+  .month-days button {
+    height: 37px;
+  }
+  .entry-progress {
+    padding: 18px 0;
+  }
+  .entry-progress h3 {
+    font-size: 27px;
+  }
+  .journal-layout > form {
+    padding: 21px;
+  }
+  .app-shell .condition-options button {
+    padding-block: 15px;
+    font-size: 11px;
+  }
+  .app-shell .shelf-intro {
+    grid-template-columns: minmax(0, 1fr) 110px;
+  }
+  .shelf-intro img {
+    height: 200px;
+  }
+  .app-shell .insight-totals .panel {
+    border-right: 0;
+    padding: 12px 0;
+  }
+  .observation-inspector {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .app-shell .journal-svg text {
+    font-size: 22px;
+  }
+  .custom-dates {
+    gap: 14px;
+    padding: 16px;
+  }
+  .custom-dates label {
+    min-width: 0;
+    flex: 1;
+  }
+  .app-shell .care-editorials {
+    grid-template-columns: 1fr;
+  }
+  .journey-form {
+    padding: 24px;
+  }
+  .journey-steps {
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .journey-steps > span {
+    font-size: 8px;
+  }
+  .journey-type-options {
+    grid-template-columns: 1fr;
+  }
+  .journey-concerns {
+    grid-template-columns: 1fr;
+  }
+  .journey-actions {
+    gap: 12px;
+  }
+  .app-shell .journey-actions .button {
+    font-size: 11px;
+    padding-inline: 16px;
+  }
+  .app-shell .journey-form h2 {
+    font-size: 34px;
+  }
+  .journey-portrait {
+    height: 190px;
+    min-height: 190px;
+  }
+  .journey-portrait::after {
+    background: linear-gradient(90deg, #182c24e0, #182c2430);
+  }
+  .journey-portrait p {
+    max-width: 230px;
+  }
+  .app-shell .care-editorials .advice-card:first-child .advice-art {
+    height: 200px;
+  }
+}
+@media (max-width: 380px) {
+  .app-shell .page-heading h1 {
+    font-size: 35px;
+  }
+  .studio-cover-copy {
+    width: 93%;
+  }
+  .studio-cover h2 {
+    font-size: 43px;
+  }
+  .studio-cover > img {
+    width: 100%;
+    opacity: 1;
+  }
+  .weekly-compass {
+    grid-template-columns: 105px minmax(0, 1fr);
+    gap: 0 7px;
+    padding: 16px;
+  }
+  .compass-circle {
+    width: 105px;
+  }
+  .compass-days span {
+    width: 19px;
+    height: 23px;
+  }
+  .compass-days {
+    gap: 1px;
+  }
+  .app-shell .shelf-intro {
+    grid-template-columns: 1fr;
+  }
+  .shelf-intro img {
+    display: none;
+  }
+  .journey-form {
+    padding: 19px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .compass-fill {
+    transition: none;
+  }
+}
+.app-shell .product-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+}
+.app-shell .product-grid > .product-card:only-child {
+  max-width: 510px;
+}
+.category-art-note,
+.ritual-caption {
+  color: #526048;
+  font-size: 10px;
+  line-height: 1.7;
+  margin-block: 10px 16px;
+}
+.overview-middle > .panel {
+  margin-bottom: 0;
+}
+@media (max-width: 760px) {
+  .care-invitation {
+    grid-template-columns: 105px minmax(0, 1fr);
+  }
+  .care-invitation > div {
+    padding: 22px 18px;
+  }
+  .care-invitation h2 {
+    font-size: 31px;
+  }
+  .overview-middle {
+    gap: 22px;
+  }
+}
+.calendar-empty {
+  color: #485a40;
+  font-size: 11px;
+  line-height: 1.7;
+  border-top: 1px solid #bcc9b0;
+  padding-top: 13px;
+  margin: 14px 0 0;
+}
+@media (max-width: 480px) {
+  .custom-dates {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .custom-dates input {
+    width: 100%;
   }
 }

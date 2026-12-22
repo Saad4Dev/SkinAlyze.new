@@ -3,7 +3,7 @@ import { useIsDemo } from "../data/workspace";
 import { flushSync } from "react-dom";
 import { useState } from "react";
 import { Download, LogOut, ShieldCheck, Save, Trash2 } from "lucide-react";
-import { useNavigate, useLocation, Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import {
   profileInitials,
   useWorkspace as useDemo,
@@ -29,7 +29,6 @@ export default function ProfilePage() {
   const [saved, setSaved] = useState(false);
   const [reset, setReset] = useState(false);
   const navigate = useNavigate();
-  const onboarding = useLocation().pathname === "/onboarding";
   return (
     <>
       <PageHeading
@@ -37,27 +36,6 @@ export default function ProfilePage() {
         title="A profile as unique as you."
         description="Set your skincare preferences and manage your personal workspace."
       />
-      {onboarding && (
-        <section className="onboarding-welcome">
-          <div>
-            <p className="eyebrow">LET’S MAKE THIS FEEL LIKE YOU</p>
-            <h2>A starting point, not a label.</h2>
-            <p>
-              Choose what feels closest today. Your answers guide your care edit
-              and can change whenever you do.
-            </p>
-          </div>
-          <ol>
-            <li className={s.skinType ? "complete" : ""}>Your skin profile</li>
-            <li className={s.products.length ? "complete" : ""}>
-              Your everyday essentials
-            </li>
-            <li className={s.logs.length ? "complete" : ""}>
-              Your first check-in
-            </li>
-          </ol>
-        </section>
-      )}
       {assessment && <Assessment onClose={() => setAssessment(false)} />}
       <section className="profile-passport">
         <div className="passport-monogram">{profileInitials(s.name)}</div>
@@ -163,11 +141,6 @@ export default function ProfilePage() {
             <Save size={16} />
             Save profile
           </button>
-          {onboarding && saved && (
-            <Link className="button secondary" to="/">
-              Continue to your workspace
-            </Link>
-          )}
         </form>
         <div>
           <section className="soft-panel">
@@ -242,17 +215,6 @@ export default function ProfilePage() {
                 Leaving keeps your local activity for your next visit. Reset
                 removes it.
               </small>
-            </section>
-          ) : onboarding ? (
-            <section className="panel onboarding-next">
-              <p className="eyebrow">AFTER YOUR PROFILE</p>
-              <h2>Make it a small beginning.</h2>
-              <Link to="/products">01 · Add your everyday products</Link>
-              <Link to="/daily-log">02 · Write your first observation</Link>
-              <Link to="/">03 · Explore your workspace</Link>
-              <p className="muted">
-                Nothing is imported from the guest preview. This space is yours.
-              </p>
             </section>
           ) : (
             <AccountControls />

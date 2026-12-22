@@ -831,7 +831,7 @@ main.auth-landing {
   color: #294334;
 }
 .welcome-content h2 {
-  font-family: Georgia, serif;
+  font-family: var(--font-heading), serif;
   font-size: clamp(25px, 3vw, 38px);
   line-height: 1.18;
   font-weight: 400;

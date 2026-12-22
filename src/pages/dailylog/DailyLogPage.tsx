@@ -9,6 +9,7 @@ import {
   saveWorkspace,
 } from "../../data/workspace";
 import { recentLogs } from "../../lib/workspaceInsights";
+import JournalCalendar from "../../components/JournalCalendar";
 import { PageHeading } from "../../demo/ui";
 export default function DailyLogPage() {
   const s = useDemo();
@@ -37,8 +38,26 @@ export default function DailyLogPage() {
   const [saved, setSaved] = useState(false);
   const [saving, setSaving] = useState(false);
   const week = recentLogs(s.logs, 7);
+  const reviewedFields = [
+    "condition",
+    "water",
+    "sleep",
+    "stress",
+    "diet",
+    "notes",
+  ];
+  const [reviewed, setReviewed] = useState<string[]>(
+    s.logs.some((l) => l.date === initialDate) ? reviewedFields : [],
+  );
+  function selectDate(date: string) {
+    const entry = s.logs.find((l) => l.date === date);
+    setForm(entry || { ...blank, date });
+    setReviewed(entry ? reviewedFields : []);
+    setSaved(false);
+  }
   function update<K extends keyof Log>(key: K, value: Log[K]) {
     setForm({ ...form, [key]: value });
+    setReviewed((fields) => [...new Set([...fields, key])]);
     setSaved(false);
   }
   return (
@@ -48,53 +67,20 @@ export default function DailyLogPage() {
         title="How are you feeling today?"
         description="Connect the little things in your day to the way your skin feels."
       />
-      <section className="journal-week">
-        <div>
-          <p className="eyebrow">A WEEK OF LITTLE MOMENTS</p>
-          <h2>Your daily pause.</h2>
-          <p>Choose a day to reflect or revisit.</p>
-        </div>
-        <div
-          className="week-calendar"
-          role="group"
-          aria-label="Recent journal dates"
-        >
-          {Array.from({ length: 7 }, (_, i) => {
-            const date = new Date();
-            date.setDate(date.getDate() - 6 + i);
-            const key = [
-              date.getFullYear(),
-              String(date.getMonth() + 1).padStart(2, "0"),
-              String(date.getDate()).padStart(2, "0"),
-            ].join("-");
-            return (
-              <button
-                key={key}
-                aria-label={`Journal for ${key}`}
-                aria-pressed={form.date === key}
-                className={form.date === key ? "selected" : ""}
-                onClick={() => {
-                  setForm(
-                    s.logs.find((x) => x.date === key) || {
-                      ...blank,
-                      date: key,
-                    },
-                  );
-                  setSaved(false);
-                }}
-              >
-                <small>
-                  {date.toLocaleDateString("en", { weekday: "short" })}
-                </small>
-                <strong>{date.getDate()}</strong>
-                <i
-                  className={s.logs.some((x) => x.date === key) ? "logged" : ""}
-                />
-              </button>
-            );
+      <div className="journal-date-caption">
+        <p>
+          {new Date(form.date + "T12:00:00").toLocaleDateString(undefined, {
+            weekday: "long",
+            month: "long",
+            day: "numeric",
           })}
-        </div>
-      </section>
+        </p>
+        <span>
+          {s.logs.some((l) => l.date === form.date)
+            ? "Revisiting a saved moment"
+            : "A new page in your journal"}
+        </span>
+      </div>
       <div className="two-col journal-layout">
         <form
           className="panel form-stack"
@@ -121,11 +107,7 @@ export default function DailyLogPage() {
               max={today()}
               value={form.date}
               onChange={(e) => {
-                const date = e.target.value;
-                setForm(
-                  s.logs.find((x) => x.date === date) || { ...blank, date },
-                );
-                setSaved(false);
+                if (e.target.value) selectDate(e.target.value);
               }}
             />
           </label>
@@ -147,6 +129,42 @@ export default function DailyLogPage() {
               ))}
             </div>
           </fieldset>
+          <div
+            className="hydration-dial"
+            role="group"
+            aria-label="Hydration controls"
+          >
+            <span className="eyebrow">A LITTLE HYDRATION</span>
+            <div>
+              <button
+                type="button"
+                className="icon-button"
+                aria-label="Log one fewer glass"
+                disabled={form.water === 0}
+                onClick={() => update("water", Math.max(0, form.water - 1))}
+              >
+                −
+              </button>
+              <strong>
+                {form.water}
+                <small>glasses</small>
+              </strong>
+              <button
+                type="button"
+                className="icon-button"
+                aria-label="Log one more glass"
+                disabled={form.water === 15}
+                onClick={() => update("water", Math.min(15, form.water + 1))}
+              >
+                +
+              </button>
+            </div>
+            <div className="glass-markers" aria-hidden="true">
+              {Array.from({ length: 15 }, (_, i) => (
+                <i key={i} className={i < form.water ? "filled" : ""} />
+              ))}
+            </div>
+          </div>
           <label>
             <span>
               <Droplets size={16} />
@@ -168,24 +186,34 @@ export default function DailyLogPage() {
             <input
               type="range"
               min="0"
-              max="12"
+              max="24"
               step="0.5"
               value={form.sleep}
               onChange={(e) => update("sleep", +e.target.value)}
             />
           </label>
           <div className="two-col">
-            <label>
-              Stress level
-              <select
-                value={form.stress}
-                onChange={(e) => update("stress", e.target.value)}
-              >
-                {["Low", "Moderate", "High"].map((x) => (
-                  <option key={x}>{x}</option>
+            <fieldset className="pace-selector">
+              <legend>Your pace today</legend>
+              <div>
+                {[
+                  ["Low", "Calm"],
+                  ["Moderate", "Steady"],
+                  ["High", "Stretched"],
+                ].map(([value, label]) => (
+                  <button
+                    type="button"
+                    key={value}
+                    aria-label={`${label}: ${value} stress`}
+                    aria-pressed={form.stress === value}
+                    className={form.stress === value ? "selected" : ""}
+                    onClick={() => update("stress", value)}
+                  >
+                    {label}
+                  </button>
                 ))}
-              </select>
-            </label>
+              </div>
+            </fieldset>
             <label>
               Diet quality
               <select
@@ -249,11 +277,22 @@ export default function DailyLogPage() {
             <button
               type="button"
               className="button danger"
-              onClick={() => {
+              onClick={async () => {
                 if (window.confirm("Permanently delete this journal entry?")) {
-                  s.removeLog(form.date);
-                  setForm({ ...blank, date: form.date });
-                  setSaved(false);
+                  setSaving(true);
+                  if (
+                    await saveWorkspace(
+                      `logs/${form.date}`,
+                      undefined,
+                      () => s.removeLog(form.date),
+                      "DELETE",
+                    )
+                  ) {
+                    setForm({ ...blank, date: form.date });
+                    setReviewed([]);
+                    setSaved(false);
+                  }
+                  setSaving(false);
                 }
               }}
             >
@@ -264,7 +303,28 @@ export default function DailyLogPage() {
             Saving the same date updates your existing check-in.
           </small>
         </form>
-        <div>
+        <div className="journal-sidebar">
+          <JournalCalendar
+            selected={form.date}
+            logs={s.logs}
+            onSelect={selectDate}
+          />
+          <section className="entry-progress">
+            <div>
+              <h3>Your daily pause</h3>
+              <span>{saved ? "Saved" : `${reviewed.length} / 6`}</span>
+            </div>
+            <progress
+              aria-label="Journal fields reviewed"
+              value={reviewed.length}
+              max={6}
+            />
+            <p>
+              {saved
+                ? "Your observations are saved."
+                : "Fields reviewed · a gentle guide, not a requirement."}
+            </p>
+          </section>
           <section className="journal-fieldnote">
             <img
               src="/images/simple-ritual.webp"
@@ -285,18 +345,6 @@ export default function DailyLogPage() {
               </span>
             </div>
           </section>
-          <section className="soft-panel">
-            <p className="eyebrow">JOURNAL GUIDE</p>
-            <h2>Make your notes useful later</h2>
-            <p>
-              Include where a change showed up, when you first noticed it and
-              what changed in your routine that day.
-            </p>
-            <p>
-              <strong>Example:</strong> “Cheeks felt tight after cleansing.
-              Tried a different cleanser this morning.”
-            </p>
-          </section>
           <section className="panel">
             <h2>Recent check-ins</h2>
             {s.logs.length ? (
@@ -305,8 +353,7 @@ export default function DailyLogPage() {
                   className="history-row full-width"
                   key={l.date}
                   onClick={() => {
-                    setForm(l);
-                    setSaved(false);
+                    selectDate(l.date);
                   }}
                 >
                   <span>{l.date}</span>
@@ -315,7 +362,7 @@ export default function DailyLogPage() {
               ))
             ) : (
               <p className="empty-text">
-                Your story starts with your first check-in.
+                No saved moments to revisit yet.
               </p>
             )}
           </section>

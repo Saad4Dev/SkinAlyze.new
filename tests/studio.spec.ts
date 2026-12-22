@@ -90,12 +90,19 @@ test("account studio uses real records, preserves failed forms and works at thre
     ).toBeVisible();
     await expect(page.getByText("Not logged", { exact: true })).toBeVisible();
     await page.goto("/onboarding");
-    await page
-      .getByRole("combobox", { name: "Skin type", exact: true })
-      .selectOption("Dry");
+    await page.getByRole("button", { name: "Dry", exact: true }).click();
+    await page.getByRole("button", { name: "Continue", exact: true }).click();
+    await expect(
+      page.getByRole("heading", {
+        name: "What would you like to notice?",
+        exact: true,
+      }),
+    ).toBeVisible();
+    await page.reload();
     await page
       .getByRole("checkbox", { name: "Hydration", exact: true })
       .check();
+    await page.getByRole("button", { name: "Continue", exact: true }).click();
     await page
       .getByRole("button", { name: "Save profile", exact: true })
       .click();
@@ -155,6 +162,25 @@ test("account studio uses real records, preserves failed forms and works at thre
     ).toHaveAttribute("aria-pressed", "true");
     await page.goto("/daily-log");
     await page
+      .getByRole("button", { name: "Previous journal month", exact: true })
+      .click();
+    await page
+      .getByRole("button", { name: "Next journal month", exact: true })
+      .click();
+    await page
+      .getByRole("button", { name: "Log one more glass", exact: true })
+      .click();
+    await page
+      .getByRole("button", { name: "Log one more glass", exact: true })
+      .click();
+    await page
+      .getByRole("button", { name: "Log one fewer glass", exact: true })
+      .click();
+    await page.getByRole("slider", { name: /Sleep/ }).fill("7.5");
+    await page
+      .getByRole("button", { name: "Calm: Low stress", exact: true })
+      .click();
+    await page
       .getByRole("button", { name: "What felt different?", exact: true })
       .click();
     await page
@@ -168,14 +194,60 @@ test("account studio uses real records, preserves failed forms and works at thre
         exact: true,
       }),
     ).toBeVisible();
+    const login = await createClient(
+      env.SUPABASE_URL!,
+      env.SUPABASE_PUBLISHABLE_KEY!,
+      { auth: { persistSession: false, autoRefreshToken: false } },
+    ).auth.signInWithPassword({ email, password });
+    if (login.error) throw login.error;
+    for (const [ago, water, sleep] of [
+      [1, 3, 7],
+      [35, 4, 6],
+    ]) {
+      const date = new Date();
+      date.setDate(date.getDate() - ago);
+      const result = await request.put("/api/v1/logs", {
+        headers: {
+          Authorization: `Bearer ${login.data.session!.access_token}`,
+        },
+        data: {
+          date: date.toLocaleDateString("en-CA"),
+          condition: "Balanced",
+          water,
+          sleep,
+          stress: "Low",
+          diet: "Balanced",
+          notes: "Comparison fixture",
+        },
+      });
+      expect(result.ok()).toBe(true);
+    }
     await page.goto("/analytics");
     await expect(page.locator(".journal-svg")).toBeVisible();
     await page.getByRole("button", { name: "Sleep", exact: true }).click();
     await expect(
       page.getByRole("img", {
-        name: /Sleep \(hours\), from 1 saved observations/,
+        name: /Sleep \(hours\), from 2 saved observations/,
       }),
     ).toBeVisible();
+    await page
+      .getByRole("slider", {
+        name: "Explore journal observations",
+        exact: true,
+      })
+      .fill("0");
+    await expect(page.locator(".observation-inspector strong")).toContainText(
+      "7",
+    );
+    await page
+      .getByRole("button", { name: "Choose dates", exact: true })
+      .click();
+    const today = new Date().toLocaleDateString("en-CA");
+    await page.getByLabel("From date", { exact: true }).fill(today);
+    await page.getByLabel("To date", { exact: true }).fill(today);
+    await expect(page.locator(".insight-totals")).toContainText(
+      "+0.5 hours vs previous 1 day",
+    );
     await page
       .getByRole("link", { name: /not logged/ })
       .first()

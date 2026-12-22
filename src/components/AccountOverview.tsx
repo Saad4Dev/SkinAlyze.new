@@ -11,7 +11,7 @@ import {
 import { useAccount } from "../data/accountStore";
 import { today } from "../demo/store";
 import { PageHeading, SectionLink } from "../demo/ui";
-import ActivitySummary from "./ActivitySummary";
+import WeeklyCompass from "./WeeklyCompass";
 import RoutineChecklist from "./RoutineChecklist";
 import JournalChart from "./JournalChart";
 import { journalStreak, recentLogs } from "../lib/workspaceInsights";
@@ -82,20 +82,7 @@ export default function AccountOverview() {
             fetchPriority="high"
           />
         </section>
-        <section className="panel today-note">
-          <p className="eyebrow">YOUR LATEST FIELD NOTE</p>
-          <BookOpen size={25} />
-          <h2>{recent?.condition || "A blank page. An open beginning."}</h2>
-          <p>
-            {recent
-              ? `Observed ${new Date(recent.date + "T12:00:00").toLocaleDateString(undefined, { month: "short", day: "numeric" })}`
-              : "Your account begins with your observations. There’s nothing to catch up with."}
-          </p>
-          {recent?.notes && <blockquote>{recent.notes}</blockquote>}
-          <SectionLink to="/daily-log">
-            {recent ? "Return to your journal" : "Write your first note"}
-          </SectionLink>
-        </section>
+        <WeeklyCompass />
       </div>
       <div className="stats-row studio-stats">
         {[
@@ -170,7 +157,21 @@ export default function AccountOverview() {
         <JournalChart logs={recentLogs(s.logs, 14)} />
         <RoutineChecklist />
       </div>
-      <ActivitySummary />
+      {recent && (
+        <section className="latest-observation">
+          <div>
+            <p className="eyebrow">YOUR LATEST OBSERVATION · {recent.date}</p>
+            <h2>{recent.condition}, in your own words.</h2>
+            <p>
+              {recent.notes ||
+                "A little moment of noticing, saved to your journal."}
+            </p>
+          </div>
+          <SectionLink to={`/daily-log?date=${recent.date}`}>
+            Revisit this moment
+          </SectionLink>
+        </section>
+      )}
       <section className="care-invitation">
         <img
           src="/images/barrier-care.webp"

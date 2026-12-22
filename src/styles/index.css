@@ -427,7 +427,7 @@ main {
   font-weight: 600;
 }
 .hero-copy h2 {
-  font-family: Georgia, "Times New Roman", serif;
+  font-family: var(--font-heading), "Times New Roman", serif;
   font-size: 33px;
   font-weight: 400;
   line-height: 1.18;
@@ -1020,7 +1020,7 @@ legend {
   margin-bottom: 22px;
 }
 .soft-panel h2 {
-  font-family: Georgia, serif;
+  font-family: var(--font-heading), serif;
   font-size: 29px;
   font-weight: 400;
   line-height: 1.35;
@@ -1491,7 +1491,7 @@ progress::-moz-progress-bar {
   color: #607054;
 }
 .recommendation-banner h2 {
-  font-family: Georgia, serif;
+  font-family: var(--font-heading), serif;
   font-size: 25px;
   font-weight: 400;
   margin: 8px 0;
@@ -1557,7 +1557,7 @@ progress::-moz-progress-bar {
   font-size: 8px;
 }
 .advice-card h2 {
-  font-family: Georgia, serif;
+  font-family: var(--font-heading), serif;
   font-size: 23px;
   font-weight: 400;
   margin: 12px 0;
@@ -1607,7 +1607,7 @@ progress::-moz-progress-bar {
   margin: 60px 0 260px;
 }
 .auth-story h1 {
-  font-family: Georgia, serif;
+  font-family: var(--font-heading), serif;
   font-size: 59px;
   font-weight: 400;
   line-height: 1.1;

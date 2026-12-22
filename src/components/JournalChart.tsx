@@ -1,10 +1,17 @@
-import { useState } from "react";
+import { useState, useId } from "react";
 import { Droplets, Moon, BookOpen } from "lucide-react";
 import { Link } from "react-router-dom";
 import type { Log } from "../demo/store";
 
 export default function JournalChart({ logs }: { logs: Log[] }) {
   const [metric, setMetric] = useState<"water" | "sleep">("water");
+  const [selected, setSelected] = useState<number | null>(null);
+  const gradient = useId().replace(/:/g, "");
+  const index = Math.max(
+    0,
+    Math.min(selected ?? logs.length - 1, logs.length - 1),
+  );
+  const observation = logs[index];
   const label = metric === "water" ? "Water (glasses)" : "Sleep (hours)";
   const max = Math.max(
     metric === "water" ? 8 : 10,
@@ -57,6 +64,12 @@ export default function JournalChart({ logs }: { logs: Log[] }) {
             role="img"
             aria-label={`${label}, from ${logs.length} saved observations`}
           >
+            <defs>
+              <linearGradient id={gradient} x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#C7947D" stopOpacity=".38" />
+                <stop offset="100%" stopColor="#C7947D" stopOpacity="0" />
+              </linearGradient>
+            </defs>
             {[0, 0.5, 1].map((r) => (
               <g key={r}>
                 <line
@@ -73,6 +86,12 @@ export default function JournalChart({ logs }: { logs: Log[] }) {
               </g>
             ))}
             {logs.length > 1 && (
+              <polygon
+                fill={`url(#${gradient})`}
+                points={`${x(logs[0])},172 ${logs.map((l) => `${x(l)},${y(l)}`).join(" ")} ${x(logs[logs.length - 1])},172`}
+              />
+            )}
+            {logs.length > 1 && (
               <polyline
                 fill="none"
                 stroke="currentColor"
@@ -80,12 +99,13 @@ export default function JournalChart({ logs }: { logs: Log[] }) {
                 points={logs.map((l) => `${x(l)},${y(l)}`).join(" ")}
               />
             )}
-            {logs.map((l) => (
+            {logs.map((l, i) => (
               <circle
                 key={l.date}
                 cx={x(l)}
                 cy={y(l)}
-                r="4.5"
+                r={i === index ? "7" : "4.5"}
+                onMouseEnter={() => setSelected(i)}
                 fill="currentColor"
                 stroke="var(--studio-paper)"
                 strokeWidth="2"
@@ -103,6 +123,29 @@ export default function JournalChart({ logs }: { logs: Log[] }) {
               {logs[logs.length - 1].date}
             </text>
           </svg>
+          <div className="observation-inspector">
+            <div aria-live="polite">
+              <span>{observation.date}</span>
+              <strong>
+                {observation[metric]}{" "}
+                <small>{metric === "water" ? "glasses" : "hours"}</small>
+              </strong>
+              <span>{observation.condition} · self-reported</span>
+            </div>
+            <label>
+              Explore your observations
+              <input
+                type="range"
+                aria-label="Explore journal observations"
+                aria-valuetext={`${observation.date}: ${observation[metric]} ${metric === "water" ? "glasses" : "hours"}`}
+                min={0}
+                max={Math.max(1, logs.length - 1)}
+                value={index}
+                disabled={logs.length < 2}
+                onChange={(e) => setSelected(+e.target.value)}
+              />
+            </label>
+          </div>
           <p className="muted">
             {label} · Only saved observations are plotted. Missing days are not
             zero values.

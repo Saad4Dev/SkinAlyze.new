@@ -141,14 +141,6 @@ export default function Layout() {
             <Compass size={19} />
             Guided tour
           </button>
-          <div className="care-note">
-            <Sparkles size={20} />
-            <strong>A little care. A lot of glow.</strong>
-            <p>Your healthiest habits start with one small step.</p>
-            <Link to="/recommendations" onClick={() => setOpen(false)}>
-              Find your routine <ArrowUpRight size={15} />
-            </Link>
-          </div>
           <NavLink
             className="nav-item"
             to="/profile"
@@ -190,14 +182,26 @@ export default function Layout() {
             >
               <Menu />
             </button>
-            <span>My workspace</span>
+            <span>Your daily practice</span>
             <span className="slash">/</span>
             <strong>
               {navigation.find((x) => x.to === location.pathname)?.label ||
-                "My profile"}
+                (location.pathname === "/onboarding"
+                  ? "Your starting point"
+                  : "My profile")}
             </strong>
           </div>
           <div className="topbar-right">
+            <time
+              className="topbar-date"
+              dateTime={new Date().toLocaleDateString("en-CA")}
+            >
+              {new Date().toLocaleDateString(undefined, {
+                weekday: "short",
+                month: "long",
+                day: "numeric",
+              })}
+            </time>
             <Link
               to="/profile"
               className="avatar small"

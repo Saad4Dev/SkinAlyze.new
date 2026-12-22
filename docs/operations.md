@@ -87,3 +87,11 @@ Per-product routine schedules use the existing owner-scoped preferences (`routin
 Forms retain their inputs until the API confirms a save. The onboarding view keeps account administration on the full profile page. Optional routine-framework reading is separate from personalised, rule-based guidance. The existing database, authentication configuration, private image policies and deployment destinations are unchanged.
 
 `tests/studio.spec.ts` covers guest schedules/saved notes and opt-in hosted-account onboarding, failed-save recovery, schedules, journal/date links, goals and layouts at mobile, tablet and desktop sizes. It creates and removes isolated test users; it sends no authentication emails. Existing delivery verification remains valid because email configuration and callbacks are unchanged.
+
+## Premium wellness design system
+
+The UI uses warm ivory `#F7F5EF`, soft sage `#E1E7D9`, deep forest `#2B4438`, terracotta `#C7947D` and charcoal `#242B27`. Cormorant Garamond headings and Manrope interface fonts are self-hosted in `public/fonts`, with their OFL licenses included. Sources: https://github.com/google/fonts/tree/main/ofl/cormorantgaramond and https://github.com/google/fonts/tree/main/ofl/manrope. Fonts total about 62 KB; there is no runtime font-service request or subscription.
+
+`/onboarding` is a dedicated three-step experience. It uses the existing profile and assessment-draft endpoints; continuing saves the selected skin profile/draft, and the final confirmation clears the draft. Settings and account administration remain at `/profile`. No schema or authentication changes are needed.
+
+The dashboard's weekly arc counts real journal days, never skin health. Product/routine photographs illustrate categories rather than a user's exact products. The journal month calendar, hydration controls, stress choices and reviewed-field indicator operate on the existing log model; the indicator is not a wellbeing score. Analytics supports custom dates, keyboard/touch exploration of observed points and comparisons with the immediately preceding equal-length calendar period. Averages use only logged days; insufficient history is explicitly identified.

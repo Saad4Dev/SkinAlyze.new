@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Sun, Moon, Check, ArrowUpRight } from "lucide-react";
 import { useWorkspace, today } from "../data/workspace";
 import { routineProducts } from "../lib/workspaceInsights";
+import ProductArtwork from "./ProductArtwork";
 
 export default function RoutineChecklist() {
   const s = useWorkspace();
@@ -43,7 +44,7 @@ export default function RoutineChecklist() {
           value={done}
         />
       )}
-      <div className="routine-list">
+      <div className="routine-list illustrated-ritual">
         {products.map((p, i) => (
           <button
             key={p.id}
@@ -51,14 +52,15 @@ export default function RoutineChecklist() {
             aria-pressed={!!checked[period + p.id]}
             onClick={() => s.toggleRoutine(period + p.id)}
           >
-            <span className="step-number">
-              {String(i + 1).padStart(2, "0")}
+            <span className="ritual-thumbnail">
+              <ProductArtwork category={p.category} compact />
+              <small>{String(i + 1).padStart(2, "0")}</small>
             </span>
             <span>
               <strong>{p.name}</strong>
               <small>
-                {p.category} ·{" "}
-                {p.frequency || "Follow your product’s instructions"}
+                {p.category}
+                {p.frequency ? ` · ${p.frequency}` : ""}
               </small>
             </span>
             <span className="checkbox">
@@ -80,6 +82,11 @@ export default function RoutineChecklist() {
       {products.length > 0 && done === products.length && (
         <p role="status" className="ritual-finished">
           <Check size={16} /> Ritual complete. A little time, well spent.
+        </p>
+      )}
+      {!!products.length && (
+        <p className="ritual-caption">
+          Category illustrations · follow your product labels.
         </p>
       )}
       <Link className="text-link" to="/products">

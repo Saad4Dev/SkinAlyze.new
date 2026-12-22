@@ -8,6 +8,7 @@ import {
 } from "../../data/workspace";
 import { productTime, type RoutineTime } from "../../lib/workspaceInsights";
 import RoutineChecklist from "../../components/RoutineChecklist";
+import ProductArtwork from "../../components/ProductArtwork";
 import { Modal, PageHeading } from "../../demo/ui";
 const categories = [
   "Cleanser",
@@ -131,20 +132,17 @@ export default function ProductsPage() {
             </button>
           ))}
         </div>
+        {!!items.length && (
+          <p className="category-art-note">
+            Category imagery is illustrative. Saved names and details identify
+            your own products.
+          </p>
+        )}
         <div className="product-grid">
           {items.map((p, i) => (
             <article className="panel product-card" key={p.id}>
               <div className={`product-visual tone-${i % 4}`}>
-                <div
-                  className={`bottle ${p.category === "Moisturizer" ? "jar" : ""}`}
-                >
-                  <div className="bottle-cap" />
-                  <div className="bottle-label">
-                    <small>{p.brand || "MY SKINCARE"}</small>
-                    <FlaskConical size={20} />
-                    <span>{p.category}</span>
-                  </div>
-                </div>
+                <ProductArtwork category={p.category} />
                 <span className={`product-status ${p.active ? "" : "paused"}`}>
                   {p.active ? "In my routine" : "On the shelf"}
                 </span>

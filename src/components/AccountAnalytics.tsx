@@ -9,7 +9,37 @@ import { dateKey, recentLogs } from "../lib/workspaceInsights";
 export default function AccountAnalytics() {
   const s = useAccount();
   const [period, setPeriod] = useState(30);
-  const logs = recentLogs(s.logs, period);
+  const [custom, setCustom] = useState(false);
+  const [start, setStart] = useState(dateKey(-29));
+  const [end, setEnd] = useState(dateKey());
+  const from = custom ? start : dateKey(1 - period);
+  const until = custom ? end : dateKey();
+  const days =
+    Math.round(
+      (Date.parse(until + "T12:00:00Z") - Date.parse(from + "T12:00:00Z")) /
+        86400000,
+    ) + 1;
+  const previousFrom = new Date(
+    Date.parse(from + "T12:00:00Z") - days * 86400000,
+  )
+    .toISOString()
+    .slice(0, 10);
+  const previous = s.logs.filter(
+    (l) => l.date >= previousFrom && l.date < from,
+  );
+  const logs = custom
+    ? s.logs
+        .filter((l) => l.date >= from && l.date <= until)
+        .sort((a, b) => a.date.localeCompare(b.date))
+    : recentLogs(s.logs, period);
+  function comparison(field: "water" | "sleep") {
+    if (!logs.length || !previous.length)
+      return "More history needed for comparison";
+    const difference =
+      logs.reduce((n, l) => n + l[field], 0) / logs.length -
+      previous.reduce((n, l) => n + l[field], 0) / previous.length;
+    return `${difference > 0 ? "+" : ""}${difference.toFixed(1)} ${field === "water" ? "glasses" : "hours"} vs previous ${days} ${days === 1 ? "day" : "days"}`;
+  }
   const avg = (field: "water" | "sleep") =>
     logs.length
       ? (logs.reduce((sum, l) => sum + l[field], 0) / logs.length).toFixed(1)
@@ -55,7 +85,10 @@ export default function AccountAnalytics() {
           <select
             aria-label="Analytics period"
             value={period}
-            onChange={(e) => setPeriod(+e.target.value)}
+            onChange={(e) => {
+              setPeriod(+e.target.value);
+              setCustom(false);
+            }}
           >
             {[7, 30, 90, 730].map((n) => (
               <option key={n} value={n}>
@@ -64,26 +97,72 @@ export default function AccountAnalytics() {
             ))}
           </select>
         </label>
+        <button
+          className="text-link"
+          aria-pressed={custom}
+          onClick={() => setCustom(!custom)}
+        >
+          Choose dates
+        </button>
       </div>
+      {custom && (
+        <div className="custom-dates">
+          <label>
+            From date
+            <input
+              aria-label="From date"
+              type="date"
+              value={start}
+              max={end}
+              onChange={(e) => {
+                if (e.target.value && e.target.value <= end)
+                  setStart(e.target.value);
+              }}
+            />
+          </label>
+          <label>
+            To date
+            <input
+              aria-label="To date"
+              type="date"
+              value={end}
+              min={start}
+              max={dateKey()}
+              onChange={(e) => {
+                if (
+                  e.target.value &&
+                  e.target.value >= start &&
+                  e.target.value <= dateKey()
+                )
+                  setEnd(e.target.value);
+              }}
+            />
+          </label>
+          <p>
+            {logs.length} observations · {previous.length} in the preceding{" "}
+            {days} days. Averages compare logged days only.
+          </p>
+        </div>
+      )}
       <div className="three-col insight-totals">
         {[
           {
             icon: CalendarDays,
             label: "Days checked in",
             value: logs.length,
-            unit: `of ${period} days`,
+            unit: `of ${days} days · ${previous.length} in previous period`,
           },
           {
             icon: Droplets,
             label: "Average water",
             value: avg("water"),
-            unit: "glasses per logged day",
+            unit: comparison("water"),
           },
           {
             icon: Moon,
             label: "Average sleep",
             value: avg("sleep"),
-            unit: "hours per logged day",
+            unit: comparison("sleep"),
           },
         ].map(({ icon: Icon, label, value, unit }) => (
           <section className="panel" key={label}>
