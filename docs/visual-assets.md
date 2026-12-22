@@ -66,3 +66,7 @@ Generated with the built-in imagegen tool, compressed to an 840 × 560 WebP in `
 Generated with the built-in imagegen tool and compressed to a 540 × 360 WebP at `public/images/face-map-fieldnote.webp`. The fictional editorial portrait illustrates the journal guide beside the sample map.
 
 > Photorealistic editorial skincare portrait for a small supporting card in SkinAlyze's facial map guide. Landscape 3:2. A fictional middle-aged man of Middle Eastern descent with light olive skin, short salt-and-pepper curls and faint natural freckles and fine lines, face turned slightly toward a softly lit sage plaster wall, looking calmly towards camera. Chest-up, frame entire hairline, chin and ears inside the central 70 percent with breathing room. Warm limestone, muted sage, soft window light, ivory linen shirt, real visible pores, understated premium skincare magazine photography. No text, overlays, medical cues, products, clinical instruments, logos or comparison montage.
+
+## Onboarding portrait
+
+The onboarding editorial now reuses the original `skin-portrait.webp` described above: a fictional adult woman, naturally textured skin, minimal makeup, relaxed expression and a soft sage backdrop. The local 768 × 960 WebP is approximately 35 KB. The rounded container and existing text overlay are retained; small-screen framing shows the whole portrait beside the introduction. No external photo license, runtime image provider or new asset download is required.

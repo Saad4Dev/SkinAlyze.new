@@ -769,3 +769,46 @@
 .app-shell .studio-routine .segmented button {
   color: #43543c;
 }
+/* Portrait framing keeps the complete face beside the onboarding introduction. */
+.journey-portrait > img {
+  object-position: 50% 30%;
+}
+@media (max-width: 1000px) {
+  .journey-portrait > img {
+    inset: 0 0 0 auto;
+    width: 48%;
+    object-position: center 35%;
+  }
+  .journey-portrait::after {
+    background: linear-gradient(
+      90deg,
+      #182c24ed 0%,
+      #182c24cf 48%,
+      #182c2420 85%
+    );
+  }
+  .journey-portrait > div {
+    width: 62%;
+  }
+}
+@media (max-width: 1000px) {
+  .journey-portrait > img {
+    object-fit: contain;
+    object-position: center;
+  }
+}
+@media (max-width: 760px) {
+  .journey-portrait > div {
+    padding: 18px;
+  }
+  .app-shell .journey-portrait h2 {
+    font-size: 30px;
+    line-height: 1;
+    margin: 0 0 10px;
+  }
+  .journey-portrait p {
+    margin: 0;
+    font-size: 9px;
+    line-height: 1.7;
+  }
+}

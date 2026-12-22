@@ -64,10 +64,10 @@ export default function OnboardingPage() {
       <section className="welcome-journey">
         <aside className="journey-portrait">
           <img
-            src="/images/insight-portrait.webp"
+            src="/images/skin-portrait.webp"
             alt=""
-            width="900"
-            height="600"
+            width="768"
+            height="960"
           />
           <div>
             <Leaf size={25} />
