@@ -70,3 +70,11 @@ Generated with the built-in imagegen tool and compressed to a 540 × 360 WebP at
 ## Onboarding portrait
 
 The onboarding editorial now reuses the original `skin-portrait.webp` described above: a fictional adult woman, naturally textured skin, minimal makeup, relaxed expression and a soft sage backdrop. The local 768 × 960 WebP is approximately 35 KB. The rounded container and existing text overlay are retained; small-screen framing shows the whole portrait beside the introduction. No external photo license, runtime image provider or new asset download is required.
+
+## Luminous campaign portrait and interactive illustration
+
+- New original fictional adult portrait generated with the built-in imagegen tool for SkinAlyze, not sourced from a stock library or real patient.
+- Production files: `campaign-portrait-480.webp` (480 × 600, ~15 KB) and `campaign-portrait-960.webp` (960 × 1200, ~49 KB). Original generation is retained in the local generated-images library.
+- Direction: front-facing adult woman, dewy natural skin with visible pores, minimal makeup, swept-back contemporary hairstyle, ivory camisole and pale pistachio studio backdrop. Bright open softbox light without dark overlays, diagnostic annotations, branding or text in the photograph.
+- The reusable `BeautyExplorer` renders brackets, forehead/under-eye/cheek contours, topic markers and an optional animated scan line in code over a shared 4:5 coordinate plane. No facial tracking, image processing, medical assessment or numerical skin score occurs. User uploads are never used by this component.
+- The illustration is reused in onboarding, the account overview, the account reflection introduction and an optional assessment guide. Visible disclosures distinguish the fictional portrait and animation from users' skin. All animated elements support pause and reduced-motion preferences.

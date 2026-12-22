@@ -13,6 +13,7 @@ import {
   loadAccount,
   type Rule,
 } from "../data/accountStore";
+import BeautyExplorer from "../components/BeautyExplorer";
 import { PageHeading, Modal } from "../demo/ui";
 export default function AccountAnalysisPage() {
   const s = useAccount();
@@ -131,24 +132,27 @@ export default function AccountAnalysisPage() {
         title="Reflect. Record. Find your next step."
         description="Personal guidance from your profile and habits, with optional private progress photos."
       />
-      <section className="reflection-principle">
-        <span className="stat-icon sage">
-          <Camera size={23} />
-        </span>
-        <div>
-          <p className="eyebrow">YOU’RE THE OBSERVER</p>
-          <h2>A record, not a diagnosis.</h2>
-          <p>
-            SkinAlyze does not diagnose skin conditions or evaluate facial
-            images. No clinical scores are generated. Photos are stored only for
-            your own progress reference. See a qualified professional about
-            concerning changes.
-          </p>
-          <Link className="text-link" to="/privacy">
-            <ShieldCheck size={15} /> How your information is used
-          </Link>
-        </div>
-      </section>
+      <div className="reflection-introduction">
+        <BeautyExplorer compact />
+        <section className="reflection-principle">
+          <span className="stat-icon sage">
+            <Camera size={23} />
+          </span>
+          <div>
+            <p className="eyebrow">YOU’RE THE OBSERVER</p>
+            <h2>A record, not a diagnosis.</h2>
+            <p>
+              SkinAlyze does not diagnose skin conditions or evaluate facial
+              images. No clinical scores are generated. Photos are stored only
+              for your own progress reference. See a qualified professional
+              about concerning changes.
+            </p>
+            <Link className="text-link" to="/privacy">
+              <ShieldCheck size={15} /> How your information is used
+            </Link>
+          </div>
+        </section>
+      </div>
       {error && (
         <p role="alert" className="error">
           {error}

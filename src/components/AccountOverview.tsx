@@ -3,6 +3,7 @@ import { ArrowUpRight, Check, Sparkles } from "lucide-react";
 import { useAccount } from "../data/accountStore";
 import { today } from "../demo/store";
 import { PageHeading, SectionLink } from "../demo/ui";
+import BeautyExplorer from "./BeautyExplorer";
 import WeeklyCompass from "./WeeklyCompass";
 import RoutineChecklist from "./RoutineChecklist";
 import JournalChart from "./JournalChart";
@@ -45,7 +46,7 @@ export default function AccountOverview() {
         }
       />
       <div className="account-opening">
-        <section className="studio-cover portrait-cover">
+        <section className="studio-cover campaign-cover">
           <div className="studio-cover-copy">
             <span className="tag">YOUR EVERYDAY, WITH INTENTION</span>
             <h2>
@@ -66,13 +67,7 @@ export default function AccountOverview() {
               <ArrowUpRight size={16} />
             </Link>
           </div>
-          <img
-            src="/images/welcome-portrait-960.webp"
-            alt=""
-            width="900"
-            height="600"
-            fetchPriority="high"
-          />
+          <BeautyExplorer compact />
         </section>
         <WeeklyCompass />
       </div>

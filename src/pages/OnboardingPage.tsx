@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, ArrowLeft, Check, Leaf } from "lucide-react";
+import { ArrowRight, ArrowLeft, Check } from "lucide-react";
+import BeautyExplorer from "../components/BeautyExplorer";
 import { useWorkspace, saveWorkspace } from "../data/workspace";
 const types = [
   ["Combination", "Dry in some places, shiny in others"],
@@ -63,14 +64,8 @@ export default function OnboardingPage() {
       </div>
       <section className="welcome-journey">
         <aside className="journey-portrait">
-          <img
-            src="/images/skin-portrait.webp"
-            alt=""
-            width="768"
-            height="960"
-          />
-          <div>
-            <Leaf size={25} />
+          <BeautyExplorer stage={step} />
+          <div className="journey-bright-caption">
             <h2>
               Your skin.
               <br />

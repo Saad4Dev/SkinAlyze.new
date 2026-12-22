@@ -6,6 +6,7 @@ import {
   useIsDemo,
   saveWorkspace,
 } from "../data/workspace";
+import BeautyExplorer from "./BeautyExplorer";
 import { Modal } from "../demo/ui";
 const skinTypes = [
   ["Combination", "A little oily here, a little dry there"],
@@ -37,6 +38,10 @@ export default function Assessment({ onClose }: { onClose: () => void }) {
       <p className="assessment-intro">
         A self-reported profile, not a clinical assessment. No photo needed.
       </p>
+      <details className="assessment-visual-guide">
+        <summary>Explore the illustrative face guide</summary>
+        <BeautyExplorer stage={step} />
+      </details>
       <div className="assessment-progress">
         <span>0{step + 1} / 03</span>
         <progress aria-label="Assessment progress" value={step + 1} max={3} />
