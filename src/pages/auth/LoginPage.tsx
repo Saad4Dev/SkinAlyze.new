@@ -317,24 +317,24 @@ export default function LoginPage() {
                   >
                     Resend verification email
                   </button>
-                  <button
-                    type="button"
-                    className="button secondary"
-                    disabled={
-                      pending || !googleAuthEnabled || !supabase || !consent
-                    }
-                    onClick={() => void google()}
-                  >
-                    Continue with Google
-                  </button>
+                  {googleAuthEnabled && supabase && (
+                    <button
+                      type="button"
+                      className="button secondary"
+                      disabled={pending || !consent}
+                      onClick={() => void google()}
+                    >
+                      Continue with Google
+                    </button>
+                  )}
                 </>
               )}
             </form>
-            {(!supabase || !emailAuthEnabled || !googleAuthEnabled) && (
+            {(!supabase || !emailAuthEnabled) && (
               <p className="muted" role="status">
                 {!supabase
                   ? "Account services are being configured. The guest preview is available."
-                  : "New registrations, email recovery or Google sign-in may be unavailable until provider setup is complete. Existing verified accounts can sign in."}
+                  : "New registrations and email recovery are unavailable until email setup is complete. Existing verified accounts can sign in."}
               </p>
             )}
             <div className="divider">OR PERSONALISE YOUR GUEST PREVIEW</div>
