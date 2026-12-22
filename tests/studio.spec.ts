@@ -94,7 +94,7 @@ test("account studio uses real records, preserves failed forms and works at thre
     await page.getByRole("button", { name: "Continue", exact: true }).click();
     await expect(
       page.getByRole("heading", {
-        name: "What would you like to notice?",
+        name: "Your skincare concerns",
         exact: true,
       }),
     ).toBeVisible();

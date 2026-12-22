@@ -49,7 +49,7 @@ export default function AccountAnalytics() {
     <>
       <PageHeading
         eyebrow="NOTICE YOUR PROGRESS"
-        title="Your story, a little clearer."
+        title="Insights & progress"
         description="Your habits in perspective. Your observations, without a score."
         action={
           <button

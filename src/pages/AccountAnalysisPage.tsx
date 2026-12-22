@@ -129,11 +129,11 @@ export default function AccountAnalysisPage() {
     <>
       <PageHeading
         eyebrow="A CLOSER LOOK AT YOUR ROUTINE"
-        title="Reflect. Record. Find your next step."
+        title="Skin journal & photos"
         description="Personal guidance from your profile and habits, with optional private progress photos."
       />
       <div className="reflection-introduction">
-        <BeautyExplorer compact />
+        <BeautyExplorer compact portrait="reflection" />
         <section className="reflection-principle">
           <span className="stat-icon sage">
             <Camera size={23} />

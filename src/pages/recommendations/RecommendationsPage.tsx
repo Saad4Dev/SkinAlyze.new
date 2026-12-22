@@ -151,7 +151,7 @@ export default function RecommendationsPage() {
     <>
       <PageHeading
         eyebrow="CARE THAT FEELS LIKE YOU"
-        title="A little guidance. A little glow."
+        title="Your care guide"
         description={`${isDemo ? "An illustrative routine" : "Care guidance"} inspired by your ${s.skinType.toLowerCase() || "personal"} profile.`}
         action={
           <Link className="button secondary" to="/profile">
@@ -170,7 +170,7 @@ export default function RecommendationsPage() {
           <Sparkles size={28} />
           <div>
             <p className="eyebrow">AN OPTIONAL ROUTINE FRAMEWORK</p>
-            <h2>A thoughtful routine, one week at a time.</h2>
+            <h2>Build a consistent routine</h2>
             <p>
               Build a simple morning and evening ritual, then reflect on how it
               feels.
@@ -247,11 +247,7 @@ export default function RecommendationsPage() {
           </section>
           <section className="soft-panel">
             <p className="eyebrow">YOUR FOCUS THIS WEEK</p>
-            <h2>
-              Small habits.
-              <br />
-              Lasting intention.
-            </h2>
+            <h2>This week’s focus</h2>
             <p>{plans[week - 1].tip}</p>
             <p>
               <strong>Your interests:</strong>{" "}
@@ -269,7 +265,7 @@ export default function RecommendationsPage() {
           <div className="section-title">
             <div>
               <p className="eyebrow">THE EVERYDAY EDIT</p>
-              <h2>A few thoughtful essentials.</h2>
+              <h2>Product categories</h2>
             </div>
             <span className="muted">Illustrative product concepts</span>
           </div>
@@ -406,7 +402,7 @@ export default function RecommendationsPage() {
       <section className="panel advisor-panel">
         <div>
           <p className="eyebrow">YOUR CARE GUIDE</p>
-          <h2>A question on your mind?</h2>
+          <h2>Ask a routine question</h2>
           <p>Get a general skincare tip for common routine questions.</p>
         </div>
         <form
@@ -438,7 +434,7 @@ export default function RecommendationsPage() {
         )}
       </section>
       <div className="section-title">
-        <h2>Consider this your care edit.</h2>
+        <h2>Skincare notes</h2>
         <span className="muted">{s.saved.length} saved for later</span>
       </div>
       <div className="care-filters" role="group" aria-label="Reading list">

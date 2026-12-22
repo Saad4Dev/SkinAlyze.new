@@ -812,3 +812,1106 @@
     line-height: 1.7;
   }
 }
+/* Product-focused refinement: compact Manrope application typography and content-led grids. */
+.app-shell {
+  --font-heading: "Manrope";
+}
+.app-shell .sidebar {
+  width: 210px;
+  padding-inline: 16px;
+}
+.app-shell .workspace {
+  margin-left: 210px;
+  width: calc(100% - 210px);
+}
+.app-shell .sidebar-brand {
+  margin-bottom: 24px;
+}
+.app-shell .sidebar .nav-label {
+  margin-block: 10px 12px;
+  font-size: 10px;
+}
+.app-shell .sidebar .brand {
+  font-size: 24px;
+}
+.app-shell .nav-item {
+  padding: 12px;
+  min-height: 42px;
+  font-size: 12px;
+  border-radius: 10px;
+}
+.app-shell .topbar {
+  min-height: 60px;
+  height: 60px;
+  padding-inline: 24px;
+}
+.app-shell .workspace main {
+  padding: 24px;
+  max-width: 1700px;
+}
+.app-shell .page-heading {
+  align-items: center;
+  margin-bottom: 20px;
+  gap: 14px;
+}
+.app-shell .page-heading h1,
+.app-shell .onboarding-title h1 {
+  font-family: var(--font-interface), sans-serif;
+  font-size: clamp(23px, 2vw, 30px);
+  line-height: 1.25;
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  margin: 0 0 7px;
+}
+.app-shell h2 {
+  font-family: var(--font-interface), sans-serif;
+  font-size: 18px;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+  font-weight: 650;
+}
+.app-shell h3 {
+  font-family: var(--font-interface), sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+.app-shell .subtitle {
+  font-size: 12px;
+  line-height: 1.65;
+  margin: 0;
+}
+.app-shell .page-heading .button {
+  min-height: 39px;
+  padding: 10px 16px;
+  font-size: 11px;
+  border-radius: 11px;
+}
+.app-shell .panel {
+  padding: 20px;
+  border: 1px solid #e0e5d9;
+  border-radius: 15px;
+  margin-bottom: 18px;
+  background: #fffefb;
+}
+.app-shell .panel-heading {
+  margin-bottom: 15px;
+  align-items: center;
+  gap: 10px;
+}
+.app-shell .panel-heading h2 {
+  margin: 0;
+}
+.app-shell .panel p {
+  line-height: 1.65;
+}
+.app-shell .eyebrow {
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  margin-bottom: 7px;
+}
+.app-shell .form-stack {
+  gap: 16px;
+}
+.app-shell .form-stack label {
+  font-size: 12px;
+  line-height: 1.6;
+}
+.app-shell .button {
+  min-height: 39px;
+  font-size: 11px;
+  border-radius: 10px;
+}
+.app-shell .text-link {
+  font-size: 11px;
+}
+.app-shell :is(.two-col, .three-col, .product-grid) {
+  align-items: start;
+  gap: 18px;
+}
+.app-shell .three-col > .panel {
+  height: auto;
+}
+.app-shell .large-number {
+  font:
+    600 32px/1.2 var(--font-interface),
+    sans-serif;
+}
+.app-shell .workspace-status {
+  font-size: 10px;
+  padding: 8px 11px;
+  margin-bottom: 17px;
+  border-radius: 8px;
+}
+.overview-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 20px;
+  align-items: start;
+}
+.overview-primary,
+.overview-aside {
+  min-width: 0;
+}
+.overview-primary .habit-insights {
+  margin: 0 0 18px;
+  gap: 12px;
+}
+.overview-primary .habit-tile {
+  padding: 16px;
+  border-radius: 14px;
+  background: #fffefb;
+  border: 1px solid #dde4d4;
+  box-shadow: none;
+}
+.overview-primary .habit-middle {
+  min-height: 65px;
+  padding-top: 10px;
+  flex-wrap: nowrap;
+}
+.overview-primary .habit-middle strong {
+  font:
+    600 28px/1.2 var(--font-interface),
+    sans-serif;
+  letter-spacing: -0.04em;
+}
+.overview-primary .habit-middle strong small {
+  font-size: 9px;
+  font-weight: 450;
+  letter-spacing: 0;
+}
+.overview-primary .habit-top > span {
+  font-size: 10px;
+}
+.overview-primary .habit-sparkline {
+  width: 42%;
+  height: 48px;
+  max-width: 110px;
+}
+.overview-primary .habit-ring {
+  width: 56px;
+  height: 56px;
+}
+.overview-primary .habit-tile p {
+  margin-top: 8px;
+  font-size: 9px;
+  min-height: 0;
+}
+.overview-primary .habit-tile p > span {
+  font-size: 8px;
+}
+.overview-primary .spark-empty {
+  font-size: 9px;
+  max-width: 70px;
+}
+.overview-primary .journal-chart {
+  margin-bottom: 18px;
+  padding: 20px;
+}
+.app-shell .journal-chart h2 {
+  font-size: 17px;
+}
+.app-shell .journal-svg {
+  margin: 7px 0 4px;
+}
+.app-shell .journal-svg text {
+  font-size: 11px;
+}
+.app-shell .journal-chart .eyebrow {
+  display: none;
+}
+.app-shell .journal-chart .panel-heading {
+  margin-bottom: 10px;
+}
+.app-shell .journal-chart .segmented button {
+  min-height: 30px;
+  font-size: 10px;
+  padding: 6px 12px;
+}
+.app-shell .chart-range {
+  margin: 0 0 3px;
+}
+.app-shell .observation-inspector {
+  padding: 10px 14px;
+  grid-template-columns: 1fr 1fr;
+}
+.app-shell .observation-inspector strong {
+  font:
+    600 24px/1.25 var(--font-interface),
+    sans-serif;
+}
+.app-shell .observation-inspector label,
+.app-shell .observation-inspector span {
+  font-size: 9px;
+}
+.app-shell .journal-chart > .muted {
+  font-size: 9px;
+  margin: 9px 0;
+}
+.app-shell .chart-data {
+  margin-top: 9px;
+  padding-top: 10px;
+}
+.overview-bottom {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.app-shell .overview-bottom .studio-routine {
+  padding: 18px;
+  margin: 0;
+  background: #fffefb;
+}
+.app-shell .overview-bottom .studio-routine h2 {
+  font-size: 16px;
+}
+.app-shell .studio-routine .eyebrow {
+  display: none;
+}
+.app-shell .ritual-count {
+  font:
+    600 23px var(--font-interface),
+    sans-serif;
+}
+.app-shell .routine-step {
+  padding: 10px 2px;
+  gap: 10px;
+}
+.app-shell .routine-step strong {
+  font-size: 11px;
+}
+.app-shell .routine-step small {
+  font-size: 9px;
+}
+.app-shell .ritual-thumbnail {
+  width: 44px;
+  height: 48px;
+  border-radius: 8px;
+}
+.app-shell .ritual-empty {
+  padding: 20px 0;
+}
+.app-shell .ritual-empty h3 {
+  font-size: 15px;
+  margin-block: 10px 7px;
+}
+.app-shell .ritual-empty p {
+  font-size: 11px;
+}
+.overview-history .panel-heading {
+  flex-wrap: wrap;
+}
+.activity-event {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 13px 0;
+  border-bottom: 1px solid #e4e9dc;
+  color: #304b39;
+  text-decoration: none;
+}
+.activity-event > div {
+  flex: 1;
+  min-width: 0;
+}
+.activity-event strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+}
+.activity-event small {
+  display: block;
+  font-size: 9px;
+  margin-top: 5px;
+  color: #56664c;
+  line-height: 1.5;
+}
+.event-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #6c8f54;
+  flex-shrink: 0;
+}
+.overview-goal-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+  padding-top: 18px;
+  font-size: 10px;
+  color: #53654a;
+}
+.overview-goal-summary strong {
+  font-size: 20px;
+  color: #2b4438;
+}
+.overview-goal-summary .text-link {
+  margin-left: auto;
+}
+.compact-empty {
+  color: #59694f;
+  font-size: 12px;
+  line-height: 1.7;
+  margin: 12px 0;
+}
+.overview-aside > .beauty-explorer {
+  margin-bottom: 12px;
+}
+.overview-actions {
+  border: 1px solid #dde5d1;
+  background: #f2f6ea;
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 17px;
+}
+.overview-actions a {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 42px;
+  padding: 10px 13px;
+  color: #375133;
+  font-size: 11px;
+  text-decoration: none;
+  border-bottom: 1px solid #dde5d1;
+}
+.overview-actions a:last-child {
+  border: 0;
+}
+.overview-actions a > svg:last-child {
+  margin-left: auto;
+}
+.overview-actions a:hover {
+  background: #e5edda;
+}
+.setup-checklist {
+  padding: 16px;
+  border: 1px solid #dde4d4;
+  border-radius: 12px;
+  background: #fffefb;
+  margin-bottom: 17px;
+}
+.app-shell .setup-checklist h2 {
+  font-size: 14px;
+  margin: 0 0 7px;
+}
+.setup-checklist > p {
+  font-size: 10px;
+  color: #54654a;
+  margin-bottom: 9px;
+}
+.setup-checklist a {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  padding: 10px 0;
+  text-decoration: none;
+}
+.setup-checklist a > span {
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  border: 1px solid #cdd9c0;
+  color: #5a7448;
+  flex-shrink: 0;
+}
+.setup-checklist a > span.setup-done {
+  background: #e5efd9;
+  border-color: #b9cca5;
+}
+.setup-checklist strong {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  color: #344e31;
+}
+.setup-checklist small {
+  font-size: 9px;
+  color: #57664f;
+  display: block;
+  margin-top: 4px;
+}
+.last-check-in {
+  padding: 4px 3px;
+  color: #506247;
+}
+.last-check-in > span {
+  display: block;
+  font-size: 10px;
+}
+.last-check-in > strong {
+  font-size: 12px;
+  display: block;
+  margin-top: 5px;
+}
+.last-check-in p {
+  font-size: 11px;
+  line-height: 1.7;
+  margin-top: 9px;
+  overflow-wrap: anywhere;
+}
+.app-shell .shelf-intro {
+  display: block;
+  min-height: 0;
+  padding: 0 0 14px;
+  margin-bottom: 17px;
+  border-bottom: 1px solid #dbe2d1;
+}
+.shelf-intro > div {
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.shelf-intro .eyebrow {
+  display: none;
+}
+.shelf-intro p {
+  font-size: 11px;
+  margin: 0;
+  max-width: 500px;
+}
+.shelf-intro .segmented {
+  flex-shrink: 0;
+}
+.app-shell .filter-bar {
+  margin-bottom: 13px;
+}
+.app-shell .care-filters {
+  margin-bottom: 15px;
+  gap: 6px;
+}
+.app-shell .care-filters button {
+  padding: 7px 13px;
+  font-size: 10px;
+}
+.app-shell .product-card .product-visual {
+  height: 190px;
+}
+.app-shell .product-card > :not(.product-visual) {
+  margin-inline: 16px;
+}
+.app-shell .product-card h2 {
+  font-size: 17px;
+  line-height: 1.4;
+  margin-bottom: 9px;
+}
+.app-shell .product-card .ingredients {
+  font-size: 11px;
+  margin-bottom: 12px;
+}
+.app-shell .product-card > .eyebrow {
+  font-size: 8px;
+  margin-top: 13px;
+}
+.app-shell .product-card .product-expanded {
+  font-size: 11px;
+}
+.app-shell .goals-summary {
+  display: flex;
+  gap: 24px;
+  border-block: 1px solid #d9e1ce;
+  padding: 15px 0;
+  margin: 0 0 18px;
+  font-size: 11px;
+  color: #52654a;
+}
+.goals-summary strong {
+  font-size: 22px;
+  margin-right: 5px;
+  font-weight: 600;
+  color: #2b4438;
+}
+.app-shell .goal-card {
+  padding: 18px;
+  border-top: 2px solid #c7947d;
+}
+.app-shell .goal-card h2 {
+  min-height: 0;
+  font-size: 17px;
+  margin: 15px 0;
+}
+.app-shell .goal-card .goal-number {
+  font:
+    600 36px/1.1 var(--font-interface),
+    sans-serif;
+}
+.app-shell .goal-actions {
+  margin-top: 15px;
+}
+.app-shell .goal-intentions {
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.app-shell .goal-intentions button {
+  font-size: 10px;
+  padding: 8px 11px;
+}
+.app-shell .journal-layout {
+  grid-template-columns: 245px minmax(0, 1fr);
+  gap: 20px;
+}
+.app-shell .journal-layout > form {
+  padding: 20px;
+}
+.app-shell .journal-date-caption {
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+.app-shell .journal-date-caption p {
+  font:
+    600 16px/1.5 var(--font-interface),
+    sans-serif;
+}
+.app-shell .calendar-heading h2 {
+  font-size: 16px;
+}
+.app-shell .journal-calendar {
+  padding: 18px;
+}
+.app-shell .journal-sidebar .entry-progress {
+  padding: 17px 0;
+}
+.app-shell .entry-progress h3 {
+  font:
+    600 14px var(--font-interface),
+    sans-serif;
+}
+.app-shell .hydration-dial {
+  padding: 16px 20px;
+}
+.app-shell .hydration-dial strong {
+  font:
+    600 40px/1 var(--font-interface),
+    sans-serif;
+}
+.app-shell .condition-options button {
+  padding-block: 12px;
+  font-size: 11px;
+}
+.app-shell .profile-passport {
+  padding: 16px 0;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+.app-shell .passport-monogram {
+  width: 60px;
+  height: 60px;
+  font-family: var(--font-interface), sans-serif;
+  font-size: 22px;
+}
+.app-shell .profile-passport h2 {
+  font-size: 18px;
+}
+.app-shell .profile-passport .eyebrow {
+  display: none;
+}
+.app-shell .profile-passport p {
+  font-size: 12px;
+}
+.app-shell .activity-grid {
+  gap: 12px;
+}
+.app-shell .activity-grid > div {
+  padding: 15px;
+}
+.app-shell .activity-grid strong {
+  font:
+    600 27px/1.3 var(--font-interface),
+    sans-serif;
+}
+.app-shell .activity-grid h3 {
+  font-size: 12px;
+}
+.app-shell .activity-grid p {
+  font-size: 10px;
+  line-height: 1.7;
+}
+.app-shell .insight-totals .large-number {
+  font:
+    600 34px/1.2 var(--font-interface),
+    sans-serif;
+}
+.app-shell .insight-totals {
+  padding-block: 13px;
+}
+.app-shell .insight-totals .panel {
+  margin: 0;
+  padding: 6px 18px;
+}
+.app-shell .insight-disclosure {
+  padding: 13px 0 13px 18px;
+  font-size: 12px;
+}
+.app-shell .insight-disclosure summary {
+  font-size: 12px;
+}
+.app-shell .insight-disclosure summary::before {
+  left: -23px;
+}
+.app-shell .rule-cards {
+  margin-block: 15px;
+  gap: 15px;
+}
+.app-shell .rule-card {
+  padding: 15px 0;
+  grid-template-columns: 28px minmax(0, 1fr);
+  column-gap: 10px;
+}
+.app-shell .rule-index {
+  font:
+    600 20px/1.4 var(--font-interface),
+    sans-serif;
+  color: #72503b;
+}
+.app-shell .rule-card h3 {
+  font:
+    600 15px/1.4 var(--font-interface),
+    sans-serif;
+  letter-spacing: -0.01em;
+  margin: 0 0 8px;
+}
+.app-shell .rule-card p {
+  font-size: 11px;
+  line-height: 1.75;
+  margin-bottom: 8px;
+}
+.app-shell .care-editorials {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.app-shell .care-editorials .advice-art,
+.app-shell .care-editorials .advice-card:first-child .advice-art {
+  height: 175px;
+}
+.app-shell .care-editorials h2 {
+  font-size: 17px;
+}
+.app-shell .care-editorials p {
+  font-size: 12px;
+}
+.app-shell .care-framework {
+  padding: 17px;
+  margin: 18px 0;
+}
+.app-shell .care-framework > summary {
+  font:
+    600 15px var(--font-interface),
+    sans-serif;
+}
+.app-shell .recommendation-banner {
+  padding: 18px;
+  margin: 15px 0;
+}
+.app-shell .recommendation-banner h2 {
+  font-size: 19px;
+}
+.app-shell .advisor-panel {
+  padding: 20px;
+}
+.app-shell .advisor-panel h2 {
+  font-size: 18px;
+}
+.app-shell .reflection-principle h2 {
+  font-size: 18px;
+}
+.app-shell .reflection-principle p {
+  font-size: 11px;
+  margin-bottom: 12px;
+}
+.app-shell .reflection-history article.insight-disclosure > h3 {
+  font:
+    600 13px/1.5 var(--font-interface),
+    sans-serif;
+}
+.app-shell .reflection-empty {
+  padding: 25px 20px;
+}
+.app-shell .reflection-empty h3 {
+  font:
+    600 16px var(--font-interface),
+    sans-serif;
+}
+.app-shell .reflection-introduction {
+  grid-template-columns: 185px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.app-shell .reflection-introduction .reflection-principle {
+  padding: 20px;
+}
+.app-shell .onboarding-title {
+  margin-bottom: 20px;
+}
+.app-shell .onboarding-title > .eyebrow {
+  display: none;
+}
+.app-shell .onboarding-title > p:last-child {
+  font-size: 12px;
+}
+.app-shell .journey-form {
+  padding: 24px;
+}
+.app-shell .journey-form h2 {
+  font:
+    650 21px/1.35 var(--font-interface),
+    sans-serif;
+  margin: 0 0 8px;
+}
+.app-shell .journey-steps {
+  padding-bottom: 18px;
+  margin-bottom: 20px;
+}
+.app-shell .journey-type-options button {
+  padding: 12px;
+}
+.app-shell .journey-actions {
+  padding-top: 15px;
+  margin-top: 8px;
+}
+.app-shell .journey-review h3 {
+  font:
+    600 18px var(--font-interface),
+    sans-serif;
+}
+.app-shell .review-type {
+  font:
+    600 30px var(--font-interface),
+    sans-serif;
+}
+.app-shell .journey-finish {
+  padding-block: 15px;
+}
+.app-shell .journey-finish h2 {
+  font-size: 26px;
+}
+.modal {
+  max-width: min(580px, calc(100vw - 32px));
+}
+.modal h2 {
+  font:
+    600 19px/1.4 var(--font-interface),
+    sans-serif;
+  letter-spacing: -0.02em;
+}
+.modal .assessment-stage h3 {
+  font:
+    600 21px/1.4 var(--font-interface),
+    sans-serif;
+}
+.modal .assessment-summary h3 {
+  font-size: 24px;
+}
+.modal .summary-flower {
+  display: none;
+}
+.modal .assessment-stage {
+  min-height: 0;
+  padding-block: 12px;
+}
+.modal .assessment-options button {
+  padding: 12px;
+}
+.app-shell footer {
+  padding: 20px 24px;
+  font-size: 10px;
+}
+@media (max-width: 1200px) {
+  .app-shell .sidebar {
+    width: 190px;
+  }
+  .app-shell .workspace {
+    margin-left: 190px;
+    width: calc(100% - 190px);
+  }
+  .overview-workspace {
+    grid-template-columns: minmax(0, 1fr) 245px;
+    gap: 16px;
+  }
+  .overview-primary .habit-middle {
+    flex-wrap: wrap;
+  }
+  .overview-primary .habit-middle strong {
+    font-size: 25px;
+  }
+  .overview-primary .habit-sparkline {
+    width: 100%;
+    height: 32px;
+  }
+  .overview-primary .consistency-tile .habit-middle {
+    flex-wrap: nowrap;
+  }
+  .overview-primary .habit-ring {
+    width: 45px;
+    height: 45px;
+  }
+  .overview-primary .habit-tile {
+    padding: 13px;
+  }
+  .overview-bottom {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 1050px) {
+  .overview-workspace {
+    grid-template-columns: 1fr;
+  }
+  .overview-aside {
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr);
+    gap: 0 18px;
+    align-items: start;
+  }
+  .overview-aside > .beauty-explorer {
+    grid-column: 1;
+    grid-row: 1/5;
+  }
+  .overview-aside > :not(.beauty-explorer) {
+    grid-column: 2;
+  }
+  .overview-bottom {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+  .overview-primary .habit-middle {
+    flex-wrap: nowrap;
+  }
+  .overview-primary .habit-sparkline {
+    width: 43%;
+    height: 45px;
+  }
+}
+@media (max-width: 760px) {
+  .app-shell .sidebar {
+    width: 250px;
+  }
+  .app-shell .workspace {
+    width: 100%;
+    margin-left: 0;
+  }
+  .app-shell .workspace main {
+    padding: 20px 16px;
+  }
+  .app-shell .topbar {
+    padding-inline: 16px;
+    height: 56px;
+    min-height: 56px;
+  }
+  .app-shell .page-heading {
+    align-items: start;
+    gap: 10px;
+  }
+  .app-shell .page-heading h1 {
+    font-size: 25px;
+  }
+  .app-shell .panel {
+    padding: 17px;
+  }
+  .overview-primary .habit-insights {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .overview-primary .habit-tile {
+    padding: 14px;
+  }
+  .overview-primary .habit-middle {
+    flex-wrap: wrap;
+    min-height: 65px;
+  }
+  .overview-primary .habit-sparkline {
+    width: 100%;
+    height: 35px;
+    max-width: none;
+  }
+  .overview-primary .consistency-tile {
+    grid-column: 1/-1;
+  }
+  .overview-primary .consistency-tile .habit-middle {
+    min-height: 60px;
+  }
+  .overview-primary .habit-middle strong {
+    font-size: 26px;
+  }
+  .overview-primary .habit-ring {
+    width: 48px;
+    height: 48px;
+  }
+  .overview-primary .journal-chart {
+    padding: 17px;
+  }
+  .overview-primary .journal-chart h2 {
+    font-size: 16px;
+  }
+  .app-shell .observation-inspector {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .overview-bottom {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .overview-aside {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .overview-aside > .beauty-explorer {
+    grid-column: 1;
+    grid-row: auto;
+    max-width: 360px;
+    justify-self: center;
+    width: 100%;
+  }
+  .overview-aside > :not(.beauty-explorer) {
+    grid-column: 1;
+  }
+  .app-shell .shelf-intro > div {
+    flex-direction: column;
+    align-items: start;
+    gap: 12px;
+  }
+  .app-shell .journal-layout {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .app-shell .journal-layout > form {
+    padding: 17px;
+  }
+  .app-shell .profile-passport {
+    padding: 14px 0;
+  }
+  .app-shell .profile-passport h2 {
+    font-size: 16px;
+  }
+  .app-shell .profile-passport .button {
+    width: 100%;
+  }
+  .app-shell .insight-totals .panel {
+    padding: 9px 0;
+  }
+  .app-shell .care-editorials {
+    grid-template-columns: 1fr;
+  }
+  .app-shell .care-editorials .advice-art,
+  .app-shell .care-editorials .advice-card:first-child .advice-art {
+    height: 190px;
+  }
+  .app-shell .reflection-introduction {
+    grid-template-columns: 1fr;
+  }
+  .app-shell .reflection-introduction > .beauty-explorer {
+    max-width: 250px;
+  }
+  .app-shell .journey-form {
+    padding: 20px;
+  }
+  .app-shell .journey-form h2 {
+    font-size: 20px;
+  }
+  .app-shell .journey-concerns {
+    gap: 9px;
+    margin-bottom: 14px;
+  }
+  .app-shell .journey-concerns label {
+    padding: 12px;
+  }
+  .app-shell .goals-summary {
+    gap: 14px;
+    flex-wrap: wrap;
+    font-size: 10px;
+  }
+  .goals-summary strong {
+    font-size: 19px;
+  }
+  .modal .assessment-stage h3 {
+    font-size: 19px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .overview-workspace * {
+    scroll-behavior: auto;
+  }
+}
+.app-shell .product-card {
+  padding: 0;
+  height: auto;
+}
+.app-shell .product-card h2,
+.app-shell .product-card .ingredients {
+  min-height: 0;
+}
+.app-shell .product-card .product-actions {
+  margin-top: 8px;
+  padding-block: 11px;
+}
+.app-shell .product-card .product-expanded {
+  margin-block: 8px;
+}
+.app-shell .face-mesh {
+  opacity: 0.6;
+}
+.app-shell .face-vignette {
+  display: none;
+}
+.app-shell .face-point > span {
+  width: 5px;
+  height: 5px;
+  border: 1px solid white;
+  box-shadow: none;
+}
+.app-shell .face-point.selected > span {
+  width: 5px;
+  height: 5px;
+  box-shadow: none;
+  background: #f4f7e9;
+}
+.app-shell .frame-corner {
+  border-width: 1px;
+  opacity: 0.8;
+}
+.app-shell .region-detail h3 {
+  font:
+    600 16px/1.5 var(--font-interface),
+    sans-serif;
+}
+.auth-landing .auth-form h2 {
+  font:
+    600 27px/1.25 var(--font-interface),
+    sans-serif;
+  letter-spacing: -0.03em;
+}
+
+/* Keep medium-width journal panels usable instead of retaining desktop columns. */
+@media (max-width: 1000px) {
+  .app-shell .journal-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .app-shell .journal-layout > form {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  .app-shell .journal-sidebar {
+    grid-column: 1;
+    grid-row: 1;
+    grid-template-columns: minmax(250px, 1fr) minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .app-shell .journal-sidebar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.app-shell .insight-disclosure > summary {
+  padding: 14px 16px;
+  min-height: 0;
+}
+.app-shell .empty-state {
+  min-height: 0;
+  padding: 32px 20px;
+}
+.app-shell .empty-state h2 {
+  margin: 12px 0 8px;
+}

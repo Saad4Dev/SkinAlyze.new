@@ -73,19 +73,12 @@ export default function FacialStudio({
             stroke="currentColor"
             strokeWidth=".18"
           >
-            {Array.from({ length: 12 }, (_, i) => (
-              <path
-                key={i}
-                d={`M10 ${30 + i * 7} Q50 ${10 + i * 8} 90 ${30 + i * 7}`}
-              />
-            ))}
-            {Array.from({ length: 9 }, (_, i) => (
-              <path
-                key={i}
-                d={`M${20 + i * 8} 18 Q${5 + i * 11} 65 ${20 + i * 8} 110`}
-              />
-            ))}
-            <ellipse cx="50" cy="65" rx="27" ry="40" />
+            <path
+              d="M40 44Q50 40 60 44M32 60Q39 64 45 60M55 60Q62 64 68 60"
+              strokeWidth=".35"
+              strokeDasharray=".15 1.8"
+              strokeLinecap="round"
+            />
           </g>
         </svg>
         <span className="scan-beam" aria-hidden="true" />

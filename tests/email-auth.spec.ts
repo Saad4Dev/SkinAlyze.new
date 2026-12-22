@@ -103,7 +103,7 @@ test("real delivered signup and recovery links, verification enforcement and per
       .getByRole("button", { name: "Confirm email address", exact: true })
       .click();
     await expect(
-      page.getByRole("heading", { name: "A profile as unique as you." }),
+      page.getByRole("heading", { name: "Set up your profile" }),
     ).toBeVisible({ timeout: 20000 });
     await page.goto("/");
     await expect(

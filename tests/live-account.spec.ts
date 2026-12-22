@@ -293,12 +293,10 @@ test("hosted auth, isolated CRUD, private images and independent browser persist
     .getByRole("button", { name: "Refresh private link", exact: true })
     .click();
   await expect(
-    page
-      .getByRole("dialog")
-      .getByRole("img", {
-        name: "Your private progress reference",
-        exact: true,
-      }),
+    page.getByRole("dialog").getByRole("img", {
+      name: "Your private progress reference",
+      exact: true,
+    }),
   ).toBeVisible();
   await page.getByRole("button", { name: "Newer", exact: true }).click();
   await expect(
@@ -321,7 +319,7 @@ test("hosted auth, isolated CRUD, private images and independent browser persist
   ).toHaveCount(0);
   await page.goto("/analytics");
   await expect(
-    page.getByRole("heading", { name: "Your story, a little clearer." }),
+    page.getByRole("heading", { name: "Insights & progress" }),
   ).toBeVisible();
   expect(
     await page.evaluate(
@@ -377,6 +375,12 @@ test("hosted auth, isolated CRUD, private images and independent browser persist
     page.getByRole("heading", { name: "Good to see you, Alice." }),
   ).toBeVisible();
   await page.goto("/daily-log");
+  await page
+    .getByRole("button", {
+      name: `Choose journal date ${date}, saved entry`,
+      exact: true,
+    })
+    .click();
   await expect(
     page.getByRole("button", { name: "Delete this check-in" }),
   ).toBeVisible();

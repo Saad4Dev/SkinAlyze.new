@@ -118,7 +118,7 @@ function DemoAnalysisPage() {
     <>
       <PageHeading
         eyebrow="MEET YOUR SKIN"
-        title="A closer look. A kinder routine."
+        title="Skin explorer"
         description="Explore how a skin analysis experience could guide your daily care."
       />
       <DemoNotice />

@@ -40,8 +40,8 @@ export default function ProductsPage() {
     <>
       <PageHeading
         eyebrow="YOUR EVERYDAY ESSENTIALS"
-        title="A shelf with intention."
-        description="Keep your skincare simple, organised, and personal."
+        title="My products"
+        description="Manage products and schedule your morning and evening routines."
         action={
           <button
             className="button primary"
@@ -66,7 +66,7 @@ export default function ProductsPage() {
       <section className="shelf-intro">
         <div>
           <p className="eyebrow">A PLACE FOR WHAT YOU ACTUALLY USE</p>
-          <h2>Less collecting. More intention.</h2>
+
           <p>
             {s.products.filter((p) => p.active).length} in your routine ·{" "}
             {s.products.filter((p) => !p.active).length} paused. Set a morning
@@ -89,13 +89,6 @@ export default function ProductsPage() {
             ))}
           </div>
         </div>
-        <img
-          src="/images/skincare-still-life.webp"
-          alt=""
-          width="900"
-          height="600"
-          loading="lazy"
-        />
       </section>
       {view === "Daily ritual" && <RoutineChecklist />}
       <div hidden={view !== "Shelf"}>

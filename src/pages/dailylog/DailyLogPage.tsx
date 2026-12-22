@@ -1,6 +1,6 @@
 import { useIsDemo } from "../../data/workspace";
 import { useState } from "react";
-import { CheckCircle2, Save, Droplets, Moon, BookOpen } from "lucide-react";
+import { CheckCircle2, Save, Droplets, Moon } from "lucide-react";
 import { useSearchParams } from "react-router-dom";
 import {
   useWorkspace as useDemo,
@@ -8,7 +8,6 @@ import {
   Log,
   saveWorkspace,
 } from "../../data/workspace";
-import { recentLogs } from "../../lib/workspaceInsights";
 import JournalCalendar from "../../components/JournalCalendar";
 import { PageHeading } from "../../demo/ui";
 export default function DailyLogPage() {
@@ -37,7 +36,6 @@ export default function DailyLogPage() {
   );
   const [saved, setSaved] = useState(false);
   const [saving, setSaving] = useState(false);
-  const week = recentLogs(s.logs, 7);
   const reviewedFields = [
     "condition",
     "water",
@@ -65,7 +63,7 @@ export default function DailyLogPage() {
       <PageHeading
         eyebrow="CHECK IN WITH YOURSELF"
         title="How are you feeling today?"
-        description="Connect the little things in your day to the way your skin feels."
+        description="Record your skin observations and daily habits."
       />
       <div className="journal-date-caption">
         <p>
@@ -325,26 +323,6 @@ export default function DailyLogPage() {
                 : "Fields reviewed · a gentle guide, not a requirement."}
             </p>
           </section>
-          <section className="journal-fieldnote">
-            <img
-              src="/images/simple-ritual.webp"
-              alt="A quiet still life of a cotton cloth and ceramic water bowl"
-              loading="lazy"
-              width="900"
-              height="600"
-            />
-            <div>
-              <p className="eyebrow">ONE MINUTE, JUST FOR YOU</p>
-              <h2>Notice the small things.</h2>
-              <p>
-                Not every day needs a revelation. A simple observation is
-                enough.
-              </p>
-              <span className="tag">
-                <BookOpen size={14} /> {week.length} check-ins this week
-              </span>
-            </div>
-          </section>
           <section className="panel">
             <h2>Recent check-ins</h2>
             {s.logs.length ? (
@@ -361,9 +339,7 @@ export default function DailyLogPage() {
                 </button>
               ))
             ) : (
-              <p className="empty-text">
-                No saved moments to revisit yet.
-              </p>
+              <p className="empty-text">No saved moments to revisit yet.</p>
             )}
           </section>
         </div>

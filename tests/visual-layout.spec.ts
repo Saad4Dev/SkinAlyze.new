@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-test("unique subject-safe imagery and aligned card rows at mobile tablet and desktop", async ({
+test("unique subject-safe imagery and content-sized card rows at mobile tablet and desktop", async ({
   page,
 }) => {
   test.setTimeout(120000);
@@ -44,6 +44,13 @@ test("unique subject-safe imagery and aligned card rows at mobile tablet and des
           )
           .toBeTruthy();
       }
+      if (route === "/daily-log") {
+        const calendar = page.locator(".journal-calendar");
+        expect((await calendar.boundingBox())!.width).toBeGreaterThan(240);
+        expect(
+          (await calendar.locator("h2").boundingBox())!.height,
+        ).toBeLessThan(40);
+      }
       if (route === "/recommendations") {
         const images = await page
           .locator(".care-product-image img,.advice-art img")
@@ -69,15 +76,9 @@ test("unique subject-safe imagery and aligned card rows at mobile tablet and des
             }),
           );
           for (const r of rects) {
-            const row = rects.filter((x) => Math.abs(x.top - r.top) < 2);
-            expect(
-              Math.max(...row.map((x) => x.height)) -
-                Math.min(...row.map((x) => x.height)),
-            ).toBeLessThan(2);
-            expect(
-              Math.max(...row.map((x) => x.buttonBottom)) -
-                Math.min(...row.map((x) => x.buttonBottom)),
-            ).toBeLessThan(2);
+            // Cards follow their content rather than stretching to a neighbour.
+            expect(r.height).toBeGreaterThan(100);
+            expect(r.buttonBottom).toBeLessThanOrEqual(r.top + r.height);
           }
         }
       }

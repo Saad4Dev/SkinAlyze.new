@@ -103,3 +103,9 @@ The account dashboard shows water intake, sleep and journal coverage with lightw
 Chart curves are bounded cubic connectors between recorded points, not predictions or invented intermediate measurements. A visible callout follows the nearest saved observation on mouse movement/tap; an accessible slider and data table provide keyboard/nonvisual alternatives. Transitions respect reduced motion. Content remains visible without waiting for a scroll observer.
 
 Private photo browsing fetches one owned signed link on demand. Newer/earlier navigation and refresh use the same ownership-checked endpoint and 60-second expiry. History can be filtered to photographs or written notes. No automatic mass thumbnail fetch or external image provider was added. Skeleton loading states are decorative and announce a text status without showing pretend values.
+
+## Compact product layout
+
+The application interface uses Manrope headings, concise page labels and content-sized panels. The dashboard is a shared guest/account presentation over the existing isolated workspace stores: metrics and the chart lead, with a portrait/action sidebar and routines/history below. Promotional hero panels were removed. Guest simulated reports remain on the clearly labelled skin explorer page rather than being presented as dashboard measurements.
+
+The old privacy/account controls, profile editor, migrations, authentication configuration and server APIs are unchanged. Visual refinements remove filler panels in products, journal, goals and profile without hiding account management. Dataset, chart and form regression tests remain in place; test headings and navigation selectors were updated to the new public labels.

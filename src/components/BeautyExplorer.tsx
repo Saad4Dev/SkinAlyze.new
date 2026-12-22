@@ -7,8 +7,8 @@ const topics = [
     short: "Comfort",
     x: 33,
     y: 59,
-    title: "How does your skin feel?",
-    text: "Notice comfort or tightness after cleansing. Record your own observations; a photograph cannot measure hydration.",
+    title: "Cheek comfort",
+    text: "Record tightness or comfort after cleansing. Photos do not measure hydration.",
   },
   {
     id: "texture",
@@ -16,8 +16,8 @@ const topics = [
     short: "Texture",
     x: 50,
     y: 38,
-    title: "Texture is part of real skin.",
-    text: "Pores and fine surface details are normal. Compare photographs in similar light rather than treating a visual change as a measurement.",
+    title: "Natural skin texture",
+    text: "Texture is normal. Use consistent lighting when comparing progress photos.",
   },
   {
     id: "rest",
@@ -25,36 +25,43 @@ const topics = [
     short: "Rest",
     x: 66,
     y: 52,
-    title: "A gentle moment of care.",
-    text: "Avoid rubbing the delicate eye area. Your sleep journal can help you reflect on your routine; facial appearance does not measure sleep quality.",
+    title: "Under-eye care",
+    text: "Be gentle around the eyes. Facial appearance does not measure sleep quality.",
   },
 ] as const;
 export default function BeautyExplorer({
   stage = 0,
   compact = false,
+  portrait = "campaign",
 }: {
   stage?: number;
   compact?: boolean;
+  portrait?: "campaign" | "onboarding" | "reflection";
 }) {
   const [selected, setSelected] = useState(0),
     [paused, setPaused] = useState(false);
   const id = useId().replace(/:/g, "");
   const topic = topics[selected];
+  const prefix =
+    portrait === "campaign" ? "campaign-portrait" : `${portrait}-editorial`;
+  const offset =
+    portrait === "onboarding" ? -8 : portrait === "reflection" ? 5 : 0;
   return (
     <section
       className={`beauty-explorer ${compact ? "compact" : ""} ${paused ? "paused" : ""}`}
       data-stage={stage}
+      data-zone={topic.id}
       aria-label="Illustrative facial skincare explorer"
     >
       <div className="beauty-image-frame">
         <img
           className="beauty-campaign"
-          src="/images/campaign-portrait-960.webp"
-          srcSet="/images/campaign-portrait-480.webp 480w, /images/campaign-portrait-960.webp 960w"
+          src={`/images/${prefix}-960.webp`}
+          srcSet={`/images/${prefix}-480.webp 480w, /images/${prefix}-960.webp 960w`}
           sizes="(max-width:760px) calc(100vw - 40px), (max-width:1000px) 50vw, 430px"
           width="960"
           height="1200"
-          alt="Original illustrative portrait of an adult woman with natural dewy skin against a pale sage studio background"
+          alt={`Original illustrative skincare editorial portrait of an adult ${portrait === "reflection" ? "man" : "woman"} with natural skin texture`}
           decoding="async"
         />
         <div className="beauty-scene-heading">
@@ -84,41 +91,54 @@ export default function BeautyExplorer({
           <defs>
             <linearGradient id={id} x1="0" x2="1">
               <stop offset="0" stopColor="#faffed" stopOpacity="0" />
-              <stop offset=".5" stopColor="#faffed" stopOpacity=".9" />
+              <stop offset=".5" stopColor="#faffed" stopOpacity=".3" />
               <stop offset="1" stopColor="#faffed" stopOpacity="0" />
             </linearGradient>
           </defs>
-          <g
-            className="beauty-brackets"
-            fill="none"
-            stroke="#fffef6"
-            strokeWidth=".65"
-            strokeLinecap="round"
-          >
-            <path d="M27 44V39Q27 35 31 35H37M63 35H69Q73 35 73 39V44M27 83V89Q27 94 32 94H38M62 94H68Q73 94 73 89V83" />
-          </g>
-          <g
-            className="beauty-dots"
-            fill="none"
-            stroke="#fffef6"
-            strokeWidth=".45"
-            strokeDasharray=".2 1.6"
-            strokeLinecap="round"
-          >
-            <path d="M34 51Q50 42 66 51M35 54Q50 47 65 54" />
-            <ellipse cx="40" cy="65" rx="8" ry="3.8" />
-            <ellipse cx="60" cy="65" rx="8" ry="3.8" />
-            <path d="M30 70Q27 77 37 80Q43 81 43 76Q41 71 30 70ZM70 70Q73 77 63 80Q57 81 57 76Q59 71 70 70Z" />
-          </g>
-          <g className="beauty-scan">
-            <rect x="24" y="36" width="52" height="1" fill={`url(#${id})`} />
+          <g transform={`translate(0 ${offset})`}>
+            <g
+              className="beauty-brackets"
+              fill="none"
+              stroke="#fffef6"
+              strokeWidth=".4"
+              strokeLinecap="round"
+            >
+              <path d="M27 44V39Q27 35 31 35H37M63 35H69Q73 35 73 39V44M27 83V89Q27 94 32 94H38M62 94H68Q73 94 73 89V83" />
+            </g>
+            <g
+              className="beauty-dots"
+              fill="none"
+              stroke="#fffef6"
+              strokeWidth=".22"
+              strokeDasharray=".15 1.9"
+              strokeLinecap="round"
+            >
+              <path className="contour-forehead" d="M39 49Q50 45 61 49" />
+              <path
+                className="contour-eyes"
+                d="M34 64Q40 68 46 64M54 64Q60 68 66 64"
+              />
+              <path
+                className="contour-cheeks"
+                d="M32 72Q32 76 37 77M68 72Q68 76 63 77"
+              />
+            </g>
+            <g className="beauty-scan">
+              <rect
+                x="24"
+                y="36"
+                width="52"
+                height=".35"
+                fill={`url(#${id})`}
+              />
+            </g>
           </g>
         </svg>
         {topics.map((t, i) => (
           <button
             key={t.id}
             className={`beauty-hotspot ${i === selected ? "selected" : ""}`}
-            style={{ left: `${t.x}%`, top: `${t.y}%` }}
+            style={{ left: `${t.x}%`, top: `${t.y + offset / 1.25}%` }}
             type="button"
             aria-label={`Explore ${t.label.toLowerCase()}`}
             aria-pressed={selected === i}
@@ -129,9 +149,7 @@ export default function BeautyExplorer({
             <span className="sr-only">{t.short}</span>
           </button>
         ))}
-        <span className="beauty-image-note">
-          Original illustrative portrait · Not your skin
-        </span>
+        <span className="beauty-image-note">Illustrative portrait</span>
       </div>
       <div className="beauty-explorer-bottom">
         <div
@@ -158,7 +176,7 @@ export default function BeautyExplorer({
           aria-atomic="true"
         >
           <h3>{topic.title}</h3>
-          {!compact && <p>{topic.text}</p>}
+          <p>{compact ? topic.text.split(".")[0] + "." : topic.text}</p>
         </div>
         <p className="beauty-disclosure">
           Visual demonstration only. No skin measurements or diagnosis.

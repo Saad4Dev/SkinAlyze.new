@@ -59,23 +59,12 @@ export default function OnboardingPage() {
     <>
       <div className="onboarding-title">
         <p className="eyebrow">A PERSONAL BEGINNING</p>
-        <h1>A profile as unique as you.</h1>
-        <p>We start by listening. You can change every answer later.</p>
+        <h1>Set up your profile</h1>
+        <p>Choose your preferences. You can update them later.</p>
       </div>
       <section className="welcome-journey">
         <aside className="journey-portrait">
-          <BeautyExplorer stage={step} />
-          <div className="journey-bright-caption">
-            <h2>
-              Your skin.
-              <br />
-              <em>Your own pace.</em>
-            </h2>
-            <p>
-              Self-reported preferences. No diagnosis, no score, no photographs
-              required.
-            </p>
-          </div>
+          <BeautyExplorer stage={step} portrait="onboarding" />
         </aside>
         <div className="journey-form">
           <nav className="journey-steps" aria-label="Onboarding steps">
@@ -129,9 +118,9 @@ export default function OnboardingPage() {
               <h2>
                 {
                   [
-                    "Tell us what feels like you.",
-                    "What would you like to notice?",
-                    "A starting point, thoughtfully yours.",
+                    "Your skin preferences",
+                    "Your skincare concerns",
+                    "Review your profile",
                   ][step]
                 }
               </h2>

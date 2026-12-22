@@ -1,33 +1,32 @@
 import { Link } from "react-router-dom";
-import { ArrowUpRight, Check, Sparkles } from "lucide-react";
-import { useAccount } from "../data/accountStore";
+import { ArrowUpRight, Check, Plus, Camera } from "lucide-react";
+import { useWorkspace } from "../data/workspace";
 import { today } from "../demo/store";
-import { PageHeading, SectionLink } from "../demo/ui";
+import { PageHeading } from "../demo/ui";
 import BeautyExplorer from "./BeautyExplorer";
-import WeeklyCompass from "./WeeklyCompass";
 import RoutineChecklist from "./RoutineChecklist";
 import JournalChart from "./JournalChart";
 import HabitInsights from "./HabitInsights";
 export default function AccountOverview() {
-  const s = useAccount();
-  const recent = s.logs[0];
-  const loggedToday = s.logs.find((l) => l.date === today());
+  const s = useWorkspace(),
+    loggedToday = s.logs.some((l) => l.date === today()),
+    recent = s.logs[0];
   const steps = [
     {
-      label: "Find your starting point",
-      detail: "A skin profile, in your own words.",
+      label: "Set your skin preferences",
+      detail: s.skinType || "Choose a skin type and concerns",
       to: "/onboarding",
       done: !!s.skinType,
     },
     {
-      label: "Make your first observation",
-      detail: "Check in with your skin and your day.",
+      label: "Save a journal entry",
+      detail: `${s.logs.length} entries saved`,
       to: "/daily-log",
       done: s.logs.length > 0,
     },
     {
-      label: "Build a shelf that makes sense",
-      detail: "Add what you use, then set a schedule.",
+      label: "Add your products",
+      detail: `${s.products.length} products on your shelf`,
       to: "/products",
       done: s.products.length > 0,
     },
@@ -35,9 +34,9 @@ export default function AccountOverview() {
   return (
     <>
       <PageHeading
-        eyebrow="YOUR DAILY DOSE OF SELF-CARE"
+        eyebrow=""
         title={`Good to see you, ${s.name.split(" ")[0]}.`}
-        description="A quieter kind of progress. Built around your real life."
+        description="Your journal, routine and recent trends."
         action={
           <Link className="button primary" to="/daily-log">
             {loggedToday ? "Review today’s check-in" : "Daily check-in"}
@@ -45,104 +44,103 @@ export default function AccountOverview() {
           </Link>
         }
       />
-      <div className="account-opening">
-        <section className="studio-cover campaign-cover">
-          <div className="studio-cover-copy">
-            <span className="tag">YOUR EVERYDAY, WITH INTENTION</span>
-            <h2>
-              A little care.
-              <br />
-              <em>A rhythm of your own.</em>
-            </h2>
-            <p>
-              {loggedToday
-                ? "You’ve made time for yourself today. Your journal and ritual are here whenever you need them."
-                : "Notice how you feel. Keep what works. Give your habits a place to grow."}
-            </p>
-            <Link
-              className="button dark"
-              to={s.skinType ? "/analysis" : "/onboarding"}
-            >
-              {s.skinType ? "Save a skin reflection" : "Complete skin profile"}
-              <ArrowUpRight size={16} />
+      <div className="overview-workspace">
+        <div className="overview-primary">
+          <HabitInsights />
+          <JournalChart logs={s.logs} ranges />
+          <div className="overview-bottom">
+            <RoutineChecklist />
+            <section className="panel overview-history">
+              <div className="panel-heading">
+                <h2>Recent activity</h2>
+                <Link className="text-link" to="/analytics">
+                  View history
+                  <ArrowUpRight size={14} />
+                </Link>
+              </div>
+              {s.logs.length ? (
+                s.logs.slice(0, 3).map((l) => (
+                  <Link
+                    className="activity-event"
+                    key={l.date}
+                    to={`/daily-log?date=${l.date}`}
+                  >
+                    <span className="event-dot" />
+                    <div>
+                      <strong>{l.condition}</strong>
+                      <small>
+                        {l.date} · {l.water} glasses · {l.sleep}h sleep
+                      </small>
+                    </div>
+                    <ArrowUpRight size={14} />
+                  </Link>
+                ))
+              ) : (
+                <p className="compact-empty">
+                  No journal entries yet. Your first check-in starts your
+                  history.
+                </p>
+              )}
+              <div className="overview-goal-summary">
+                <strong>
+                  {s.goals.filter((g) => g.current >= g.target).length} /{" "}
+                  {s.goals.length}
+                </strong>
+                <span>goals completed</span>
+                <Link className="text-link" to="/goals">
+                  Manage goals
+                </Link>
+              </div>
+            </section>
+          </div>
+        </div>
+        <aside className="overview-aside">
+          <BeautyExplorer compact />
+          <div className="overview-actions">
+            <Link to="/analysis">
+              <Camera size={16} />
+              Save a reflection
+              <ArrowUpRight size={14} />
+            </Link>
+            <Link to="/products">
+              <Plus size={16} />
+              Manage products
+              <ArrowUpRight size={14} />
+            </Link>
+            <Link to="/recommendations">
+              Your care guidance
+              <ArrowUpRight size={14} />
             </Link>
           </div>
-          <BeautyExplorer compact />
-        </section>
-        <WeeklyCompass />
-      </div>
-      <HabitInsights />
-      {steps.some((step) => !step.done) && (
-        <section className="panel starting-points">
-          <div className="panel-heading">
-            <div>
-              <p className="eyebrow">MAKE YOURSELF AT HOME</p>
+          {steps.some((step) => !step.done) && (
+            <section className="setup-checklist">
               <h2>Your first few steps</h2>
+              <p>{steps.filter((step) => step.done).length} of 3 complete</p>
+              {steps.map((step) => (
+                <Link key={step.to} to={step.to}>
+                  <span className={step.done ? "setup-done" : ""}>
+                    {step.done ? <Check size={13} /> : <Plus size={13} />}
+                  </span>
+                  <div>
+                    <strong>{step.label}</strong>
+                    <small>{step.detail}</small>
+                  </div>
+                </Link>
+              ))}
+            </section>
+          )}
+          {recent && (
+            <div className="last-check-in">
+              <span>Latest check-in</span>
+              <strong>{recent.date}</strong>
+              <p>
+                {recent.notes ||
+                  `${recent.condition} · ${recent.stress} stress`}
+              </p>
             </div>
-            <span className="tag">
-              {steps.filter((step) => step.done).length} of {steps.length}{" "}
-              complete
-            </span>
-          </div>
-          <div className="starting-grid">
-            {steps.map((step, i) => (
-              <Link
-                key={step.to}
-                to={step.to}
-                className={
-                  step.done ? "starting-step completed" : "starting-step"
-                }
-              >
-                <span>{step.done ? <Check size={17} /> : `0${i + 1}`}</span>
-                <strong>{step.label}</strong>
-                <small>{step.detail}</small>
-                <ArrowUpRight size={17} />
-              </Link>
-            ))}
-          </div>
-        </section>
-      )}
-      <div className="overview-middle">
-        <JournalChart logs={s.logs} ranges />
-        <RoutineChecklist />
+          )}
+        </aside>
       </div>
-      {recent && (
-        <section className="latest-observation">
-          <div>
-            <p className="eyebrow">YOUR LATEST OBSERVATION · {recent.date}</p>
-            <h2>{recent.condition}, in your own words.</h2>
-            <p>
-              {recent.notes ||
-                "A little moment of noticing, saved to your journal."}
-            </p>
-          </div>
-          <SectionLink to={`/daily-log?date=${recent.date}`}>
-            Revisit this moment
-          </SectionLink>
-        </section>
-      )}
-      <section className="care-invitation">
-        <img
-          src="/images/barrier-care.webp"
-          alt=""
-          loading="lazy"
-          width="900"
-          height="600"
-        />
-        <div>
-          <p className="eyebrow">
-            <Sparkles size={14} /> YOUR NEXT THOUGHTFUL STEP
-          </p>
-          <h2>Guidance with a reason behind it.</h2>
-          <p>
-            Your concerns, shelf and journal inform simple care suggestions. No
-            skin scores, image diagnosis or promises.
-          </p>
-          <SectionLink to="/recommendations">
-            Explore your care edit
-          </SectionLink>
-        </div>
-      </section>
     </>
   );
 }

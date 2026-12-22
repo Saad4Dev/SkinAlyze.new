@@ -21,7 +21,7 @@ test("bright facial explorer stays aligned, is keyboard/touch operable, and pres
     .click();
   await expect(
     explorer.getByRole("heading", {
-      name: "A gentle moment of care.",
+      name: "Under-eye care",
       exact: true,
     }),
   ).toBeVisible();
@@ -29,7 +29,7 @@ test("bright facial explorer stays aligned, is keyboard/touch operable, and pres
   await page.keyboard.press("Enter");
   await expect(
     explorer.getByRole("heading", {
-      name: "Texture is part of real skin.",
+      name: "Natural skin texture",
       exact: true,
     }),
   ).toBeVisible();
@@ -103,20 +103,13 @@ test("bright facial explorer stays aligned, is keyboard/touch operable, and pres
   await page
     .getByRole("button", { name: /Take skin assessment|Continue assessment/ })
     .click();
-  await page
-    .getByText("Explore the illustrative face guide", { exact: true })
-    .click();
-  await expect(
-    page.getByRole("dialog").locator(".beauty-explorer"),
-  ).toBeVisible();
-  await page
-    .getByRole("dialog")
-    .locator(".beauty-explorer")
-    .getByRole("button", { name: "Comfort", exact: true })
-    .click();
+  await page.getByText("About this assessment", { exact: true }).click();
   await expect(
     page
       .getByRole("dialog")
-      .getByRole("heading", { name: "How does your skin feel?", exact: true }),
+      .getByText(
+        "This questionnaire saves your own skin preferences and concerns.",
+        { exact: false },
+      ),
   ).toBeVisible();
 });

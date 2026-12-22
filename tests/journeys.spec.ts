@@ -37,19 +37,27 @@ test("all pages load, persist the session, and fit the screen without API calls"
   }
   await page.reload();
   await expect(
-    page.getByRole("heading", { name: "A profile as unique as you." }),
+    page.getByRole("heading", { name: "Profile & settings" }),
   ).toBeVisible();
   expect(errors).toEqual([]);
   expect(api).toEqual([]);
 });
 test("routine, journal, and goals persist", async ({ page }) => {
-  await page.getByRole("button", { name: /01 Cleanser/ }).click();
+  await page
+    .locator(".routine-panel")
+    .getByRole("button", { name: "Morning", exact: true })
+    .click();
+  await page.locator(".routine-panel .routine-step").first().click();
   await expect(
-    page.getByRole("button", { name: /01 Cleanser/ }),
+    page.locator(".routine-panel .routine-step").first(),
   ).toHaveAttribute("aria-pressed", "true");
   await page.reload();
+  await page
+    .locator(".routine-panel")
+    .getByRole("button", { name: "Morning", exact: true })
+    .click();
   await expect(
-    page.getByRole("button", { name: /01 Cleanser/ }),
+    page.locator(".routine-panel .routine-step").first(),
   ).toHaveAttribute("aria-pressed", "true");
   await page.goto("/daily-log");
   await page.getByRole("button", { name: "Clear", exact: true }).click();

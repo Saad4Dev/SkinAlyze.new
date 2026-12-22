@@ -33,7 +33,7 @@ test("direct links return to the requested demo page and refresh works", async (
     .click();
   await expect(page).toHaveURL(/\/analysis$/);
   await expect(
-    page.getByRole("heading", { name: "A closer look. A kinder routine." }),
+    page.getByRole("heading", { name: "Skin explorer" }),
   ).toBeVisible();
   await page.reload();
   await expect(
@@ -184,12 +184,9 @@ test("legacy default profile migrates without losing saved preferences", async (
     page.getByRole("heading", { name: "Good to see you, Saad." }),
   ).toBeVisible();
 
-  await page
-    .locator(".score-card")
-    .getByRole("link", { name: "See your insights" })
-    .click();
+  await page.locator(".rest-tile").click();
   await expect(
-    page.getByRole("heading", { name: "Your story, a little clearer." }),
+    page.getByRole("heading", { name: "Insights & progress" }),
   ).toBeVisible();
   await expect
     .poll(() => page.evaluate(() => document.scrollingElement?.scrollTop))

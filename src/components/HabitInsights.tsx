@@ -12,7 +12,7 @@ function Sparkline({
 }) {
   if (!values.length)
     return (
-      <div className="spark-empty">Your first observation starts the line.</div>
+      <div className="spark-empty">No history yet</div>
     );
   const max = Math.max(1, ...values.map((p) => p.value)),
     start = Date.parse(values[0].date),
@@ -91,7 +91,7 @@ export default function HabitInsights() {
         <p>
           {todayLog
             ? "Your reported intake today"
-            : "A little pause to notice your day."}
+            : "No check-in saved today"}
           <span>7-day observations</span>
         </p>
       </Link>
@@ -99,7 +99,7 @@ export default function HabitInsights() {
         <div className="habit-top">
           <span>
             <Moon size={17} />
-            Rest & rhythm
+            Average sleep
           </span>
           <ArrowUpRight size={17} />
         </div>
@@ -121,7 +121,7 @@ export default function HabitInsights() {
         <div className="habit-top">
           <span>
             <CalendarDays size={17} />
-            Showing up
+            Journal consistency
           </span>
           <ArrowUpRight size={17} />
         </div>
@@ -143,7 +143,7 @@ export default function HabitInsights() {
           </svg>
         </div>
         <p>
-          Attention, at your own pace
+          Check-ins in the last 7 days
           <span>
             {s.goals.filter((g) => g.current >= g.target).length} of{" "}
             {s.goals.length} goals complete

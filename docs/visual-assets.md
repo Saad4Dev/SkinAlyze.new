@@ -78,3 +78,14 @@ The onboarding editorial now reuses the original `skin-portrait.webp` described 
 - Direction: front-facing adult woman, dewy natural skin with visible pores, minimal makeup, swept-back contemporary hairstyle, ivory camisole and pale pistachio studio backdrop. Bright open softbox light without dark overlays, diagnostic annotations, branding or text in the photograph.
 - The reusable `BeautyExplorer` renders brackets, forehead/under-eye/cheek contours, topic markers and an optional animated scan line in code over a shared 4:5 coordinate plane. No facial tracking, image processing, medical assessment or numerical skin score occurs. User uploads are never used by this component.
 - The illustration is reused in onboarding, the account overview, the account reflection introduction and an optional assessment guide. Visible disclosures distinguish the fictional portrait and animation from users' skin. All animated elements support pause and reduced-motion preferences.
+
+## Product-focused editorial portraits
+
+Generated two new original fictional adult portraits for distinct surfaces:
+
+- `onboarding-editorial-{480,960}.webp`: front-facing adult East Asian woman with a contemporary bob, natural skin texture, bright diffused studio lighting and an ivory/sage backdrop. Approximately 16/57 KB.
+- `reflection-editorial-{480,960}.webp`: front-facing adult Black man with short curls, natural pores and subtle stubble, flattering open studio light, ivory crewneck and a pale sage background. Approximately 15/68 KB.
+
+Both were generated with the built-in imagegen tool and optimized using the existing Sharp dependency. Source PNGs remain in the local generated-images library. The dashboard retains the original campaign portrait; onboarding and reflection pages use the distinct new originals. Optional questionnaire guidance now explains how answers are used without repeating a portrait.
+
+The facial overlay is limited to thin framing brackets, short under-eye/cheek/forehead contours and small markers with invisible touch hit areas. There is no glowing ring or tracking mesh. Each portrait variant has a reviewed coordinate offset within the same responsive 4:5 image plane. All visuals remain illustrative and never evaluate user images.

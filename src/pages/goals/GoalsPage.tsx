@@ -52,8 +52,8 @@ export default function GoalsPage() {
     <>
       <PageHeading
         eyebrow="SMALL STEPS, MEANINGFUL CHANGE"
-        title="Grow into your good habits."
-        description="Set an intention. Show up for yourself. Celebrate every step."
+        title="Goals"
+        description="Track personal goals and log progress."
         action={
           <button
             className="button primary"
@@ -71,31 +71,20 @@ export default function GoalsPage() {
           </button>
         }
       />
-      <section className="goals-compass">
-        <div>
-          <span className="stat-icon sage">
-            <Target />
-          </span>
-          <div>
-            <p className="eyebrow">DIRECTION, WITHOUT PRESSURE</p>
-            <h2>
-              {s.goals.length
-                ? `${completed} intentions brought to life.`
-                : "Choose one small intention."}
-            </h2>
-            <p>
-              {s.goals.length - completed} active ·{" "}
-              {s.goals.reduce((sum, g) => sum + g.current, 0)} total check-ins.
-              Progress comes from what you log, never an automatic score.
-            </p>
-          </div>
-        </div>
-        <div className="goal-orbit" aria-hidden="true">
-          <Target size={72} />
-        </div>
-      </section>
+      <div className="goals-summary">
+        <span>
+          <strong>{s.goals.length - completed}</strong> active goals
+        </span>
+        <span>
+          <strong>{completed}</strong> completed
+        </span>
+        <span>
+          <strong>{s.goals.reduce((sum, g) => sum + g.current, 0)}</strong>{" "}
+          total check-ins
+        </span>
+      </div>
       <div className="goal-intentions">
-        <span className="eyebrow">BORROW A LITTLE INSPIRATION</span>
+        <span className="eyebrow">QUICK START</span>
         {[
           "Make space for evening care",
           "Remember morning SPF",
@@ -194,14 +183,6 @@ export default function GoalsPage() {
           <p>Add a goal to make your intentions tangible.</p>
         </section>
       )}
-      <div className="soft-panel">
-        <p className="eyebrow">YOUR PACE IS THE RIGHT PACE</p>
-        <h2>Consistency over perfection.</h2>
-        <p>
-          Goals track your own check-ins. There is no pressure to chase a number
-          — build habits that feel sustainable.
-        </p>
-      </div>
       {edit && (
         <Modal
           title="Set a little intention"

@@ -113,7 +113,6 @@ export default function Layout() {
             <X />
           </button>
         </div>
-        <p className="nav-label">YOUR SKIN SPACE</p>
         <nav aria-label="Main navigation">
           {navigation.map(({ to, label, icon: Icon }) => (
             <NavLink
@@ -182,7 +181,7 @@ export default function Layout() {
             >
               <Menu />
             </button>
-            <span>Your daily practice</span>
+            <span>Workspace</span>
             <span className="slash">/</span>
             <strong>
               {navigation.find((x) => x.to === location.pathname)?.label ||
@@ -241,7 +240,7 @@ export default function Layout() {
           </fieldset>
         </main>
         <footer>
-          <span>Made for your skin. Designed for your wellbeing.</span>
+          <span>SkinAlyze · Your personal skincare tracker.</span>
           <span>
             <ShieldCheck size={13} />{" "}
             {isDemo

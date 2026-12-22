@@ -22,7 +22,7 @@ export default function AnalyticsPage() {
     <>
       <PageHeading
         eyebrow="NOTICE YOUR PROGRESS"
-        title="Your story, a little clearer."
+        title="Insights & progress"
         description="See your check-ins come together. Find space for better habits."
         action={
           <button
@@ -191,15 +191,6 @@ export default function AnalyticsPage() {
               <strong>{value}</strong>
             </div>
           ))}
-        </section>
-        <section className="soft-panel">
-          <p className="eyebrow">A THOUGHTFUL REMINDER</p>
-          <h2>Your skin has seasons.</h2>
-          <p>
-            Everyday changes are normal. Use this journal to reflect on your
-            routine, not diagnose a condition. A dermatologist can help with
-            persistent concerns.
-          </p>
         </section>
       </div>
     </>

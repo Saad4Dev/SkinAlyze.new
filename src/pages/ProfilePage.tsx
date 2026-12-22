@@ -2,7 +2,7 @@ import AccountControls from "../components/AccountControls";
 import { useIsDemo } from "../data/workspace";
 import { flushSync } from "react-dom";
 import { useState } from "react";
-import { Download, LogOut, ShieldCheck, Save, Trash2 } from "lucide-react";
+import { Download, LogOut, Save, Trash2 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import {
   profileInitials,
@@ -33,7 +33,7 @@ export default function ProfilePage() {
     <>
       <PageHeading
         eyebrow="YOUR SPACE, YOUR WAY"
-        title="A profile as unique as you."
+        title="Profile & settings"
         description="Set your skincare preferences and manage your personal workspace."
       />
       {assessment && <Assessment onClose={() => setAssessment(false)} />}
@@ -143,24 +143,6 @@ export default function ProfilePage() {
           </button>
         </form>
         <div>
-          <section className="soft-panel">
-            <ShieldCheck size={27} />
-            <h2>
-              Personal care.
-              <br />
-              Personal control.
-            </h2>
-            <p>
-              {isDemo
-                ? "Your journal and preferences are saved in this browser. Photos are cleared when you leave the analysis page."
-                : "Your account records are stored privately with Supabase. Photos are optional and require explicit consent."}
-            </p>
-            <p>
-              {isDemo
-                ? "Anyone using this browser can access saved entries."
-                : "Use Settings to export your records, sign out of all sessions or permanently delete your account."}
-            </p>
-          </section>
           {isDemo ? (
             <section className="panel form-stack">
               <h2>Your data & session</h2>

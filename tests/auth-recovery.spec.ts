@@ -129,7 +129,7 @@ test("generated confirmation token verifies a fresh account once and refuses reu
       .getByRole("button", { name: "Confirm email address", exact: true })
       .click();
     await expect(
-      page.getByRole("heading", { name: "A profile as unique as you." }),
+      page.getByRole("heading", { name: "Set up your profile" }),
     ).toBeVisible();
     const signedIn = await client.auth.signInWithPassword({ email, password });
     expect(signedIn.error).toBeNull();
@@ -220,7 +220,7 @@ test("public registration and recovery requests with a controlled inbox", async 
       .getByRole("button", { name: "Confirm email address", exact: true })
       .click();
     await expect(
-      page.getByRole("heading", { name: "A profile as unique as you." }),
+      page.getByRole("heading", { name: "Set up your profile" }),
     ).toBeVisible();
     await page.goto("/profile");
     await page

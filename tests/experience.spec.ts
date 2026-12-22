@@ -73,7 +73,8 @@ test("face map, staged scan cancellation, and result animation", async ({
 test("assessment resumes its draft and saves a profile without registration", async ({
   page,
 }) => {
-  await page.getByRole("button", { name: "Find my skin profile" }).click();
+  await page.goto("/profile");
+  await page.getByRole("button", { name: "Take skin assessment" }).click();
   await page
     .getByRole("button", { name: "Dry Often tight or in need of comfort" })
     .click();
@@ -219,20 +220,26 @@ test("ritual completion and reduced-motion visuals remain usable", async ({
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.reload();
+  await page
+    .locator(".routine-panel")
+    .getByRole("button", { name: "Morning", exact: true })
+    .click();
   const steps = page.locator(".routine-panel .routine-step");
   await expect(steps).toHaveCount(4);
   for (const step of await steps.all()) await step.click();
-  await expect(page.getByRole("status")).toContainText(
-    "Your moment of care, complete",
-  );
+  await expect(page.getByRole("status")).toContainText("Ritual complete");
   await expect(
-    page.getByRole("progressbar", { name: "Morning ritual completion" }),
+    page.getByRole("progressbar", { name: "Morning routine completion" }),
   ).toHaveAttribute("value", "4");
   await page.reload();
+  await page
+    .locator(".routine-panel")
+    .getByRole("button", { name: "Morning", exact: true })
+    .click();
   await expect(page.getByRole("status")).toContainText("complete");
   expect(
     await page
-      .locator(".scan-beam")
+      .locator(".beauty-scan")
       .evaluate((e) => getComputedStyle(e).animationName),
   ).toBe("none");
   await page
@@ -240,7 +247,7 @@ test("ritual completion and reduced-motion visuals remain usable", async ({
     .getByRole("button", { name: "Evening", exact: true })
     .click();
   await expect(
-    page.getByRole("progressbar", { name: "Evening ritual completion" }),
+    page.getByRole("progressbar", { name: "Evening routine completion" }),
   ).toHaveAttribute("value", "0");
 });
 
