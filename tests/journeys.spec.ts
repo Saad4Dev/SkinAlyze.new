@@ -1,6 +1,8 @@
+import { seedUnusedGuestWorkspace } from "./fixtures/guest-workspace";
 import { test, expect } from "@playwright/test";
 test.beforeEach(async ({ page }) => {
   await page.goto("/login");
+  await seedUnusedGuestWorkspace(page);
   await page
     .getByRole("button", { name: "Explore preview", exact: true })
     .click();
@@ -142,9 +144,13 @@ test("upload validation, simulated analysis, report and history", async ({
   page,
 }) => {
   await page.goto("/analysis");
+  // The guest explorer now starts with an explicitly labelled sample selected.
+  await expect(
+    page.getByRole("heading", { name: "Sample profile selected", exact: true }),
+  ).toBeVisible();
   await expect(
     page.getByRole("button", { name: "Run simulated analysis" }),
-  ).toBeDisabled();
+  ).toBeEnabled();
   await page.getByLabel("Upload skin photo").setInputFiles({
     name: "bad.txt",
     mimeType: "text/plain",
@@ -265,19 +271,21 @@ test("empty states, reset, duplicate dates, invalid photos, and scripted guide",
   await page.goto("/daily-log");
   await page.getByRole("button", { name: "Save daily check-in" }).click();
   await page.getByRole("button", { name: "Save daily check-in" }).click();
-  expect(await page.locator(".history-row").count()).toBe(1);
+  expect(await page.locator(".recent-checkin-row").count()).toBe(1);
   await page.goto("/profile");
-  await page.getByRole("button", { name: "Reset workspace" }).click();
+  await page.getByRole("button", { name: "Reset Preview" }).click();
   await page.getByRole("button", { name: "Keep my data" }).click();
   await expect(page.getByRole("dialog")).not.toBeVisible();
-  await page.getByRole("button", { name: "Reset workspace" }).click();
+  await page.getByRole("button", { name: "Reset Preview" }).click();
   await page
-    .getByRole("button", { name: "Clear workspace data", exact: true })
+    .getByRole("button", { name: "Restore sample preview", exact: true })
     .click();
   await page.goto("/daily-log");
   await expect(
-    page.getByText("Your story starts with your first check-in."),
-  ).toBeVisible();
+    page
+      .getByRole("region", { name: "Recent check-ins", exact: true })
+      .getByRole("button"),
+  ).toHaveCount(7);
   await page.goto("/does-not-exist");
   await expect(
     page.getByRole("heading", { name: "A little off the path." }),

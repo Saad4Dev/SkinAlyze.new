@@ -1,7 +1,9 @@
+import { seedUnusedGuestWorkspace } from "./fixtures/guest-workspace";
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 test.beforeEach(async ({ page }) => {
   await page.goto("/login");
+  await seedUnusedGuestWorkspace(page);
   await page
     .getByRole("button", { name: "Explore preview", exact: true })
     .click();
@@ -118,6 +120,32 @@ test("assessment resumes its draft and saves a profile without registration", as
 test("chart exploration, expandable insights, and recommendation shelf", async ({
   page,
 }) => {
+  // Chart exploration needs two known observations, not implicit demo history.
+  await page.evaluate(() => {
+    const stored = JSON.parse(localStorage.getItem("skinalyze-demo-v1")!);
+    stored.state.logs = [
+      {
+        date: "2026-01-02",
+        condition: "Clear",
+        water: 7,
+        sleep: 8,
+        stress: "Low",
+        diet: "Balanced",
+        notes: "",
+      },
+      {
+        date: "2026-01-01",
+        condition: "Balanced",
+        water: 6,
+        sleep: 7,
+        stress: "Low",
+        diet: "Balanced",
+        notes: "",
+      },
+    ];
+    localStorage.setItem("skinalyze-demo-v1", JSON.stringify(stored));
+  });
+  await page.reload();
   await page.goto("/analytics");
   await expect(page.locator(".topbar .demo-pill")).toHaveCount(0);
   const previousMarker = await page
@@ -126,8 +154,8 @@ test("chart exploration, expandable insights, and recommendation shelf", async (
   await page
     .getByRole("slider", { name: "Explore chart data points" })
     .fill("0");
-  await expect(page.locator(".chart-inspector")).toContainText("Sample 1");
-  await expect(page.locator(".chart-inspector")).toContainText("62/100");
+  await expect(page.locator(".chart-inspector")).toContainText("2026-01-01");
+  await expect(page.locator(".chart-inspector")).toContainText("80/100");
   expect(await page.locator(".trend-cursor").getAttribute("style")).not.toBe(
     previousMarker,
   );
@@ -269,7 +297,7 @@ test("existing saved activity is preserved and new preferences survive refresh",
     page.getByRole("heading", { name: "Good to see you, Taylor." }),
   ).toBeVisible();
   await page.goto("/recommendations");
-  await page.getByRole("button", { name: /Week 03/ }).click();
+  await page.getByRole("button", { name: /Week 02/ }).click();
   await page
     .getByRole("group", { name: "Routine time of day" })
     .getByRole("button", { name: "Evening", exact: true })
@@ -279,7 +307,7 @@ test("existing saved activity is preserved and new preferences survive refresh",
     .getByRole("button", { name: "Hydration", exact: true })
     .click();
   await page.reload();
-  await expect(page.getByRole("button", { name: /Week 03/ })).toHaveAttribute(
+  await expect(page.getByRole("button", { name: /Week 02/ })).toHaveAttribute(
     "aria-pressed",
     "true",
   );
@@ -290,12 +318,12 @@ test("existing saved activity is preserved and new preferences survive refresh",
   ).toHaveAttribute("aria-pressed", "true");
   await expect(page.locator(".care-product")).toHaveCount(1);
   await page.goto("/profile");
-  await page.getByRole("button", { name: "Reset workspace" }).click();
+  await page.getByRole("button", { name: "Reset Preview" }).click();
   await page
-    .getByRole("button", { name: "Clear workspace data", exact: true })
+    .getByRole("button", { name: "Restore sample preview", exact: true })
     .click();
   await page.goto("/recommendations");
-  await expect(page.getByRole("button", { name: /Week 01/ })).toHaveAttribute(
+  await expect(page.getByRole("button", { name: /Week 03/ })).toHaveAttribute(
     "aria-pressed",
     "true",
   );

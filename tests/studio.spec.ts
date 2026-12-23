@@ -1,3 +1,4 @@
+import { seedUnusedGuestWorkspace } from "./fixtures/guest-workspace";
 import { test, expect } from "@playwright/test";
 import { createClient } from "@supabase/supabase-js";
 import { loadEnv } from "vite";
@@ -10,6 +11,7 @@ test("guest shelf schedule and saved reading list remain independent of accounts
   page,
 }) => {
   await page.goto("/login");
+  await seedUnusedGuestWorkspace(page);
   await page
     .getByRole("button", { name: "Explore preview", exact: true })
     .click();
