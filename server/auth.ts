@@ -13,10 +13,22 @@ export async function authenticate(req: VercelRequest) {
       "Account services are not configured yet. The guest demo is available.",
     );
   const db = createClient(url, key, {
-    global: { headers: { Authorization: authorization } },
+    global: {
+      headers: { Authorization: authorization },
+      fetch: (input, init) =>
+        fetch(input, {
+          ...init,
+          signal: init?.signal || AbortSignal.timeout(8000),
+        }),
+    },
     auth: { persistSession: false, autoRefreshToken: false },
   });
   const { data, error } = await db.auth.getUser(authorization.slice(7));
+  if (error && (!error.status || error.status >= 500))
+    throw new HttpError(
+      503,
+      "Account services are temporarily unavailable. Please try again. The guest preview is available.",
+    );
   if (error || !data.user)
     throw new HttpError(401, "Your session expired. Please sign in again.");
   checked(

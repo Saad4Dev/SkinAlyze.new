@@ -1,0 +1,54 @@
+name: Monitor SkinAlyze backend
+on:
+  schedule:
+    - cron: "17 */8 * * *"
+  workflow_dispatch:
+    inputs:
+      test_notifications:
+        description: Send a clearly labelled test incident and recovery email (production stays online)
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: production-backend-monitor
+  cancel-in-progress: false
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Check production frontend, database, Auth and API protection
+        id: probe
+        continue-on-error: true
+        run: node scripts/monitor-backend.mjs
+      - name: Notify incident or recovery
+        if: always() && steps.probe.outcome != 'skipped'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MONITOR_OUTCOME: ${{ steps.probe.outcome }}
+          MONITOR_SMTP_USER: ${{ secrets.MONITOR_SMTP_USER }}
+          MONITOR_SMTP_PASSWORD: ${{ secrets.MONITOR_SMTP_PASSWORD }}
+          MONITOR_SMTP_SENDER: ${{ secrets.MONITOR_SMTP_SENDER }}
+          MONITOR_ALERT_EMAIL: ${{ secrets.MONITOR_ALERT_EMAIL }}
+        run: node scripts/monitor-alert.mjs
+      - name: Exercise notification delivery without interrupting production
+        if: inputs.test_notifications == true && steps.probe.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MONITOR_TEST_ALERT: "true"
+          MONITOR_SMTP_USER: ${{ secrets.MONITOR_SMTP_USER }}
+          MONITOR_SMTP_PASSWORD: ${{ secrets.MONITOR_SMTP_PASSWORD }}
+          MONITOR_SMTP_SENDER: ${{ secrets.MONITOR_SMTP_SENDER }}
+          MONITOR_ALERT_EMAIL: ${{ secrets.MONITOR_ALERT_EMAIL }}
+        run: |
+          MONITOR_OUTCOME=failure node scripts/monitor-alert.mjs
+          MONITOR_OUTCOME=success node scripts/monitor-alert.mjs
+      - name: Fail the run on unhealthy production
+        if: always() && steps.probe.outcome != 'success'
+        run: exit 1

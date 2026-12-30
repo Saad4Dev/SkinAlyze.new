@@ -61,12 +61,17 @@ export async function accountRequest<T = unknown>(
   if (error || !data.session)
     throw new Error("Please sign in again to continue.");
   const response = await fetch(`/api/v1/${path}`, {
+    signal: options.signal || AbortSignal.timeout(15000),
     ...options,
     headers: {
       "Content-Type": "application/json",
       Authorization: `Bearer ${data.session.access_token}`,
       ...options.headers,
     },
+  }).catch(() => {
+    throw new Error(
+      "Account services are temporarily unavailable. Your changes have not been confirmed saved. Please try again.",
+    );
   });
   const result = await response.json().catch(() => ({
     error: "The service returned an unexpected response. Try again.",

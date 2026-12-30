@@ -1,3 +1,4 @@
+import { backendHealth } from "./health.js";
 import type { VercelRequest, VercelResponse } from "./http.js";
 import { z } from "zod";
 import { authenticate } from "./auth.js";
@@ -39,13 +40,11 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
       parsedUrl.pathname.replace(/^\/api\/v1\/?/, "");
     const path = route.split("/").filter(Boolean);
     const [resource, key, action] = path;
-    if (resource === "health" && req.method === "GET")
-      return res.status(200).json({
-        configured: Boolean(
-          process.env.SUPABASE_URL && process.env.SUPABASE_PUBLISHABLE_KEY,
-        ),
-        imagesConfigured: Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY),
-      });
+    if (resource === "health" && req.method === "GET" && path.length === 1) {
+      const health = await backendHealth();
+      if (health.status !== "ok") res.setHeader("Retry-After", "30");
+      return res.status(health.status === "ok" ? 200 : 503).json(health);
+    }
     const context = await authenticate(req);
     const method = req.method;
     if (resource === "workspace" && method === "GET" && path.length === 1)

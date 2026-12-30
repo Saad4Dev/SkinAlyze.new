@@ -1,9 +1,10 @@
+import { useDemo } from "./demo/store";
 import { lazy, Suspense, useEffect, Component, ReactNode } from "react";
 import { Routes, Route, Navigate, useLocation, Link } from "react-router-dom";
 import { updatePageMetadata } from "./demo/metadata";
 import { useAuthStore } from "./context/authStore";
 import { useAccountSession } from "./components/AccountSession";
-import { useAccount, loadAccount } from "./data/accountStore";
+import { useAccount, loadAccount, clearAccount } from "./data/accountStore";
 import PrivacyPage from "./pages/PrivacyPage";
 import Layout from "./components/Layout";
 import LoadingSkeleton from "./components/LoadingSkeleton";
@@ -54,7 +55,8 @@ function Protected() {
   if (!auth.ready)
     return (
       <div className="loading-screen" role="status">
-        Checking your session…
+        <p>Checking your session…</p>
+        <Link to="/login">Open sign in or explore the guest preview</Link>
       </div>
     );
   if (
@@ -74,10 +76,26 @@ function Protected() {
             >
               Try again
             </button>
+            <button
+              className="button secondary"
+              onClick={() => {
+                clearAccount();
+                auth.login(
+                  { id: 1, email: "", name: useDemo.getState().name },
+                  "local-demo",
+                );
+              }}
+            >
+              Explore guest preview
+            </button>
+            <p>
+              Your private records stay in your account. Preview changes are
+              stored only on this device.
+            </p>
             <Link to="/login">Back to sign in</Link>
           </>
         ) : (
-          <LoadingSkeleton/>
+          <LoadingSkeleton />
         )}
       </div>
     );
